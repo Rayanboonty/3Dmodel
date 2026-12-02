@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -106,11 +107,33 @@ fun BootScreen(
     onClearPicture: () -> Unit = {},
     onOpenVersion: (String) -> Unit = {},
     onVersionShown: (String) -> Unit = {},
+    onStartRoot: () -> Unit = {},
     menu: CardMenuActions = CardMenuActions(),
     openVersion: String? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         DeviceRow(s, onSetup, onLogs, onRefresh)
+        if (s.checks != null && !s.rootOk) {
+            Appear {
+                Glass(padding = 18.dp) {
+                    if (s.rootStarting) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Spinner(); Spacer(Modifier.width(12.dp))
+                            Text("Opening your root tool. Grant GalaxyIOS root, then come back. Waiting…", style = Type.Body.copy(fontSize = 15.sp))
+                        }
+                    } else {
+                        Text("Root is not active", style = Type.Title)
+                        VSpace(6.dp)
+                        Text(
+                            "Tap Start root to open your root tool (KernelSU, APatch or Magisk) and grant GalaxyIOS root, or start temporary root there. GalaxyIOS waits until it answers. GalaxyIOS can't root the phone by itself.",
+                            style = Type.Body.copy(color = Gal.Dim, fontSize = 14.sp, lineHeight = 20.sp),
+                        )
+                        VSpace(14.dp)
+                        GradientButton("Start root", onStartRoot, icon = Icons.Rounded.Key)
+                    }
+                }
+            }
+        }
         VersionCards(s, onBoot, onReturn, onSetup, onOpenVersion, onVersionShown, menu, openVersion)
         s.bootBlocker?.takeIf { s.status?.sessionOpen != true }?.let { blocker ->
             Appear {
@@ -563,7 +586,7 @@ private fun Readiness(s: UiState) {
             c == null -> "Checking…"
             c.root -> "Active" + (if (s.rootVia == "helper") ", lent by GalaxyIOS Studio" else "") +
                 if (c.busybox == null || c.resetprop == null) ", tools missing" else ""
-            else -> "Not active: start temporary root"
+            else -> "Not active — tap Start root"
         }, when { c == null -> Mark.WAIT; c.root && c.busybox != null && c.resetprop != null -> Mark.OK; c.root -> Mark.WAIT; else -> Mark.BAD }, tile = Gal.Graphite)
         RowDivider()
         StatusRow(Icons.Rounded.Extension, "Boot engine", when {

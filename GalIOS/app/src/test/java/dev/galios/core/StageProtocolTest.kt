@@ -139,3 +139,14 @@ class StageProtocolTest {
         dir.deleteRecursively()
     }
 }
+
+class RootManagersTest {
+    @org.junit.Test
+    fun theKnownManagersAreDistinctAndOrdered() {
+        val k = RootManagers.KNOWN
+        org.junit.Assert.assertEquals(4, k.size)
+        org.junit.Assert.assertEquals("me.weishu.kernelsu", k.first().pkg)
+        org.junit.Assert.assertEquals(k.size, k.map { it.pkg }.toSet().size)
+        org.junit.Assert.assertTrue(k.all { it.pkg.isNotBlank() && it.label.isNotBlank() })
+    }
+}

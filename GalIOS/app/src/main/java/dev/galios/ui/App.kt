@@ -103,6 +103,8 @@ class AppActions(
     val dismissMessage: () -> Unit,
     val update: () -> Unit = {},
     val dismissUpdate: () -> Unit = {},
+    /** Opens the installed root tool and waits for root. */
+    val startRoot: () -> Unit = {},
     /** Saves a log, whole, to Downloads/GalIOS. */
     val saveLog: (LogInfo) -> Unit = {},
     /** Saves the log in the viewer to Downloads/GalIOS. */
@@ -157,7 +159,7 @@ fun GalIosApp(s: UiState, a: AppActions, startTab: Tab = Tab.BOOT, showConfirm: 
                         androidx.compose.runtime.CompositionLocalProvider(LocalTabScope provides tabScope) {
                         Column {
                             when (t) {
-                                Tab.BOOT -> BootScreen(s, onBoot = { confirm = true }, onSetup = { tab = Tab.SETUP }, onReturn = a.returnToOneUi, onLogs = { tab = Tab.LOGS; a.loadLogs() }, onRefresh = a.setup.refresh, onPickPicture = a.pickPicture, onClearPicture = a.clearPicture, onOpenVersion = { v -> lastDetail = v; detail = v }, onVersionShown = { ambient = it }, openVersion = detail,
+                                Tab.BOOT -> BootScreen(s, onBoot = { confirm = true }, onSetup = { tab = Tab.SETUP }, onReturn = a.returnToOneUi, onLogs = { tab = Tab.LOGS; a.loadLogs() }, onRefresh = a.setup.refresh, onPickPicture = a.pickPicture, onClearPicture = a.clearPicture, onOpenVersion = { v -> lastDetail = v; detail = v }, onVersionShown = { ambient = it }, onStartRoot = a.startRoot, openVersion = detail,
                                     menu = CardMenuActions(
                                         details = { v -> lastDetail = v; detail = v }, status = { tab = Tab.SETUP },
                                         freeUpSpace = a.freeUpSpace, eraseData = a.setup.resetIosData, deleteIos = a.deleteIos,

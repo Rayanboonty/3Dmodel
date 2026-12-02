@@ -15,6 +15,7 @@ import dev.galios.core.OneosEngine
 import dev.galios.core.PackageImport
 import dev.galios.core.PhoneBuild
 import dev.galios.core.PhoneChecks
+import dev.galios.core.RootManagers
 import dev.galios.core.AutoRootShell
 import dev.galios.core.ProcessRootShell
 import dev.galios.core.QueueRootShell
@@ -47,6 +48,8 @@ data class UiState(
     val checks: PhoneChecks? = null,
     /** "su", or "helper" while root is lent by GalIOS Studio's root helper. */
     val rootVia: String? = null,
+    /** True while "Start root" has opened a root tool and is waiting for root to answer. */
+    val rootStarting: Boolean = false,
     val engine: EngineInfo? = null,
     val engineInstalled: Boolean = false,
     val status: StageStatus? = null,
@@ -152,6 +155,42 @@ class Controller(
     val state: StateFlow<UiState> = _state
 
     @Volatile private var cancelImport = false
+
+    /**
+     * One tap to get root: open the installed root tool so you can grant GalaxyIOS root (or start its temporary root),
+     * then wait up to a minute for uid 0 and refresh. GalaxyIOS cannot root the phone itself; this drives the tool you
+     * already use. Polls with a fresh `su` each time so the root cache does not hide root that just came up.
+     */
+    fun startRoot() = scope.launch {
+        if (_state.value.rootStarting) return@launch
+        if (ProcessRootShell.works(ProcessRootShell(rootPrefix))) { refresh(); return@launch }
+        val mgr = RootManagers.installed(context.packageManager)
+        if (mgr == null) {
+            _state.update { it.copy(message = Message(
+                "No root tool found. GalaxyIOS can't root the phone by itself: temporary root is a kernel exploit that " +
+                    "only a root tool carries. Install KernelSU, APatch or Magisk, enable its root, then tap Start root.", true)) }
+            return@launch
+        }
+        val opened = RootManagers.open(context, mgr)
+        _state.update { it.copy(rootStarting = true, message = Message(
+            if (opened) "Opened ${mgr.label}. Grant GalaxyIOS root if it asks (or start temporary root there), then come back. Waiting for root…"
+            else "Could not open ${mgr.label}. Open it yourself, grant GalaxyIOS root, then tap Start root again.", !opened)) }
+        var got = false
+        for (i in 0 until 60) {
+            if (!_state.value.rootStarting) return@launch
+            delay(1000)
+            if (ProcessRootShell.works(ProcessRootShell(rootPrefix)) || (queue.alive() && ProcessRootShell.works(queue))) { got = true; break }
+        }
+        _state.update { it.copy(rootStarting = false) }
+        if (got) {
+            _state.update { it.copy(message = Message("Root is active.", false)) }
+            refresh()
+        } else {
+            _state.update { it.copy(message = Message(
+                "Root did not answer. In ${mgr.label}, grant GalaxyIOS root (or start temporary root), then tap Start root again. " +
+                    "If your root works only over USB, connect the phone to GalaxyIOS Studio on your PC once.", true)) }
+        }
+    }
 
     fun refresh() = scope.launch {
         // The Boot-card picture can also arrive from GalaxyIOS Studio (sent over USB): pick it up on every refresh.

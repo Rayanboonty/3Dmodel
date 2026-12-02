@@ -73,6 +73,7 @@ class MainActivity : ComponentActivity() {
             saveLog = { controller.saveLog(it.id, it.title) },
             saveOpenLog = { controller.saveOpenLog() },
             dismissMessage = { controller.dismissMessage() },
+            startRoot = { controller.startRoot() },
             update = { controller.installUpdate() },
             dismissUpdate = { controller.dismissUpdate() },
             pickPicture = { pickPicture.launch(arrayOf("image/*")) },
