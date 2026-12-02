@@ -21,8 +21,27 @@ object RootManagers {
         RootManager("com.topjohnwu.magisk", "Magisk"),
     )
 
-    /** The first installed root tool, or null when none of the known ones is on the phone. */
-    fun installed(pm: PackageManager): RootManager? = KNOWN.firstOrNull { isInstalled(pm, it.pkg) }
+    // Package-name fragments of temp-root / root managers whose exact package GalaxyIOS does not know (forks, device
+    // temp-root tools). Used only when none of KNOWN is installed.
+    private val HINTS = listOf("kernelsu", "ksun", "apatch", "magisk", "sukisu", "temproot", "ghostsam", "ghostlock")
+
+    /** The first installed root tool: a known one, else any installed app whose package looks like a root tool. */
+    fun installed(pm: PackageManager): RootManager? =
+        KNOWN.firstOrNull { isInstalled(pm, it.pkg) } ?: scanned(pm)
+
+    /** An installed app (with a launcher) whose package name looks like a root tool, labelled by its app name. */
+    private fun scanned(pm: PackageManager): RootManager? {
+        val apps = try { pm.getInstalledPackages(0) } catch (_: Exception) { return null }
+        for (pi in apps) {
+            val pkg = pi.packageName ?: continue
+            val low = pkg.lowercase()
+            if (HINTS.none { low.contains(it) }) continue
+            if (pm.getLaunchIntentForPackage(pkg) == null) continue       // can't open it anyway
+            val label = try { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() } catch (_: Exception) { pkg }
+            return RootManager(pkg, label)
+        }
+        return null
+    }
 
     fun isInstalled(pm: PackageManager, pkg: String): Boolean = try {
         pm.getPackageInfo(pkg, 0); true

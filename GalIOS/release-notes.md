@@ -1,7 +1,7 @@
-GalaxyIOS 1.34
+GalaxyIOS 1.35
 
-**One-tap Start root.** When root is not active, the Boot screen now shows a **Start root** button. It opens your root tool (KernelSU, APatch or Magisk), where you grant GalaxyIOS root or start temporary root, and then GalaxyIOS waits until root answers and carries on — no OneOS app, no switching apps by hand.
+**Start root now finds your root tool.** Android 11+ hides other apps from GalaxyIOS unless they are declared, so an installed KernelSU, APatch, Magisk or temp-root manager was reading as "No root tool found". GalaxyIOS now sees them, and also scans for temp-root managers whose package name it doesn't know, so **Start root** can open whichever one you have.
 
-GalaxyIOS still can't root the phone by itself: temporary root is a kernel exploit, and only a root tool you installed carries one. Start root drives whatever tool you already use. If none is installed, it tells you which to install.
+If Start root still says none is found, you have no root manager installed yet: install one, enable its root, then tap Start root.
 
 The app updates itself (with root).
