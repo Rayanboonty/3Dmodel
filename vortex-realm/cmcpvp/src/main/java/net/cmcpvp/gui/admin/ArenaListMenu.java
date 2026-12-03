@@ -73,7 +73,7 @@ public final class ArenaListMenu extends Menu {
             }
 
             lore.add("");
-            lore.add("<yellow>▶ Click to edit");
+            lore.add("Click to edit");
             Material icon = a.iconBlock.isItem() ? a.iconBlock : Material.GRASS_BLOCK;
             this.set(
                 slots[i],
@@ -86,7 +86,7 @@ public final class ArenaListMenu extends Menu {
             48,
             Items.of(Material.LIME_CONCRETE)
                 .name("<green><b>Create Arena Here")
-                .lore("<gray>Empty arena in this world.", "<gray>Then set spawns and bounds.", "", "<yellow>▶ Click to name it")
+                .lore("<gray>Empty arena in this world.", "<gray>Then set spawns and bounds.", "", "Click to name it")
                 .build(),
             c -> createPrompt(this.plugin, this.viewer)
         );
@@ -94,7 +94,7 @@ public final class ArenaListMenu extends Menu {
             50,
             Items.of(Material.OAK_SAPLING)
                 .name("<green><b>Generate Biome Arena")
-                .lore("<gray>Plains, Badlands Mountains, Desert,", "<gray>Snowy, Cherry Grove and more.", "", "<yellow>▶ Click to configure")
+                .lore("<gray>Plains, Badlands Mountains, Desert,", "<gray>Snowy, Cherry Grove and more.", "", "Click to configure")
                 .build(),
             c -> generatePrompt(this.plugin, this.viewer, false)
         );
@@ -107,7 +107,7 @@ public final class ArenaListMenu extends Menu {
                     "<gray>you don't have yet, so players get",
                     "<gray>more choices in the map ban.",
                     "",
-                    "<yellow>▶ Click"
+                    "Click"
                 )
                 .hideAll()
                 .build(),
@@ -145,7 +145,7 @@ public final class ArenaListMenu extends Menu {
                 "<gray>FFA arena that is set to off. Maps that",
                 "<gray>are still generating turn on when done.",
                 "",
-                "<yellow>▶ Click"
+                "Click"
             )
             .hideAll()
             .build();

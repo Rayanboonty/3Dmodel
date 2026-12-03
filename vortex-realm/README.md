@@ -1342,6 +1342,24 @@ The SMP's nether and end were treated as not part of the SMP (they're saved as '
 - **Updates now come from this repo:** C MCPvP reads `dist/update.json` here, which its default update sources already include.
 
 
+## CMCPVP 1.1.0 (launch build)
+
+- **Clean visuals** (`visuals.clean`, on by default):
+  - removed: the capsule start, the arena flyover, the 3D VS card, the rank-up animations, kill and win effects, floating score text, lobby sparkles, trails and the lobby tour;
+  - each match moment is now one plain title and one sound;
+  - decorative emoji are stripped and gradients are flattened, even in messages files saved by older versions.
+- **Ranks** match the Discord roles. Owner is red to white (the only gradient); every other rank is one colour: Co-Owner, Manager, Head Admin, Admin, Dev, Sr Mod, Mod, T-Mod, Helper, Support, Head Tester, Tester, Events, Media Mgr, Builder, Partner, Champion, Winner, Creator, YouTube, Streamer, Media, Legend, MVP, VIP, Donator, Early, Beta, Bug Hunter. Old ranks are migrated once; players on frost or supreme become legend, booster becomes donator.
+- **Kit items without build mode:** the Trident water bucket (and any block or bucket a kit carries) can be placed in the arena and picked up again. The map itself can't be broken.
+- **Arenas:**
+  - one-tone fight floors with a border, a centre medallion and spawn lines, and nothing standing on them;
+  - the builds around get weathering, plinths, cornices, pilasters, window sills, lintels and shutters;
+  - the stands get a stone parapet;
+  - banners are real banners.
+  - Maps rebuild once after the update.
+- **Club Spawn:** the centre is a new wooden square, with a great oak on a ring deck, a porch spawn under a timber arch, a pond where the two black holes were, a gazebo, a campfire circle, stalls and lantern posts. Rebuild it from `/pvpadmin` → Builds to get it.
+- **Fixes:** the achievement message showed a stray tag; a self-test check was wrong.
+
+
 ## CMCPVP 1.0.18
 
 - **Removed:**

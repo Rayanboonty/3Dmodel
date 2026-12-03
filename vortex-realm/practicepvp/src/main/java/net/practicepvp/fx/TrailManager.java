@@ -24,7 +24,7 @@ public final class TrailManager {
     }
 
     public void track(Player shooter, Projectile proj) {
-        if (Cfg.bool(Opt.TRAILS) && shooter.hasPermission("practice.cosmetics")) {
+        if (Cfg.bool(Opt.TRAILS) && !Fx.clean() && shooter.hasPermission("practice.cosmetics")) {
             String var4 = this.plugin.profiles().get(shooter).get(Setting.TRAIL);
 
             Particle particle = switch (var4) {

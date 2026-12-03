@@ -275,7 +275,7 @@ public final class DiscordLink implements CommandExecutor {
 
         List<Map.Entry<String, Integer>> top = new ArrayList<>(this.invites.entrySet());
         top.sort((a, b) -> b.getValue() - a.getValue());
-        StringBuilder sb = new StringBuilder("**🏆 Invite leaderboard**\\nInvite friends to earn drill pickaxes on the SMP: ");
+        StringBuilder sb = new StringBuilder("**Invite leaderboard**\\nInvite friends to earn drill pickaxes on the SMP: ");
         sb.append(Cfg.s(Opt.DRILL_TIERS).replace(":", " invites = ").replace(",", "x, ")).append("x.\\n\\n");
         for (int i = 0; i < Math.min(15, top.size()); i++) {
             String name = this.names.getOrDefault(top.get(i).getKey(), this.data.getString("names." + top.get(i).getKey(), "?"));

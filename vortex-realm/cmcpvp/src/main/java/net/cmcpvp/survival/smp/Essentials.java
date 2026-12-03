@@ -972,7 +972,7 @@ public final class Essentials implements Listener, TabExecutor {
                         new ItemStack(homeIcon(l)),
                         Text.mm("<gold><b>" + Text.esc(name)),
                         Text.mm(where),
-                        List.of(Text.mm("<gold><b>" + Text.esc(name)), Text.mm(where), Component.empty(), Text.mm("<green>▶ Click to teleport")),
+                        List.of(Text.mm("<gold><b>" + Text.esc(name)), Text.mm(where), Component.empty(), Text.mm("Click to teleport")),
                         () -> {
                             p.closeDialog();
                             this.home(p, name);
@@ -1143,7 +1143,7 @@ public final class Essentials implements Listener, TabExecutor {
                                 .lore(
                                     "<gray>" + w.getPlayers().size() + " players here",
                                     "",
-                                    end ? "<green>▶ Click to go to a random outer island" : "<green>▶ Click to teleport somewhere random"
+                                    end ? "Click to go to a random outer island" : "Click to teleport somewhere random"
                                 )
                                 .build(),
                             t -> {
@@ -1421,8 +1421,8 @@ public final class Essentials implements Listener, TabExecutor {
                 to.sendMessage(
                     Text.mm(
                         here
-                            ? "<gold>⚡ <white><b>" + n + "</b></white> <gray>wants you to teleport <gold>to them</gold>."
-                            : "<gold>⚡ <white><b>" + n + "</b></white> <gray>wants to teleport <gold>to you</gold>."
+                            ? "<white><b>" + n + "</b></white> <gray>wants you to teleport <gold>to them</gold>."
+                            : "<white><b>" + n + "</b></white> <gray>wants to teleport <gold>to you</gold>."
                     )
                 );
                 to.sendMessage(
@@ -1624,7 +1624,7 @@ public final class Essentials implements Listener, TabExecutor {
                         new ItemStack(w.icon()),
                         Text.mm("<aqua><b>" + Text.esc(w.name())),
                         Text.mm(where),
-                        List.of(Text.mm("<aqua><b>" + Text.esc(w.name())), Text.mm(where), Component.empty(), Text.mm("<green>▶ Click to warp")),
+                        List.of(Text.mm("<aqua><b>" + Text.esc(w.name())), Text.mm(where), Component.empty(), Text.mm("Click to warp")),
                         () -> {
                             p.closeDialog();
                             p.performCommand("warp " + w.name());

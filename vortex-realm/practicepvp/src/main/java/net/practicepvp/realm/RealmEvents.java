@@ -149,7 +149,7 @@ public final class RealmEvents implements Listener {
             }
 
             this.realm.broadcast("<dark_red><b>THE GROUND TREMBLES", "<gray>The Unmaker rises at the capital in 10 minutes",
-                "<dark_red>☠ <red>The Unmaker rises at the capital in <white>10 minutes<red>. Gather every bearer.", "entity.warden.emerge");
+                "<red>The Unmaker rises at the capital in <white>10 minutes<red>. Gather every bearer.", "entity.warden.emerge");
             Tasks.later(20L * 60 * 5, () -> this.realm.broadcast("<dark_red><b>5 MINUTES", "<gray>The Unmaker is almost here", null, "entity.warden.heartbeat"));
             Tasks.later(20L * 60 * 10, this::finale);
         }
@@ -230,7 +230,7 @@ public final class RealmEvents implements Listener {
         }
 
         this.realm.broadcast("<dark_purple><b>THE RIFT OPENS", "<light_purple>Survive until dawn",
-            "<dark_purple>✦ <light_purple><b>RIFT NIGHT!</b> <gray>The Rift's fighters pour out until dawn. Shards drop double. Stay together.", "entity.wither.spawn");
+            "<light_purple><b>RIFT NIGHT!</b> <gray>The Rift's fighters pour out until dawn. Shards drop double. Stay together.", "entity.wither.spawn");
     }
 
     private void riftFx(World w) {
@@ -395,7 +395,7 @@ public final class RealmEvents implements Listener {
         Player p = e.getPlayer();
         if (!p.isOp() && !this.realm.testers.contains(p.getUniqueId())) {
             e.setCancelled(true);
-            p.sendMessage(Text.mm("<light_purple>✦ The Unstable Realm opens soon. <gray>Stay tuned in Discord!"));
+            p.sendMessage(Text.mm("The Unstable Realm opens soon. <gray>Stay tuned in Discord!"));
         }
     }
 
@@ -419,7 +419,7 @@ public final class RealmEvents implements Listener {
         this.siegeBar = BossBar.bossBar(Text.mm("<red><b>SIEGE</b> <gray>Wave 1/3"), 1.0F, BossBar.Color.RED, BossBar.Overlay.PROGRESS);
         Location c = this.realm.capital;
         this.realm.broadcast("<red><b>THE CAPITAL IS UNDER SIEGE", "<gray>Defend it: 3 waves, 12 minutes",
-            "<red>⚔ <b>SIEGE!</b> <gray>The Rift's army attacks the capital at <white>" + c.getBlockX() + ", " + c.getBlockZ() + "<gray>. Every bearer to the walls!", "event.raid.horn");
+            "<b>SIEGE!</b> <gray>The Rift's army attacks the capital at <white>" + c.getBlockX() + ", " + c.getBlockZ() + "<gray>. Every bearer to the walls!", "event.raid.horn");
         Tasks.later(200L, this::wave);
     }
 
@@ -526,11 +526,11 @@ public final class RealmEvents implements Listener {
         }
 
         if (won) {
-            this.realm.broadcast("<green><b>THE CAPITAL HOLDS", "<gray>The siege is broken", "<green>⚔ The siege is broken! Defenders earn <light_purple>15 shards<green>.", Snd.CHALLENGE);
+            this.realm.broadcast("<green><b>THE CAPITAL HOLDS", "<gray>The siege is broken", "The siege is broken! Defenders earn <light_purple>15 shards<green>.", Snd.CHALLENGE);
             this.credit(this.defenders, "siege", List.of("shards:15", "xp:300"));
             this.realm.addCounter("sieges_won", 1);
         } else {
-            this.realm.broadcast("<dark_red><b>THE WALLS ARE BREACHED", "<gray>The capital is scarred...", "<dark_red>⚔ The siege was lost. The capital will remember.", "entity.wither.death");
+            this.realm.broadcast("<dark_red><b>THE WALLS ARE BREACHED", "<gray>The capital is scarred...", "The siege was lost. The capital will remember.", "entity.wither.death");
             this.realm.setGlobal("capital_scarred", "true");
             this.realm.addCounter("sieges_lost", 1);
         }
@@ -548,7 +548,7 @@ public final class RealmEvents implements Listener {
         c.getWorld().strikeLightningEffect(c);
         c.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER, c, 4, 2, 1, 2, 0);
         WitherSkeleton b = c.getWorld().spawn(c, WitherSkeleton.class, s -> {
-            s.customName(Text.mm("<color:#E63946><b>☠ THE UNMAKER ☠"));
+            s.customName(Text.mm("<color:#E63946>THE UNMAKER "));
             s.setCustomNameVisible(true);
             s.setPersistent(true);
             s.setRemoveWhenFarAway(false);
@@ -576,7 +576,7 @@ public final class RealmEvents implements Listener {
         this.damage.clear();
         this.bossBar = BossBar.bossBar(Text.mm("<color:#E63946><b>THE UNMAKER</b>"), 1.0F, BossBar.Color.RED, BossBar.Overlay.NOTCHED_20);
         this.realm.broadcast("<color:#E63946><b>THE UNMAKER", "<gray>has risen at the capital",
-            "<color:#E63946>☠ <b>THE UNMAKER HAS RISEN</b></color> <gray>at the capital (<white>" + c.getBlockX() + ", " + c.getBlockZ() + "<gray>). This is the end of the story. Fight!", "entity.wither.spawn");
+            "<color:#E63946><b>THE UNMAKER HAS RISEN</b></color> <gray>at the capital (<white>" + c.getBlockX() + ", " + c.getBlockZ() + "<gray>). This is the end of the story. Fight!", "entity.wither.spawn");
         for (Player p : this.realm.smpPlayers()) {
             this.realm.storyEngine.play(p, List.of("The Unmaker: Eight keys. Eight fools. I will unmake every one of you."), null);
         }

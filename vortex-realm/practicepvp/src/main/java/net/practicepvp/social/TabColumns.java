@@ -519,7 +519,7 @@ public final class TabColumns implements Listener {
                     }
                 }
 
-                return rows.isEmpty() ? null : new TabColumns.Section(this.title("creators", "<#FF3B3B>▶ <b><gradient:#FF6B6B:#E01010>Creators</gradient>", rows.size(), ""), this.align(viewer, rows));
+                return rows.isEmpty() ? null : new TabColumns.Section(this.title("creators", "<#FF3B3B><b><gradient:#FF6B6B:#E01010>Creators</gradient>", rows.size(), ""), this.align(viewer, rows));
             }
             case "top": {
                 List<TabColumns.Row> rows = new ArrayList<>();
@@ -531,14 +531,14 @@ public final class TabColumns implements Listener {
                     rows.add(this.ranked(viewer, e));
                 }
 
-                return rows.isEmpty() ? null : new TabColumns.Section(this.title("top", "<#FFB547>🏆 <b><gradient:#FFE066:#FF9F00>Top Players</gradient>", rows.size(), ""), this.align(viewer, rows));
+                return rows.isEmpty() ? null : new TabColumns.Section(this.title("top", "<#FFB547><b><gradient:#FFE066:#FF9F00>Top Players</gradient>", rows.size(), ""), this.align(viewer, rows));
             }
             case "top_wins":
-                return this.statSection(viewer, "top_wins", "WINS", "<#7CFF9B>🏆 <b>Most Wins", cap);
+                return this.statSection(viewer, "top_wins", "WINS", "<#7CFF9B><b>Most Wins", cap);
             case "top_streak":
-                return this.statSection(viewer, "top_streak", "STREAK", "<#FF8A3D>🔥 <b>Best Streak", cap);
+                return this.statSection(viewer, "top_streak", "STREAK", "<#FF8A3D><b>Best Streak", cap);
             case "top_ffa":
-                return this.statSection(viewer, "top_ffa", "FFA_KILLS", "<#FF5B5B>⚔ <b>FFA Kills", cap);
+                return this.statSection(viewer, "top_ffa", "FFA_KILLS", "<#FF5B5B><b>FFA Kills", cap);
             default: {
                 String kitId = id.startsWith("kit:") ? id.substring(4) : id;
                 Kit k = this.plugin.kits().get(kitId);

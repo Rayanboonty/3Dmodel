@@ -65,7 +65,7 @@ public final class SettingsMenu extends Menu {
                 tabSlots[i],
                 Items.of(c.icon)
                     .name((sel ? "<green><b>» " : "<gold><b>") + c.title + (sel ? " «" : ""))
-                    .lore(sel ? "<gray>Currently viewing" : "<yellow>▶ Click to view")
+                    .lore(sel ? "<gray>Currently viewing" : "Click to view")
                     .hideAll()
                     .glint(sel)
                     .build(),
@@ -91,7 +91,7 @@ public final class SettingsMenu extends Menu {
             Items.of(Material.PLAYER_HEAD)
                 .skull(this.viewer)
                 .name("<gold><b>" + Text.esc(this.viewer.getName()))
-                .lore("<gray>Your stats and ranks", "", "<yellow>▶ Click to open")
+                .lore("<gray>Your stats and ranks", "", "Click to open")
                 .build(),
             t -> new StatsMenu(this.plugin, this.viewer, this.viewer.getUniqueId(), this.viewer.getName()).open()
         );
@@ -112,7 +112,7 @@ public final class SettingsMenu extends Menu {
             }
 
             boolean sel = o.id().equals(current);
-            lore.add(sel ? "<green><b>▶ " + Text.esc(o.label()) : "<gray>  " + Text.esc(o.label()));
+            lore.add(sel ? "" + Text.esc(o.label()) : "<gray>  " + Text.esc(o.label()));
         }
 
         if (s == Setting.LOBBY_FLY && !this.viewer.hasPermission("cmcpvp.lobbyfly")) {

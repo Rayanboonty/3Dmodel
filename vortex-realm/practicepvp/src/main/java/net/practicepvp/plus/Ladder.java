@@ -265,7 +265,7 @@ public final class Ladder implements Listener {
             prof.dirty = true;
             d.series.put(kit.id, target + ":1:0");
             d.dirty = true;
-            this.say(p, "<gold>⚔ Promotion series to " + colored(target * 3) + "<gold> started! <white>1W - 0L <gray>- win 1 more of the next 2.");
+            this.say(p, "Promotion series to " + colored(target * 3) + "<gold> started! <white>1W - 0L <gray>- win 1 more of the next 2.");
             Snd.play(p, "block.note_block.pling", 1.0F, 1.6F);
             return;
         }
@@ -299,13 +299,13 @@ public final class Ladder implements Listener {
         if (rank >= 6 && d.count(key) == 0) {
             d.add(key, 1);
             String name = p == null ? d.name : p.getName();
-            Bukkit.broadcast(Text.mm("<gradient:#FFD700:#FF6B00><b>★ " + Text.esc(name) + " reached " + RANKS[rank].toUpperCase() + "</b></gradient> <gray>for the first time ("
+            Bukkit.broadcast(Text.mm("<gradient:#FFD700:#FF6B00>" + Text.esc(name) + " reached " + RANKS[rank].toUpperCase() + "</b></gradient> <gray>for the first time ("
                 + kit.displayName + "<gray>)!"));
             if (p != null) {
                 net.practicepvp.fx.Fx.fireworks(p.getLocation(), 5, Color.fromRGB(Integer.parseInt(COLORS[rank].substring(1), 16)), Color.WHITE);
             }
 
-            this.plus.discord().post("🏆 **" + name + "** reached **" + RANKS[rank] + "** in " + Text.plain(Text.mm(kit.displayName)) + " for the first time!");
+            this.plus.discord().post("**" + name + "** reached **" + RANKS[rank] + "** in " + Text.plain(Text.mm(kit.displayName)) + " for the first time!");
         }
     }
 
@@ -344,12 +344,12 @@ public final class Ladder implements Listener {
         Player wpl = Bukkit.getPlayer(e.winnerId());
         String wn = wpl == null ? wd.name : wpl.getName();
         if (lost >= 5) {
-            Bukkit.broadcast(Text.mm("<gold>🔥 <white>" + Text.esc(wn) + "</white> <gray>ended <white>" + Text.esc(ld.name) + "</white><gray>'s <red>" + lost + "-win</red> ranked streak!"));
+            Bukkit.broadcast(Text.mm("<white>" + Text.esc(wn) + "</white> <gray>ended <white>" + Text.esc(ld.name) + "</white><gray>'s <red>" + lost + "-win</red> ranked streak!"));
         }
 
         if (streak == 5 || streak == 10 || streak == 20) {
-            Bukkit.broadcast(Text.mm("<gold>🔥 <white>" + Text.esc(wn) + "</white> <gray>is on a <red>" + streak + "-win</red> ranked streak!"));
-            this.plus.discord().post("🔥 **" + wn + "** is on a " + streak + "-win ranked streak!");
+            Bukkit.broadcast(Text.mm("<white>" + Text.esc(wn) + "</white> <gray>is on a <red>" + streak + "-win</red> ranked streak!"));
+            this.plus.discord().post("**" + wn + "** is on a " + streak + "-win ranked streak!");
         }
 
         for (UUID u : new UUID[]{e.winnerId(), e.loserId()}) {
@@ -417,7 +417,7 @@ public final class Ladder implements Listener {
             String name = this.plus.store().get(other).name;
             boolean rival = other.equals(this.rival(d));
             p.sendMessage(Text.mm("<gray>Head-to-head vs <white>" + Text.esc(name) + "</white>: <green>" + r[0] + "</green> <dark_gray>-</dark_gray> <red>" + r[1]
-                + "</red>" + (rival ? " <gold>⚔ your rival" : "")));
+                + "</red>" + (rival ? " your rival" : "")));
         }
     }
 
@@ -437,7 +437,7 @@ public final class Ladder implements Listener {
                 String key = p.getUniqueId() + ":" + k.id;
                 Integer before = this.places.put(key, pos);
                 if (pos > 0 && pos <= 10 && before != null && (before <= 0 || before > 10)) {
-                    Bukkit.broadcast(Text.mm("<gold>★ <white>" + Text.esc(p.getName()) + "</white> <gray>entered the <gold>top 10</gold> of " + k.displayName + " <gray>(#" + pos + ")"));
+                    Bukkit.broadcast(Text.mm("<white>" + Text.esc(p.getName()) + "</white> <gray>entered the <gold>top 10</gold> of " + k.displayName + " <gray>(#" + pos + ")"));
                 }
             }
         }

@@ -306,13 +306,13 @@ public final class Characters implements Listener {
             lore.add(Component.empty());
             lore.add(Text.mm("<!i><green>✔ <gray>Passive"));
             lore.add(Text.mm("<!i>  <white>" + Text.esc(r.passive)));
-            lore.add(Text.mm("<!i><aqua>⚡ <gray>Power <dark_gray>(Shift + F, " + r.cooldown + "s)"));
+            lore.add(Text.mm("<!i><gray>Power <dark_gray>(Shift + F, " + r.cooldown + "s)"));
             lore.add(Text.mm("<!i>  <white>" + Text.esc(r.active)));
             lore.add(Text.mm("<!i><red>✖ <gray>Weakness"));
             lore.add(Text.mm("<!i>  <white>" + Text.esc(r.weakness)));
             lore.add(Text.mm("<!i><dark_gray>" + "▬".repeat(16)));
             if (r == mine) {
-                lore.add(Text.mm("<!i><gold><b>★ YOUR CHARACTER"));
+                lore.add(Text.mm("<!i>YOUR CHARACTER"));
             } else if (taken) {
                 String n = Bukkit.getOfflinePlayer(o).getName();
                 lore.add(Text.mm("<!i><red><b>TAKEN</b> <dark_gray>by <gray>" + Text.esc(n == null ? "someone" : n)));
@@ -321,7 +321,7 @@ public final class Characters implements Listener {
             } else if (!this.realm.running() || !this.realm.sees(p)) {
                 lore.add(Text.mm("<!i><light_purple>Opens when the season starts"));
             } else {
-                lore.add(Text.mm("<!i><green><b>▶ CLICK TO SELECT"));
+                lore.add(Text.mm("<!i>CLICK TO SELECT"));
             }
 
             m.lore(lore);
@@ -450,7 +450,7 @@ public final class Characters implements Listener {
         this.realm.save();
         this.realm.give(p, this.signature(r));
         this.realm.broadcast(r.mm(), "<gray>has found a bearer: <white>" + Text.esc(p.getName()),
-            "<dark_purple>✦ <white>" + Text.esc(p.getName()) + " <gray>is now " + r.mm() + "<gray>. Only one may carry it.", "block.end_portal.spawn");
+            "<white>" + Text.esc(p.getName()) + " <gray>is now " + r.mm() + "<gray>. Only one may carry it.", "block.end_portal.spawn");
         p.getWorld().spawnParticle(Particle.REVERSE_PORTAL, p.getLocation().add(0, 1, 0), 120, 0.5, 1, 0.5, 0.2);
         this.realm.addCounter("bearers", 1);
         Tasks.later(80L, () -> this.realm.storyEngine.beginCharacter(p));
@@ -748,7 +748,7 @@ public final class Characters implements Listener {
             if (left > 0 && left < r.cooldown * 1000L - 1500) {
                 p.sendActionBar(Text.mm("<gray>" + r.display + " <dark_gray>• <white>" + (left / 1000 + 1) + "s"));
             } else if (left > -1000 && left <= 0) {
-                p.sendActionBar(Text.mm("<green>✦ " + r.display + " power ready <dark_gray>(Shift + F)"));
+                p.sendActionBar(Text.mm("" + r.display + " power ready <dark_gray>(Shift + F)"));
             }
         }
     }

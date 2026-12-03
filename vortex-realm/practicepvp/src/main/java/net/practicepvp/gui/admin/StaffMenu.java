@@ -53,7 +53,7 @@ public final class StaffMenu extends Menu {
                 if (sm.roleOf(o) == null) {
                     this.set(
                         slots[i++],
-                        Items.of(Material.PLAYER_HEAD).skull(o).name("<white><b>" + Text.esc(o.getName())).lore("", "<yellow>▶ Click to choose a role").build(),
+                        Items.of(Material.PLAYER_HEAD).skull(o).name("<white><b>" + Text.esc(o.getName())).lore("", "Click to choose a role").build(),
                         c -> this.chooseRole(o)
                     );
                 }
@@ -113,7 +113,7 @@ public final class StaffMenu extends Menu {
 
             this.set(
                 48,
-                Items.of(Material.LIME_DYE).name("<green><b>Add Staff").lore("<gray>Pick an online player.", "", "<yellow>▶ Click").build(),
+                Items.of(Material.LIME_DYE).name("<green><b>Add Staff").lore("<gray>Pick an online player.", "", "Click").build(),
                 c -> new StaffMenu(this.plugin, this.viewer, true).open()
             );
             this.set(49, Ui.back(), c -> AdminMenu.openBest(this.plugin, this.viewer));
@@ -121,7 +121,7 @@ public final class StaffMenu extends Menu {
                 50,
                 Items.of(Material.NAME_TAG)
                     .name("<green><b>Add By Name")
-                    .lore("<gray>For players who already joined", "<gray>the server once.", "", "<yellow>▶ Click")
+                    .lore("<gray>For players who already joined", "<gray>the server once.", "", "Click")
                     .build(),
                 c -> this.plugin.dialogs().text(this.viewer, Text.mm("<gold><b>Add Staff"), "Player name", "", 16, name -> {
                     OfflinePlayer off = Bukkit.getOfflinePlayerIfCached(name.trim());

@@ -312,7 +312,7 @@ public final class Clans implements Listener {
             UUID u = UUID.fromString(m);
             String role = this.role(clan, u);
             sb.append(sb.length() == 0 ? "" : "<dark_gray>, ").append(Bukkit.getPlayer(u) != null ? "<green>" : "<gray>")
-                .append(role.equals("owner") ? "♛" : (role.equals("officer") ? "★" : "")).append(Text.esc(this.plus.store().get(u).name));
+                .append(role.equals("owner") ? "♛" : (role.equals("officer") ? "" : "")).append(Text.esc(this.plus.store().get(u).name));
         }
 
         p.sendMessage(Text.mm("<gray>Members: " + sb));
@@ -345,7 +345,7 @@ public final class Clans implements Listener {
             } else {
                 this.wars.put(mine, new War(from, mine));
                 this.wars.put(from, this.wars.get(mine));
-                String msg = "<red>⚔ CLAN WAR: <white>" + Text.esc(this.name(from)) + "</white> vs <white>" + Text.esc(this.name(mine))
+                String msg = "CLAN WAR: <white>" + Text.esc(this.name(from)) + "</white> vs <white>" + Text.esc(this.name(mine))
                     + "</white> <gray>- first to 3 duel wins between members (30 minutes). Duel each other!";
                 this.clanSay(from, msg);
                 this.clanSay(mine, msg);
@@ -359,7 +359,7 @@ public final class Clans implements Listener {
             } else {
                 this.warRequests.put(target, mine);
                 this.clanSay(mine, "<yellow>War request sent to " + Text.esc(this.name(target)) + ".");
-                this.clanSay(target, "<red>⚔ " + Text.esc(this.name(mine)) + " declared war! <gray>Officers: <click:run_command:'/clan war accept'><green>[ACCEPT]</green></click>");
+                this.clanSay(target, "" + Text.esc(this.name(mine)) + " declared war! <gray>Officers: <click:run_command:'/clan war accept'><green>[ACCEPT]</green></click>");
             }
         } else {
             this.err(p, "Usage: /clan war <clan|tag> or /clan war accept");
@@ -404,8 +404,8 @@ public final class Clans implements Listener {
             }
 
             String score = Text.esc(this.name(w.a)) + " <white>" + w.sa + " - " + w.sb + "</white> " + Text.esc(this.name(w.b));
-            this.clanSay(w.a, "<red>⚔ War: " + score);
-            this.clanSay(w.b, "<red>⚔ War: " + score);
+            this.clanSay(w.a, "War: " + score);
+            this.clanSay(w.b, "War: " + score);
             if (w.sa >= 3 || w.sb >= 3) {
                 String win = w.sa >= 3 ? w.a : w.b;
                 String lose = win.equals(w.a) ? w.b : w.a;
@@ -415,12 +415,12 @@ public final class Clans implements Listener {
                 this.save();
                 this.wars.remove(w.a);
                 this.wars.remove(w.b);
-                Bukkit.broadcast(Text.mm("<gold>⚔ <white>" + Text.esc(this.name(win)) + "</white> <gray>won the clan war against <white>" + Text.esc(this.name(lose)) + "</white>!"));
+                Bukkit.broadcast(Text.mm("<white>" + Text.esc(this.name(win)) + "</white> <gray>won the clan war against <white>" + Text.esc(this.name(lose)) + "</white>!"));
                 for (String m : this.members(win)) {
                     this.plus.progression().track(UUID.fromString(m), "clan_war_win", null, 1L);
                 }
 
-                this.plus.discord().post("⚔ Clan **" + this.name(win) + "** won a war against **" + this.name(lose) + "**!");
+                this.plus.discord().post("Clan **" + this.name(win) + "** won a war against **" + this.name(lose) + "**!");
             }
         }
     }

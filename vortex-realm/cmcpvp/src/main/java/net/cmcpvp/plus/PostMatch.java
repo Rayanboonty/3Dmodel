@@ -103,7 +103,7 @@ final class PostMatch {
         }
 
         if (kit != null) {
-            b.add(Dialogs.button(Text.mm("<white><b>▶ Queue again"), Text.mm("<gray>Queue " + Text.esc(kit.displayName) + " again."), 150, d.action(p, () -> {
+            b.add(Dialogs.button(Text.mm("Queue again"), Text.mm("<gray>Queue " + Text.esc(kit.displayName) + " again."), 150, d.action(p, () -> {
                 p.closeDialog();
                 plugin.queues().join(p, kit, ranked && Cfg.bool(Opt.RANKED_ENABLED), false);
             })));

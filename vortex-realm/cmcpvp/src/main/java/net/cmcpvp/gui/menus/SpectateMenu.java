@@ -59,7 +59,7 @@ public final class SpectateMenu extends Menu {
                 lore.add("<gray>Map: <white>" + Text.esc(mx.instance().arena.displayName));
                 lore.add("<gray>Spectators: <white>" + mx.spectators().size());
                 lore.add("");
-                lore.add(!mx.allowsSpectators() && !this.plugin.staff().isStaff(this.viewer) ? "<red>Spectating disabled" : "<yellow>▶ Click to spectate");
+                lore.add(!mx.allowsSpectators() && !this.plugin.staff().isStaff(this.viewer) ? "<red>Spectating disabled" : "Click to spectate");
                 this.set(slots[i++], Items.of(mx.kit.iconStack()).name("<gold><b>" + Text.esc(mx.title())).lore(lore).hideAll().build(), c -> {
                     this.viewer.closeInventory();
                     spectate(this.plugin, this.viewer, mx);

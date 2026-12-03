@@ -177,7 +177,7 @@ public final class KitEditorMenu extends Menu {
                 lore.add(Component.empty());
                 if (trimmable) {
                     lore.add(Text.item("<gray>Trim: " + (trim == null ? "<white>none" : "<white>" + net.cmcpvp.cosmetics.Cosmetics.label(trim[0]) + " <gray>in <white>" + net.cmcpvp.cosmetics.Cosmetics.label(trim[1]))));
-                    lore.add(Text.item("<green>▶ Click to change the trim of this kit"));
+                    lore.add(Text.item("Click to change the trim of this kit"));
                 } else {
                     lore.add(Text.item("<dark_gray>Armor is fixed by the kit."));
                 }
@@ -276,7 +276,7 @@ public final class KitEditorMenu extends Menu {
             ItemStack icon = net.cmcpvp.cosmetics.Cosmetics.withTrim(this.sample(), pat, m);
             this.set(
                 slot++,
-                Items.of(icon).name("<gold><b>" + net.cmcpvp.cosmetics.Cosmetics.label(m)).lore("<gray>" + net.cmcpvp.cosmetics.Cosmetics.label(pat) + " in " + net.cmcpvp.cosmetics.Cosmetics.label(m), "<green>▶ Click to use it").hideAll().build(),
+                Items.of(icon).name("<gold><b>" + net.cmcpvp.cosmetics.Cosmetics.label(m)).lore("<gray>" + net.cmcpvp.cosmetics.Cosmetics.label(pat) + " in " + net.cmcpvp.cosmetics.Cosmetics.label(m), "Click to use it").hideAll().build(),
                 t -> {
                     cos.setTrim(this.viewer.getUniqueId(), this.kit.id, pat + ":" + m);
                     Snd.play(this.viewer, "block.smithing_table.use", 0.7F, 1.2F);

@@ -568,7 +568,7 @@ public final class DecoModels {
                 double a = (Math.PI * 2) * i / 5.0;
                 double h = 1.6 + i % 2 * 0.6;
                 b.box(Material.DEEPSLATE_TILES, Math.cos(a) * 2.0, h / 2.0, Math.sin(a) * 2.0, 0.6, h, 0.5, 0.0, -Math.toDegrees(a) + 90.0, 4 - i * 2);
-                b.text("<aqua>✦", Math.cos(a) * 1.72, h * 0.6, Math.sin(a) * 1.72, 1.2, -Math.toDegrees(a) + 90.0 + 90.0);
+                b.text("", Math.cos(a) * 1.72, h * 0.6, Math.sin(a) * 1.72, 1.2, -Math.toDegrees(a) + 90.0 + 90.0);
             }
 
             b.box(Material.SCULK, 0.0, 0.03, 0.0, 2.0, 0.05, 2.0).glowItem(Material.ECHO_SHARD, 0.0, 1.2, 0.0, 1.0, 0.0, 0.0, 0.0);

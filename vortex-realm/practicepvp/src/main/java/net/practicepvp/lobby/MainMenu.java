@@ -48,11 +48,11 @@ public final class MainMenu implements CommandExecutor {
     public static final java.util.LinkedHashMap<String, Entry> ENTRIES = new java.util.LinkedHashMap<>();
 
     static {
-        ENTRIES.put("ranked", new Entry("<#E3172B><b>⚔ Ranked", "<gray>Climb the tiers. Elo and points.",
+        ENTRIES.put("ranked", new Entry("<#E3172B>Ranked", "<gray>Climb the tiers. Elo and points.",
             (m, p) -> m.plugin.dialogs().openQueue(p, true, Dialogs.QueueTab.MOST_PLAYED)));
-        ENTRIES.put("unranked", new Entry("<white><b>⚔ Unranked", "<gray>Every kit, no Elo on the line.",
+        ENTRIES.put("unranked", new Entry("Unranked", "<gray>Every kit, no Elo on the line.",
             (m, p) -> m.plugin.dialogs().openQueue(p, false, Dialogs.QueueTab.MOST_PLAYED)));
-        ENTRIES.put("ffa", new Entry("<#E3172B><b>☠ Free For All", "<gray>Drop into an FFA arena.", (m, p) -> m.plugin.dialogs().openFfa(p)));
+        ENTRIES.put("ffa", new Entry("<#E3172B>Free For All", "<gray>Drop into an FFA arena.", (m, p) -> m.plugin.dialogs().openFfa(p)));
         ENTRIES.put("party", new Entry("<white><b>⚑ Party", "<gray>Make or manage a party.", (m, p) -> {
             if (m.plugin.parties().of(p) == null) {
                 m.plugin.parties().create(p);
@@ -61,10 +61,10 @@ public final class MainMenu implements CommandExecutor {
             }
         }));
         ENTRIES.put("bots", new Entry("<#E3172B><b>🤖 Bots & Training", "<gray>Bots, drills and the Stun Slam Lab.", (m, p) -> p.performCommand("train")));
-        ENTRIES.put("tiertest", new Entry("<white><b>★ Tier Test", "<gray>Get tested for a higher tier.", (m, p) -> p.performCommand("tiertest")));
+        ENTRIES.put("tiertest", new Entry("Tier Test", "<gray>Get tested for a higher tier.", (m, p) -> p.performCommand("tiertest")));
         ENTRIES.put("profile", new Entry("<#E3172B><b>☺ Profile", "<gray>Your tiers, peaks and last matches.", (m, p) -> p.performCommand("stats")));
         ENTRIES.put("leaderboards", new Entry("<white><b>☰ Leaderboards", "<gray>The best players of every kit.", (m, p) -> m.plugin.dialogs().lobby().leaderboards(p)));
-        ENTRIES.put("cosmetics", new Entry("<#E3172B><b>✦ Cosmetics", "<gray>Kill effects, win effects and more.", (m, p) -> p.performCommand("cosmetics")));
+        ENTRIES.put("cosmetics", new Entry("<#E3172B>Cosmetics", "<gray>Kill effects, win effects and more.", (m, p) -> p.performCommand("cosmetics")));
         ENTRIES.put("settings", new Entry("<white><b>⚙ Settings", "<gray>Everything you can change.", (m, p) -> {
             if (m.plugin.settingsDialogs() != null) {
                 m.plugin.settingsDialogs().hub(p);
@@ -72,7 +72,7 @@ public final class MainMenu implements CommandExecutor {
                 p.performCommand("settings");
             }
         }));
-        ENTRIES.put("tournaments", new Entry("<#E3172B><b>🏆 Tournaments", "<gray>Live brackets and the next event.", (m, p) -> p.performCommand("event")));
+        ENTRIES.put("tournaments", new Entry("<#E3172B>Tournaments", "<gray>Live brackets and the next event.", (m, p) -> p.performCommand("event")));
         ENTRIES.put("spectate", new Entry("<white><b>👁 Spectate", "<gray>Watch a live match.", (m, p) -> m.plugin.dialogs().lobby().spectate(p)));
         ENTRIES.put("kiteditor", new Entry("<white><b>✎ Kit Editor", "<gray>Move your kit items where you want them.", (m, p) -> m.plugin.dialogs().lobby().kitEditor(p)));
         ENTRIES.put("tour", new Entry("<gray>🎥 Lobby Tour", "<gray>A camera tour of the lobby.", (m, p) -> {

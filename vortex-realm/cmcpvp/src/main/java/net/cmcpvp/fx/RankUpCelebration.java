@@ -51,6 +51,15 @@ public final class RankUpCelebration {
             Fx.Palette pal = palette(to);
             int rgb = rgb(to);
             chatCard(p, from, to, modeLabel, points, kitId, placement);
+            if (Fx.clean()) {
+                // 1.1.0: one plain title and one sound
+                if (!busy) {
+                    Fx.rankUp(p, from, to, plugin.kits().get(kitId));
+                }
+
+                return;
+            }
+
             chime(p);
             if (!busy) {
                 Component sub = (from == null ? Text.mm("<gray>Unranked") : BoardManager.tierTag(from))
@@ -201,7 +210,7 @@ public final class RankUpCelebration {
         );
         String happy = (top(to) ? ELITE : HAPPY).get(ThreadLocalRandom.current().nextInt((top(to) ? ELITE : HAPPY).size()));
         p.sendMessage(line);
-        p.sendMessage(ChatCenter.center(Fx.shineFrame(placement ? "★ PLACED ★" : "★ RANK UP ★", palette(to), 5.0)));
+        p.sendMessage(ChatCenter.center(Fx.shineFrame(placement ? "PLACED " : "RANK UP ", palette(to), 5.0)));
         p.sendMessage(
             ChatCenter.center(
                 Text.mm("<gray>You are now ")
@@ -234,7 +243,7 @@ public final class RankUpCelebration {
         Component buttons = Component.empty();
         if (kitId != null) {
             buttons = buttons.append(
-                    Text.mm("<green><b>[⚔ Play Ranked]</b>")
+                    Text.mm("<green><b>[Play Ranked]</b>")
                         .clickEvent(ClickEvent.runCommand("/queue ranked " + kitId))
                         .hoverEvent(HoverEvent.showText(Text.mm("<gray>Keep the streak going!")))
                 )
@@ -242,7 +251,7 @@ public final class RankUpCelebration {
         }
 
         buttons = buttons.append(
-            Text.mm("<gold><b>[★ Your Stats]</b>")
+            Text.mm("<gold><b>[Your Stats]</b>")
                 .clickEvent(ClickEvent.runCommand("/stats"))
                 .hoverEvent(HoverEvent.showText(Text.mm("<gray>See all your tiers")))
         );

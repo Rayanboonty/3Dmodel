@@ -80,12 +80,12 @@ public final class PartyMenu extends Menu {
                     37,
                     Items.of(Material.GOLDEN_AXE)
                         .name("<gold><b>Party Games")
-                        .lore("<gray>Party FFA or Party Split", "", "<yellow>▶ Click to choose")
+                        .lore("<gray>Party FFA or Party Split", "", "Click to choose")
                         .hideAll()
                         .build(),
                     c -> openGames(this.plugin, this.viewer)
                 );
-                this.set(38, Items.of(Material.NAME_TAG).name("<gold><b>Invite Player").lore("<yellow>▶ Click to type a name").build(), c -> {
+                this.set(38, Items.of(Material.NAME_TAG).name("<gold><b>Invite Player").lore("Click to type a name").build(), c -> {
                     this.viewer.closeInventory();
                     invitePrompt(this.plugin, this.viewer);
                 });

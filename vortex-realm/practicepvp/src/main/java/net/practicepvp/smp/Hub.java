@@ -116,7 +116,7 @@ public final class Hub implements Listener {
                     Items.of(Material.PLAYER_HEAD)
                         .skull(p)
                         .name("<gold><b>Your Profile")
-                        .lore("<gray>Your ranks, tiers", "<gray>and play time.", "", "<green>▶ Click to view")
+                        .lore("<gray>Your ranks, tiers", "<gray>and play time.", "", "Click to view")
                         .tag(this.key, "profile")
                         .build()
                 );
@@ -136,7 +136,7 @@ public final class Hub implements Listener {
                     8,
                     Items.of(Material.KNOWLEDGE_BOOK)
                         .name("<aqua><b>Server Info")
-                        .lore("<gray>Links, commands and rules.", "", "<green>▶ Click to read")
+                        .lore("<gray>Links, commands and rules.", "", "Click to read")
                         .tag(this.key, "info")
                         .build()
                 );
@@ -352,7 +352,7 @@ public final class Hub implements Listener {
                     if (this.fighting.contains(o.getUniqueId()) || o.equals(victim)) {
                         o.sendMessage(
                             Text.mm(
-                                "<red>⚔ <white>"
+                                "<white>"
                                     + Text.esc(victim.getName())
                                     + " <gray>was slain by <white>"
                                     + Text.esc(killer.getName())

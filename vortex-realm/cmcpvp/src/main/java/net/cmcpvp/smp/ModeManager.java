@@ -1619,7 +1619,7 @@ public final class ModeManager {
                     (w + "_spectate").toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_-]", ""),
                     spec,
                     admin.getName(),
-                    List.of("<b><gradient:#B5F2FF:#33C3FF:{phase}>SPECTATE</gradient></b>", "<gray>Watch live matches", "{blink}▶ Click"),
+                    List.of("<b><gradient:#B5F2FF:#33C3FF:{phase}>SPECTATE</gradient></b>", "<gray>Watch live matches", "{blink}Click"),
                     Npc.Action.MENU,
                     "spectate"
                 );
@@ -1639,7 +1639,7 @@ public final class ModeManager {
         out.add(
             new NpcPlan(
                 w + "_duels",
-                List.of("<b><gradient:#8FE9FF:#2E9BFF:{phase}>DUELS</gradient></b>", "<gray>{players} in PvP", "{blink}▶ Click to queue"),
+                List.of("<b><gradient:#8FE9FF:#2E9BFF:{phase}>DUELS</gradient></b>", "<gray>{players} in PvP", "{blink}Click to queue"),
                 Npc.Action.MENU,
                 "duels",
                 Material.DIAMOND_SWORD
@@ -1648,7 +1648,7 @@ public final class ModeManager {
         out.add(
             new NpcPlan(
                 w + "_ranked",
-                List.of("<b><gradient:#FFF3A0:#FF9F00:{phase}>RANKED</gradient></b>", "<gray>LT5 → HT1", "{blink}▶ Click to queue"),
+                List.of("<b><gradient:#FFF3A0:#FF9F00:{phase}>RANKED</gradient></b>", "<gray>LT5 → HT1", "{blink}Click to queue"),
                 Npc.Action.MENU,
                 "ranked",
                 Material.NETHERITE_SWORD
@@ -1657,7 +1657,7 @@ public final class ModeManager {
         out.add(
             new NpcPlan(
                 w + "_ffa",
-                List.of("<b><gradient:#FF8A8A:#D90000:{phase}>FREE FOR ALL</gradient></b>", "{blink}▶ Click to fight"),
+                List.of("<b><gradient:#FF8A8A:#D90000:{phase}>FREE FOR ALL</gradient></b>", "{blink}Click to fight"),
                 Npc.Action.MENU,
                 "ffa",
                 Material.NETHERITE_AXE
@@ -1666,7 +1666,7 @@ public final class ModeManager {
         out.add(
             new NpcPlan(
                 w + "_leaderboard",
-                List.of("<b><gradient:#A8FF8A:#1FAF5A:{phase}>LEADERBOARDS</gradient></b>", "{blink}▶ Top players"),
+                List.of("<b><gradient:#A8FF8A:#1FAF5A:{phase}>LEADERBOARDS</gradient></b>", "{blink}Top players"),
                 Npc.Action.MENU,
                 "leaderboard",
                 Material.EMERALD
@@ -1675,7 +1675,7 @@ public final class ModeManager {
         out.add(
             new NpcPlan(
                 w + "_kiteditor",
-                List.of("<b><gradient:#F3B5FF:#B04DFF:{phase}>KIT EDITOR</gradient></b>", "{blink}▶ Arrange kits"),
+                List.of("<b><gradient:#F3B5FF:#B04DFF:{phase}>KIT EDITOR</gradient></b>", "{blink}Arrange kits"),
                 Npc.Action.MENU,
                 "kiteditor",
                 Material.BOOK
@@ -1684,7 +1684,7 @@ public final class ModeManager {
         out.add(
             new NpcPlan(
                 w + "_party",
-                List.of("<b><gradient:#FFF07A:#FFB300:{phase}>PARTIES</gradient></b>", "<gray>Play with friends", "{blink}▶ Click"),
+                List.of("<b><gradient:#FFF07A:#FFB300:{phase}>PARTIES</gradient></b>", "<gray>Play with friends", "{blink}Click"),
                 Npc.Action.MENU,
                 "party",
                 Material.CAKE
@@ -1693,7 +1693,7 @@ public final class ModeManager {
         out.add(
             new NpcPlan(
                 w + "_settings",
-                List.of("<b><gradient:#F0F0F0:#8A8A8A:{phase}>SETTINGS</gradient></b>", "{blink}▶ Your options"),
+                List.of("<b><gradient:#F0F0F0:#8A8A8A:{phase}>SETTINGS</gradient></b>", "{blink}Your options"),
                 Npc.Action.MENU,
                 "settings",
                 Material.COMPARATOR
@@ -1702,21 +1702,21 @@ public final class ModeManager {
         out.add(
             new NpcPlan(
                 w + "_spectate",
-                List.of("<b><gradient:#B5F2FF:#33C3FF:{phase}>SPECTATE</gradient></b>", "<gray>Watch live matches", "{blink}▶ Click"),
+                List.of("<b><gradient:#B5F2FF:#33C3FF:{phase}>SPECTATE</gradient></b>", "<gray>Watch live matches", "{blink}Click"),
                 Npc.Action.MENU,
                 "spectate",
                 Material.ENDER_EYE
             )
         );
         // big lobbies (The Fracture) have a spot for each of these too; smaller ones stop at the eight above
-        out.add(new NpcPlan(w + "_bots", List.of("<b><gradient:#B8FF8A:#2FB52F:{phase}>BOT PRACTICE</gradient></b>", "<gray>Train against bots", "{blink}▶ Click"), Npc.Action.COMMAND, "bot", Material.ZOMBIE_HEAD));
-        out.add(new NpcPlan(w + "_events", List.of("<b><gradient:#FFE08A:#FF6A00:{phase}>TOURNAMENTS</gradient></b>", "<gray>Events and brackets", "{blink}▶ Click"), Npc.Action.MENU, "events", Material.GOLDEN_HELMET));
-        out.add(new NpcPlan(w + "_cosmetics", List.of("<b><gradient:#FF9CF0:#A64DFF:{phase}>COSMETICS</gradient></b>", "<gray>Trims, shields and more", "{blink}▶ Click"), Npc.Action.COMMAND, "cosmetics", Material.AMETHYST_SHARD));
-        out.add(new NpcPlan(w + "_stats", List.of("<b><gradient:#9AD8FF:#3A7BFF:{phase}>YOUR STATS</gradient></b>", "<gray>Elo, wins and streaks", "{blink}▶ Click"), Npc.Action.MENU, "stats", Material.PAPER));
-        out.add(new NpcPlan(w + "_welcome", List.of("<b><gradient:#FFFFFF:#FFD54A:{phase}>NEW HERE?</gradient></b>", "<gray>How everything works", "{blink}▶ Click"), Npc.Action.MENU, "welcome", Material.WRITABLE_BOOK));
+        out.add(new NpcPlan(w + "_bots", List.of("<b><gradient:#B8FF8A:#2FB52F:{phase}>BOT PRACTICE</gradient></b>", "<gray>Train against bots", "{blink}Click"), Npc.Action.COMMAND, "bot", Material.ZOMBIE_HEAD));
+        out.add(new NpcPlan(w + "_events", List.of("<b><gradient:#FFE08A:#FF6A00:{phase}>TOURNAMENTS</gradient></b>", "<gray>Events and brackets", "{blink}Click"), Npc.Action.MENU, "events", Material.GOLDEN_HELMET));
+        out.add(new NpcPlan(w + "_cosmetics", List.of("<b><gradient:#FF9CF0:#A64DFF:{phase}>COSMETICS</gradient></b>", "<gray>Trims, shields and more", "{blink}Click"), Npc.Action.COMMAND, "cosmetics", Material.AMETHYST_SHARD));
+        out.add(new NpcPlan(w + "_stats", List.of("<b><gradient:#9AD8FF:#3A7BFF:{phase}>YOUR STATS</gradient></b>", "<gray>Elo, wins and streaks", "{blink}Click"), Npc.Action.MENU, "stats", Material.PAPER));
+        out.add(new NpcPlan(w + "_welcome", List.of("<b><gradient:#FFFFFF:#FFD54A:{phase}>NEW HERE?</gradient></b>", "<gray>How everything works", "{blink}Click"), Npc.Action.MENU, "welcome", Material.WRITABLE_BOOK));
         out.add(new NpcPlan(w + "_parkour", List.of("<b><gradient:#FFB0B0:#FF3B3B:{phase}>PARKOUR SPIRE</gradient></b>", "<gray>Step on the gold plate", "<gray>to start the timer"), Npc.Action.MESSAGE,
             "<gold>Parkour Spire: <gray>step on the <yellow>gold plate</yellow> to start, the gold blocks are checkpoints, reach the flag at the top!", Material.FEATHER));
-        out.add(new NpcPlan(w + "_academy", List.of("<b><gradient:#C8A8FF:#6A3DFF:{phase}>ACADEMY</gradient></b>", "<gray>Lessons for every mode", "{blink}▶ Click"), Npc.Action.COMMAND, "learn", Material.ENCHANTED_BOOK));
+        out.add(new NpcPlan(w + "_academy", List.of("<b><gradient:#C8A8FF:#6A3DFF:{phase}>ACADEMY</gradient></b>", "<gray>Lessons for every mode", "{blink}Click"), Npc.Action.COMMAND, "learn", Material.ENCHANTED_BOOK));
         return out;
     }
 
@@ -1731,7 +1731,7 @@ public final class ModeManager {
                 plans.add(
                     new Plan(
                         w + "_selector",
-                        List.of("<b><gradient:#FFE259:#FFA751:{phase}>SERVER SELECTOR</gradient></b>", "<gray>{online} online", "{blink}▶ Click to play"),
+                        List.of("<b><gradient:#FFE259:#FFA751:{phase}>SERVER SELECTOR</gradient></b>", "<gray>{online} online", "{blink}Click to play"),
                         Npc.Action.SELECTOR,
                         "",
                         Material.COMPASS
@@ -1740,7 +1740,7 @@ public final class ModeManager {
                 plans.add(
                     new Plan(
                         w + "_pvp",
-                        List.of("<b><gradient:#FFD54A:#FF8A00:{phase}>PvP PRACTICE</gradient></b>", "<gray>{players} playing", "{blink}▶ Click to play"),
+                        List.of("<b><gradient:#FFD54A:#FF8A00:{phase}>PvP PRACTICE</gradient></b>", "<gray>{players} playing", "{blink}Click to play"),
                         Npc.Action.LOBBY,
                         "",
                         Material.DIAMOND_SWORD
@@ -1752,7 +1752,7 @@ public final class ModeManager {
                         plans.add(
                             new Plan(
                                 w + "_" + se.id,
-                                List.of(se.name.isEmpty() ? "<b>" + se.id.toUpperCase(Locale.ROOT) : se.name, "{server}", "{blink}▶ Click to join"),
+                                List.of(se.name.isEmpty() ? "<b>" + se.id.toUpperCase(Locale.ROOT) : se.name, "{server}", "{blink}Click to join"),
                                 Npc.Action.SERVER,
                                 se.id,
                                 se.icon
@@ -1772,7 +1772,7 @@ public final class ModeManager {
                     plans.add(
                         new Plan(
                             w + "_hub",
-                            List.of("<b><gradient:#B5F2FF:#7F5CFF:{phase}>HUB</gradient></b>", "{blink}▶ Back to the hub"),
+                            List.of("<b><gradient:#B5F2FF:#7F5CFF:{phase}>HUB</gradient></b>", "{blink}Back to the hub"),
                             Npc.Action.HUB,
                             "",
                             Material.NETHER_STAR
@@ -1783,7 +1783,7 @@ public final class ModeManager {
                 plans.add(
                     new Plan(
                         w + "_worlds",
-                        List.of("<b><gradient:#FFE259:#FFA751:{phase}>WORLDS</gradient></b>", "<gray>{online} online", "{blink}▶ Pick a world"),
+                        List.of("<b><gradient:#FFE259:#FFA751:{phase}>WORLDS</gradient></b>", "<gray>{online} online", "{blink}Pick a world"),
                         Npc.Action.SELECTOR,
                         "",
                         Material.COMPASS
@@ -1805,7 +1805,7 @@ public final class ModeManager {
     public ItemStack selectorItem() {
         return Items.of(Material.COMPASS)
             .name("<b><gradient:#FFE066:#FFAA00>Server Selector</gradient></b>")
-            .lore("<gray>Practice, the SMP server", "<gray>and every other server.", "", "<green>▶ Click to choose")
+            .lore("<gray>Practice, the SMP server", "<gray>and every other server.", "", "Click to choose")
             .tag(this.hubItemKey, "selector")
             .glint(true)
             .hideAll()

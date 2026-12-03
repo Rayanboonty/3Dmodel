@@ -202,12 +202,12 @@ public final class Regions implements TabExecutor, org.bukkit.event.Listener {
 
             hover.add(Text.mm(here ? "<green>● You are connected here <gray>(" + Fmt.pingColored(p.getPing()) + "<gray>)" : "<gray>Another server"));
             hover.add(Component.empty());
-            hover.add(Text.mm(here ? "<yellow>▶ Click to make it your preferred region" : "<green>▶ Click to move to this region"));
+            hover.add(Text.mm(here ? "Click to make it your preferred region" : "Click to move to this region"));
             Component flag = this.flag(r, p);
             tiles.add(
                 new LobbyDialogs.Tile(
                     Items.of(here ? Material.RECOVERY_COMPASS : Material.COMPASS).glint(fav).build(),
-                    flag.append(Text.mm((here ? "<green>" : "<white>") + "<b>" + Text.esc(r.name) + "</b>" + (fav ? " <gold>★" : ""))),
+                    flag.append(Text.mm((here ? "<green>" : "<white>") + "<b>" + Text.esc(r.name) + "</b>" + (fav ? " " : ""))),
                     Text.mm(
                         "<gray>"
                             + Text.esc(r.location.isBlank() ? r.name : r.location)

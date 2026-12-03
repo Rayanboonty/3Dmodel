@@ -77,7 +77,7 @@ public final class AdminDialogs {
         }
 
         h.add(Component.empty());
-        h.add(Text.mm("<green>▶ Click to open"));
+        h.add(Text.mm("Click to open"));
         return new LobbyDialogs.Tile(new ItemStack(icon), Text.mm(name), Text.mm(line), h, click);
     }
 
@@ -130,7 +130,7 @@ public final class AdminDialogs {
             }
 
             hover.add(Component.empty());
-            hover.add(Text.mm(on ? "<green>✔ In use" : "<green>▶ Click to use it everywhere"));
+            hover.add(Text.mm(on ? "<green>✔ In use" : "Click to use it everywhere"));
             tiles.add(
                 new LobbyDialogs.Tile(
                     new ItemStack(icons[i++ % icons.length]),
@@ -182,7 +182,7 @@ public final class AdminDialogs {
             hover.add(Component.empty());
             hover.add(Text.mm("<gray>Layout: <white>" + (!d.columns() ? "normal player list" : (d.sections().contains(",") ? "columns" : "one column"))));
             hover.add(Component.empty());
-            hover.add(Text.mm(on ? "<green>✔ In use" : "<green>▶ Click to use it for everyone"));
+            hover.add(Text.mm(on ? "<green>✔ In use" : "Click to use it for everyone"));
             tiles.add(
                 new LobbyDialogs.Tile(
                     new ItemStack(d.icon()),
@@ -986,9 +986,9 @@ public final class AdminDialogs {
             tiles.add(
                 new LobbyDialogs.Tile(
                     new ItemStack(t.wall() ? Material.STONE_BRICK_WALL : Material.BRICKS),
-                    Text.mm((t.wall() ? "<aqua>▬ " : "<gold>✦ ") + "<b>" + t.display),
+                    Text.mm((t.wall() ? "<aqua>▬ " : "") + "<b>" + t.display),
                     Text.mm("<gray>" + (t.wall() ? "Wall, any length" : "Small build")),
-                    List.of(Text.mm("<gold><b>" + t.display), Text.mm("<green>▶ Click: preview or build")),
+                    List.of(Text.mm("<gold><b>" + t.display), Text.mm("Click: preview or build")),
                     () -> this.smallBuild(p, t)
                 )
             );
@@ -1192,11 +1192,11 @@ public final class AdminDialogs {
 
             hover.add(Component.empty());
             hover.add(Text.mm("<gray>Size: <white>radius " + s.radius));
-            hover.add(Text.mm("<green>▶ Click: 3D preview or build"));
+            hover.add(Text.mm("Click: 3D preview or build"));
             tiles.add(
                 new LobbyDialogs.Tile(
                     new ItemStack(styleIcon(s)),
-                    Text.mm((s == featured ? "<yellow>★ " : "") + "<gold><b>" + name),
+                    Text.mm((s == featured ? "" : "") + "<gold><b>" + name),
                     Text.mm("<gray>Radius " + s.radius + (s.big() ? "" : " <dark_gray>• small plaza")),
                     hover,
                     () -> this.buildStyle(p, s)
@@ -1313,7 +1313,7 @@ public final class AdminDialogs {
                     Text.mm(k.color + "<b>" + Text.esc(k.displayName)),
                     Text.mm("<white>" + n + "</white> <gray>map" + (n == 1 ? "" : "s") + " <dark_gray>• ").append(Text.mm(mode)),
                     List.of(
-                        Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Text.mm(mode), Component.empty(), Text.mm("<green>▶ Click to choose its arenas")
+                        Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Text.mm(mode), Component.empty(), Text.mm("Click to choose its arenas")
                     ),
                     () -> this.kitArenas(p, k)
                 )
@@ -1353,7 +1353,7 @@ public final class AdminDialogs {
                         new ItemStack(i == 0 ? Material.ENCHANTED_BOOK : Material.BOOK),
                         Text.mm((i == 0 ? "<green><b>" : "<white><b>") + when),
                         Text.mm("<gray>" + kb + " KB" + (i == 0 ? " <dark_gray>• <green>newest" : "")),
-                        List.of(Text.mm("<white><b>" + f), Component.empty(), Text.mm("<yellow>▶ Click to restore it")),
+                        List.of(Text.mm("<white><b>" + f), Component.empty(), Text.mm("Click to restore it")),
                         () -> {
                             p.closeDialog();
                             this.plugin
@@ -1433,7 +1433,7 @@ public final class AdminDialogs {
                         new ItemStack(newest ? Material.SHULKER_BOX : Material.CHEST),
                         Text.mm((newest ? "<green><b>" : "<white><b>") + when),
                         Text.mm("<gray>" + kb + " KB" + (newest ? " <dark_gray>• <green>newest" : "")),
-                        List.of(Text.mm("<white><b>" + f), Component.empty(), Text.mm("<yellow>▶ Click to restore it")),
+                        List.of(Text.mm("<white><b>" + f), Component.empty(), Text.mm("Click to restore it")),
                         () -> {
                             p.closeDialog();
                             this.plugin
@@ -1520,7 +1520,7 @@ public final class AdminDialogs {
                             Text.mm("<gray>Given by: <white>/rank set</white> or <white>cmcpvp.rank." + r.id),
                             Text.mm("<gray>Gives: <white>" + Text.esc(String.join(", ", ranks.permissionsOf(r)))),
                             Component.empty(),
-                            Text.mm("<green>▶ Click to edit")
+                            Text.mm("Click to edit")
                         ),
                         () -> this.rank(p, r)
                     )
@@ -1791,7 +1791,7 @@ public final class AdminDialogs {
             }
 
             hover.add(Component.empty());
-            hover.add(Text.mm("<green>▶ Click to tick permissions"));
+            hover.add(Text.mm("Click to tick permissions"));
             tiles.add(
                 new LobbyDialogs.Tile(
                     new ItemStack(groupIcon(g)),
@@ -1967,7 +1967,7 @@ public final class AdminDialogs {
                         Text.mm("<white><b>" + Text.esc(m.name())),
                         Text.mm("<gray>Has it through: <white>" + Text.esc(m.how())),
                         Component.empty(),
-                        Text.mm(byCommand ? "<red>▶ Click to take the rank away" : "<gray>Change it where it comes from")
+                        Text.mm(byCommand ? "Click to take the rank away" : "<gray>Change it where it comes from")
                     ),
                     () -> {
                         if (!byCommand) {
@@ -2129,7 +2129,7 @@ public final class AdminDialogs {
                         Text.mm("<white><b>" + f),
                         Text.mm("<gray>" + v.playerFiles(f) + " player inventory files"),
                         Component.empty(),
-                        Text.mm("<yellow>▶ Click to restore it at the next start")
+                        Text.mm("Click to restore it at the next start")
                     ),
                     () -> {
                         p.closeDialog();
@@ -2221,7 +2221,7 @@ public final class AdminDialogs {
                         Text.mm("<white><b>" + Text.esc(a.displayName)),
                         Text.mm("<gray>Family: <white>" + a.pool.toLowerCase(Locale.ROOT)),
                         Component.empty(),
-                        Text.mm(on ? "<red>▶ Click to remove it from " + Text.esc(k.displayName) : "<green>▶ Click to add it to " + Text.esc(k.displayName))
+                        Text.mm(on ? "Click to remove it from " + Text.esc(k.displayName) : "Click to add it to " + Text.esc(k.displayName))
                     ),
                     () -> {
                         if (k.arenas.isEmpty()) {
@@ -2349,7 +2349,7 @@ public final class AdminDialogs {
         List<LobbyDialogs.Tile> tiles = new ArrayList<>();
 
         for (String w : all.subList(pg * per, Math.min(all.size(), pg * per + per))) {
-            List<Component> hover = List.of(Text.mm("<white>" + Text.esc(w)), Text.mm(w.startsWith("=") ? "<gray>Whole word only" : "<gray>Also inside longer words"), Component.empty(), Text.mm("<red>▶ Click to remove"));
+            List<Component> hover = List.of(Text.mm("<white>" + Text.esc(w)), Text.mm(w.startsWith("=") ? "<gray>Whole word only" : "<gray>Also inside longer words"), Component.empty(), Text.mm("Click to remove"));
             tiles.add(new LobbyDialogs.Tile(new ItemStack(blocked ? Material.RED_DYE : Material.LIME_DYE), Text.mm("<white>" + Text.esc(w)), Component.empty(), hover, () -> {
                 if (blocked) {
                     f.removeBlocked(w);
@@ -2401,7 +2401,7 @@ public final class AdminDialogs {
                 Text.mm("<gray>Reason: <white>" + Text.esc(m.reason() == null ? "-" : m.reason())),
                 Text.mm("<gray>By: <white>" + Text.esc(m.by() == null ? "-" : m.by())),
                 Component.empty(),
-                Text.mm("<green>▶ Click to unmute or extend")
+                Text.mm("Click to unmute or extend")
             );
             tiles.add(new LobbyDialogs.Tile(new ItemStack(Material.PLAYER_HEAD), Text.mm("<white>" + Text.esc(m.name())), Text.mm("<gray>" + ChatFilter.fmt(m.left()) + " left"), hover, () -> this.plugin.dialogs().choice(
                 p, LobbyDialogs.title("Muted Players", m.name()), "What to do", List.of(
@@ -2497,10 +2497,10 @@ public final class AdminDialogs {
 
         hover.add(Text.mm("<dark_gray>" + o.path));
         hover.add(Text.mm(switch (o.type) {
-            case BOOL -> "<green>▶ Click to toggle";
-            case ENUM -> "<green>▶ Click for the next value";
-            case STRING_LIST -> "<green>▶ Click to edit the lines";
-            default -> "<green>▶ Click to change";
+            case BOOL -> "Click to toggle";
+            case ENUM -> "Click for the next value";
+            case STRING_LIST -> "Click to edit the lines";
+            default -> "Click to change";
         }));
         return new LobbyDialogs.Tile(new ItemStack(o.icon), Text.mm("<gold><b>" + Text.esc(o.name)), Text.mm(value(o, v)), hover, () -> this.edit(p, o));
     }

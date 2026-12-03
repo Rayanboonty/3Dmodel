@@ -180,7 +180,7 @@ public final class Fighters implements Listener {
         LivingEntity e = (LivingEntity)at.getWorld().spawnEntity(at, k.type);
         e.getPersistentDataContainer().set(this.realm.riftKey, PersistentDataType.BYTE, (byte)1);
         e.getPersistentDataContainer().set(this.kindKey, PersistentDataType.STRING, k.name());
-        e.customName(Text.mm("<color:" + k.color + "><b>" + k.display + (k == Kind.AVENGER && prey != null ? " <white>⚔ hunting " + Text.esc(prey.getName()) : "")));
+        e.customName(Text.mm("<color:" + k.color + "><b>" + k.display + (k == Kind.AVENGER && prey != null ? " hunting " + Text.esc(prey.getName()) : "")));
         e.setCustomNameVisible(k == Kind.AVENGER);
         e.setRemoveWhenFarAway(true);
         if (e instanceof Zombie z) {
@@ -358,7 +358,7 @@ public final class Fighters implements Listener {
         Realm.PlayerState st = this.realm.state(k);
         if (kind == Kind.AVENGER) {
             st.vendetta = 0;
-            k.sendMessage(Text.mm("<gold>⚔ You slew the Avenger. <gray>The Rift will think twice before hunting you again."));
+            k.sendMessage(Text.mm("You slew the Avenger. <gray>The Rift will think twice before hunting you again."));
             this.realm.storyEngine.apply(k, List.of("title:Avenger's Bane", "shards:10"));
             Snd.play(k, Snd.CHALLENGE, 1.0F, 1.0F);
             return;

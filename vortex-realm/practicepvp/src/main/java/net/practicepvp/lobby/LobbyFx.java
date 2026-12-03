@@ -243,7 +243,9 @@ public final class LobbyFx implements Listener {
             p.setVelocity(v.clone());
             Snd.play(p, "entity.firework_rocket.launch", 1.0F, 0.9F);
             Snd.play(p, "entity.breeze.jump", 0.8F, 1.2F);
-            p.getWorld().spawnParticle(Particle.FIREWORK, p.getLocation().add(0.0, 0.3, 0.0), 24, 0.35, 0.1, 0.35, 0.08);
+            if (!net.practicepvp.fx.Fx.clean()) {
+                p.getWorld().spawnParticle(Particle.FIREWORK, p.getLocation().add(0.0, 0.3, 0.0), 24, 0.35, 0.1, 0.35, 0.08);
+            }
         });
     }
 
@@ -271,7 +273,8 @@ public final class LobbyFx implements Listener {
         }
 
         World w = Bukkit.getWorld(this.world);
-        if (w == null) {
+        // 1.1.0: clean visuals = no glowing sparks or motes in the lobby
+        if (w == null || net.practicepvp.fx.Fx.clean()) {
             return;
         }
 

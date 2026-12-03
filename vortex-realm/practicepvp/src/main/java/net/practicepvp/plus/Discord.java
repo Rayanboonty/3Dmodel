@@ -148,7 +148,7 @@ public final class Discord implements Listener {
         MatchTeam l = e.match().otherTeam(w);
         if (this.plus.config().bool("discord.post-ranked-results", true) && l != null) {
             String kit = Text.plain(Text.mm(e.match().kit.displayName));
-            this.post("⚔️ **" + names(w) + "** beat **" + names(l) + "** in ranked " + kit + " (" + e.match().durationSeconds() + "s)");
+            this.post("️ **" + names(w) + "** beat **" + names(l) + "** in ranked " + kit + " (" + e.match().durationSeconds() + "s)");
         }
 
         if (this.botOn()) {

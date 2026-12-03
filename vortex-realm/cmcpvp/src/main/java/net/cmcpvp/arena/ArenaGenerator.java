@@ -70,7 +70,7 @@ public final class ArenaGenerator {
             + Cfg.bool(Opt.COLOSSEUM_BARRIERS)
             + (net.cmcpvp.build.ArenaLandscape.enabled() ? "/land" : "/bare")
             // 1.0.15: the court and pro arenas were rebuilt (trees, new main buildings) - they are made again once
-            + (theme.court != null || theme.pro != null || theme.master != null ? "/t15" : "");
+            + (theme.court != null || theme.pro != null || theme.master != null ? "/t17" : "");
     }
 
     public static boolean onFloor(ArenaTheme theme, int size, Cuboid bounds, int x, int z) {

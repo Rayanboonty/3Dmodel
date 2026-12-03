@@ -492,11 +492,11 @@ public final class Welcome implements Listener, TabExecutor {
             );
         }
 
-        b.add(this.btn(p, "<#FFB020><b>▶ Start the guide", "<gray>A quick tour that follows you", 150, () -> {
+        b.add(this.btn(p, "<#FFB020>Start the guide", "<gray>A quick tour that follows you", 150, () -> {
             p.closeDialog();
             this.startGuide(p);
         }));
-        b.add(this.btn(p, "<#3DDC84><b>⚔ Play now", "<gray>Open the Duels menu", 150, () -> {
+        b.add(this.btn(p, "<#3DDC84>Play now", "<gray>Open the Duels menu", 150, () -> {
             p.closeDialog();
             if (this.plugin.sessions().state(p) == PlayerState.LOBBY) {
                 this.plugin.dialogs().openQueue(p, true, Dialogs.QueueTab.MOST_PLAYED);
@@ -517,7 +517,7 @@ public final class Welcome implements Listener, TabExecutor {
             Tasks.later(60L, () -> {
                 if (p.isOnline()) {
                     // 1.0.17: the lobby tour first, then the welcome screen
-                    if (Cfg.bool(Opt.LOBBY_TOUR) && this.plugin.lobbyTour() != null
+                    if (Cfg.bool(Opt.LOBBY_TOUR) && !net.practicepvp.fx.Fx.clean() && this.plugin.lobbyTour() != null
                         && this.plugin.sessions().state(p) == net.practicepvp.session.PlayerState.LOBBY) {
                         this.plugin.lobbyTour().play(p, () -> this.show(p));
                     } else {

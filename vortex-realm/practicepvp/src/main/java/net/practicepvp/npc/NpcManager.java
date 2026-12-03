@@ -949,7 +949,7 @@ public final class NpcManager implements Listener, CommandExecutor, TabCompleter
                     new ItemStack(Material.PLAYER_HEAD),
                     Text.mm(name),
                     Text.mm("<gray>" + Text.esc(n.describe()) + " <dark_gray>• " + Text.esc(where)),
-                    List.of(Text.mm(name), Text.mm("<dark_gray>id: " + n.id), Component.empty(), Text.mm("<green>▶ Click to edit")),
+                    List.of(Text.mm(name), Text.mm("<dark_gray>id: " + n.id), Component.empty(), Text.mm("Click to edit")),
                     () -> this.edit(p, n)
                 )
             );

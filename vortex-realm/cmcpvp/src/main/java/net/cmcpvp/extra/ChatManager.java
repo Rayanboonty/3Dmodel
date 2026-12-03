@@ -275,7 +275,7 @@ public final class ChatManager implements Listener, TabExecutor {
 
         lines.add(Text.mm("<gray>Playing: ").append(modeTag.equals(Component.empty()) ? Text.mm("<white>SMP") : modeTag));
         lines.add(Component.empty());
-        lines.add(Text.mm("<green>▶ Click <gray>for the profile  <yellow>⇧ Shift-click <gray>to message"));
+        lines.add(Text.mm("Click <gray>for the profile  <yellow>⇧ Shift-click <gray>to message"));
         return Component.join(JoinConfiguration.newlines(), lines);
     }
 

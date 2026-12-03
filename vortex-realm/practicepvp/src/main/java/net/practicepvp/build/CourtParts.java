@@ -257,22 +257,18 @@ abstract class CourtParts extends MegaVoxels {
      * A hanging cloth (wool) on a face: width wide, from yTop down len blocks with a pointed end, hung from a dark rod;
      * a trim row at the top and an emblem (a small diamond) a third of the way down.
      */
+    /**
+     * A hanging banner on a face. 1.1.0: real wall banners (clean, like hand-built maps) instead of a cloth of wool
+     * blocks: one banner per column across the width, a second row below for long ones, on a dark rod.
+     */
     protected void cloth(Face f, int uc, int yTop, int width, int len, String main, String trim, String emblem) {
         int hw = width / 2;
-        int ey = len / 3 + 1;
+        String colour = main.endsWith("_wool") ? main.substring(0, main.length() - 5) : "red";
+        String bannerBlock = colour + "_wall_banner[facing=" + f.front() + "]";
         for (int du = -hw; du <= hw; du++) {
-            int tip = hw - Math.abs(du);
-            for (int k = 0; k < len + tip; k++) {
-                String b = k == 0 && trim != null ? trim : main;
-                if (emblem != null && (du == 0 && Math.abs(k - ey) <= 1 || Math.abs(du) == 1 && k == ey && width >= 3)) {
-                    b = emblem;
-                }
-
-                if (trim != null && k == len + tip - 1 && du == 0) {
-                    b = trim;
-                }
-
-                f.set(uc + du, yTop - k, -1, b);
+            f.set(uc + du, yTop, -1, bannerBlock);
+            if (len >= 5) {
+                f.set(uc + du, yTop - 2, -1, bannerBlock);
             }
         }
 
@@ -685,5 +681,284 @@ abstract class CourtParts extends MegaVoxels {
         }
 
         this.set(x, y + h, z, light);
+    }
+
+    // ------------------------------------------------------------------ 1.1.0: PvPHQ-style floors
+
+    /** What a floor is made of, read from the blocks the design put there. */
+    protected enum Ground { GREEN, SAND, STONE, SNOW, DARK }
+
+    private long dseed;
+
+    private Ground groundKind(java.util.function.DoubleBinaryOperator sd, int r) {
+        int[] c = new int[Ground.values().length];
+        for (int x = -r; x <= r; x += 2) {
+            for (int z = -r; z <= r; z += 2) {
+                if (sd.applyAsDouble(x, z) < -2.0) {
+                    String b = this.get(x, 0, z);
+                    if (b == null) {
+                        continue;
+                    }
+
+                    Ground g = b.contains("snow") || b.contains("ice") ? Ground.SNOW
+                        : b.contains("sand") || b.contains("terracotta") && !b.contains("pink") ? Ground.SAND
+                        : b.contains("blackstone") || b.contains("basalt") || b.contains("magma") || b.contains("netherrack") ? Ground.DARK
+                        : b.contains("grass") || b.contains("moss") || b.contains("dirt") || b.contains("podzol") ? Ground.GREEN
+                        : Ground.STONE;
+                    c[g.ordinal()]++;
+                }
+            }
+        }
+
+        Ground best = Ground.STONE;
+        for (Ground g : Ground.values()) {
+            if (c[g.ordinal()] > c[best.ordinal()]) {
+                best = g;
+            }
+        }
+
+        return best;
+    }
+
+    /** {base, darker shade, lighter accent, light variant} of each floor tone. */
+    private static String[] tone(Ground g) {
+        return switch (g) {
+            case SAND -> new String[]{"cut_sandstone", "sandstone", "smooth_sandstone", "chiseled_sandstone"};
+            case SNOW -> new String[]{"snow_block", "white_concrete_powder", "calcite", "packed_ice"};
+            case DARK -> new String[]{"polished_blackstone", "polished_blackstone_bricks", "deepslate_tiles", "cracked_polished_blackstone_bricks"};
+            case GREEN -> new String[]{"stone_bricks", "mossy_stone_bricks", "polished_andesite", "cracked_stone_bricks"};
+            case STONE -> new String[]{"stone_bricks", "polished_andesite", "smooth_stone", "cracked_stone_bricks"};
+        };
+    }
+
+    /**
+     * 1.1.0: a clean fight floor, the way PvPHQ floors look. One tone of blocks with a few quiet designs: a darker band
+     * along the edge, a medallion in the middle, a thin line from each spawn to it, and a light scatter of one variant.
+     * Nothing stands on it.
+     *
+     * @param sd       signed distance to the floor edge (negative on the floor)
+     * @param r        half size of the area to scan
+     * @param spawn    x of the duel spawns (at -spawn and +spawn, z 0)
+     * @param ffaSpots the FFA spawns (unused here, kept for callers)
+     */
+    protected void dressFloor(long seed, java.util.function.DoubleBinaryOperator sd, int r, int spawn, java.util.List<int[]> ffaSpots) {
+        this.dseed = seed;
+        String[] t = tone(this.groundKind(sd, r));
+        for (int x = -r; x <= r; x++) {
+            for (int z = -r; z <= r; z++) {
+                double d = sd.applyAsDouble(x, z);
+                if (d >= 0.0) {
+                    continue;
+                }
+
+                double rad = Math.hypot(x, z);
+                String b;
+                if (d > -2.0) {
+                    b = t[1];
+                } else if (Math.abs(rad - 6.0) < 0.6) {
+                    b = t[2];
+                } else if (rad < 5.4 && rad > 4.4 || rad < 1.5) {
+                    b = t[1];
+                } else if (z == 0 && Math.abs(x) > 7 && Math.abs(x) < spawn - 2) {
+                    b = t[2];
+                } else {
+                    b = hash3(this.dseed + 7101L, x, 0, z) < 0.08 ? t[3] : t[0];
+                }
+
+                this.set(x, 0, z, b);
+                // nothing on the floor: clear anything a design left standing low on it
+                for (int y = 1; y <= 3; y++) {
+                    String above = this.get(x, y, z);
+                    if (above != null && !above.equals("barrier") && !above.startsWith("air")) {
+                        this.set(x, y, z, "air");
+                    }
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ 1.1.0: pro-builder facade detailing
+
+    /** Stair / slab base name of a wall block, or null when the block isn't a wall material this pass works on. */
+    private static String stairBase(String b) {
+        if (b == null) {
+            return null;
+        }
+
+        int k = b.indexOf('[');
+        String n = k < 0 ? b : b.substring(0, k);
+        return switch (n) {
+            case "stone_bricks", "cracked_stone_bricks", "chiseled_stone_bricks" -> "stone_brick";
+            case "mossy_stone_bricks" -> "mossy_stone_brick";
+            case "cobblestone", "mossy_cobblestone" -> "cobblestone";
+            case "sandstone", "cut_sandstone", "chiseled_sandstone" -> "sandstone";
+            case "smooth_sandstone" -> "smooth_sandstone";
+            case "red_sandstone", "cut_red_sandstone", "smooth_red_sandstone" -> "red_sandstone";
+            case "deepslate_bricks", "cracked_deepslate_bricks" -> "deepslate_brick";
+            case "deepslate_tiles", "cracked_deepslate_tiles" -> "deepslate_tile";
+            case "polished_blackstone_bricks", "cracked_polished_blackstone_bricks" -> "polished_blackstone_brick";
+            case "polished_blackstone" -> "polished_blackstone";
+            case "bricks" -> "brick";
+            case "quartz_block", "quartz_bricks", "smooth_quartz" -> "quartz";
+            case "prismarine_bricks" -> "prismarine_brick";
+            case "dark_prismarine" -> "dark_prismarine";
+            case "red_nether_bricks" -> "red_nether_brick";
+            case "nether_bricks", "cracked_nether_bricks" -> "nether_brick";
+            case "mud_bricks" -> "mud_brick";
+            case "end_stone_bricks" -> "end_stone_brick";
+            case "tuff_bricks" -> "tuff_brick";
+            case "polished_andesite" -> "polished_andesite";
+            case "polished_deepslate" -> "polished_deepslate";
+            default -> n.endsWith("_planks") ? n.substring(0, n.length() - 7) : null;
+        };
+    }
+
+    /** A weathered or accent variant of a wall block, by height and noise (null = keep). */
+    private String variant(String b, int y, double v) {
+        boolean low = y <= 4;
+        return switch (b) {
+            case "stone_bricks" -> low && v < 0.28 ? "mossy_stone_bricks" : (v < (low ? 0.4 : 0.1) ? "cracked_stone_bricks" : null);
+            case "cobblestone" -> low && v < 0.35 ? "mossy_cobblestone" : null;
+            case "sandstone" -> v < 0.12 ? "smooth_sandstone" : (v > 0.94 ? "cut_sandstone" : null);
+            case "deepslate_bricks" -> v < 0.14 ? "cracked_deepslate_bricks" : (v > 0.92 ? "deepslate_tiles" : null);
+            case "deepslate_tiles" -> v < 0.12 ? "cracked_deepslate_tiles" : null;
+            case "polished_blackstone_bricks" -> v < 0.14 ? "cracked_polished_blackstone_bricks" : null;
+            case "nether_bricks" -> v < 0.12 ? "cracked_nether_bricks" : null;
+            case "quartz_block" -> v < 0.1 ? "quartz_bricks" : null;
+            case "bricks" -> low && v < 0.15 ? "mud_bricks" : null;
+            default -> null;
+        };
+    }
+
+    private boolean wallAt(int x, int y, int z) {
+        return stairBase(this.get(x, y, z)) != null;
+    }
+
+    /**
+     * 1.1.0: details every wall and building outside the fight floor the way pro builders do, using only the block each
+     * face is made of: a weathering gradient (mossy and cracked low, clean high, chiseled bands), a stair plinth at the
+     * foot of tall faces, an upside-down stair cornice at their top, pilasters every 7 blocks, and sills, lintels and
+     * shutters round the windows. Only empty cells are added to; the floor and its edge are never touched.
+     */
+    protected void detailFacades(long seed, java.util.function.DoubleBinaryOperator sd) {
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        java.util.List<Object[]> adds = new java.util.ArrayList<>();
+        java.util.List<Object[]> swaps = new java.util.ArrayList<>();
+        int top = Math.min(this.yHi - 2, 90);
+        for (int x = -this.R + 1; x < this.R; x++) {
+            for (int z = -this.R + 1; z < this.R; z++) {
+                if (sd.applyAsDouble(x, z) <= 3.0) {
+                    continue;
+                }
+
+                for (int y = 1; y < top; y++) {
+                    String b = this.get(x, y, z);
+                    String base = stairBase(b);
+                    if (base == null) {
+                        continue;
+                    }
+
+                    // texture: weathering low, a chiseled band every 6 rows on tall walls
+                    double v = hash3(seed + 8101L, x, y, z) * 0.6 + noise(seed + 8203L, x * 2.0 + y * 3.0, z * 2.0 - y) * 0.4;
+                    String var = this.variant(b.indexOf('[') < 0 ? b : b.substring(0, b.indexOf('[')), y, v);
+                    if (y % 6 == 0 && this.wallAt(x, y - 2, z) && this.wallAt(x, y + 2, z) && b.equals("stone_bricks")) {
+                        var = "chiseled_stone_bricks";
+                    } else if (y % 6 == 0 && this.wallAt(x, y - 2, z) && this.wallAt(x, y + 2, z) && b.equals("sandstone")) {
+                        var = "chiseled_sandstone";
+                    }
+
+                    if (var != null) {
+                        swaps.add(new Object[]{x, y, z, var});
+                    }
+
+                    for (int[] d : dirs) {
+                        int ax = x + d[0];
+                        int az = z + d[1];
+                        if (!this.empty(ax, y, az) || sd.applyAsDouble(ax, az) <= 3.0) {
+                            continue;
+                        }
+
+                        // a flat face here: the wall goes on to both sides along the face
+                        boolean flat = this.wallAt(x + d[1], y, z + d[0]) && this.wallAt(x - d[1], y, z - d[0])
+                            && this.empty(ax + d[1], y, az + d[0]) && this.empty(ax - d[1], y, az - d[0]);
+                        if (!flat) {
+                            continue;
+                        }
+
+                        String toWall = dir(-d[0], -d[1]);
+                        boolean tallBelow = this.wallAt(x, y + 1, z) && this.wallAt(x, y + 2, z) && this.wallAt(x, y + 3, z);
+                        boolean groundBelow = !this.empty(ax, y - 1, az) && !this.empty(x, y - 1, z);
+                        // plinth: a stair at the foot of a tall face
+                        if (groundBelow && tallBelow) {
+                            adds.add(new Object[]{ax, y, az, stairsOf(base, toWall, false)});
+                            continue;
+                        }
+
+                        // cornice: an upside-down stair under the top edge of a tall face
+                        boolean topEdge = !this.wallAt(x, y + 1, z) && this.wallAt(x, y - 1, z) && this.wallAt(x, y - 2, z) && this.wallAt(x, y - 3, z);
+                        if (topEdge && this.empty(ax, y - 1, az)) {
+                            adds.add(new Object[]{ax, y, az, stairsOf(base, toWall, true)});
+                            continue;
+                        }
+
+                        // pilasters every 7 blocks along the face, from the plinth up, capped by the cornice
+                        int along = d[0] == 0 ? x : z;
+                        if (Math.floorMod(along, 7) == 0 && this.wallAt(x, y - 1, z) && this.wallAt(x, y + 1, z) && y % 6 != 0) {
+                            String pil = base.contains("quartz") ? "quartz_pillar" : (base.startsWith("sandstone") ? "cut_sandstone"
+                                : (b.endsWith("_planks") ? "stripped_" + base + (base.equals("crimson") || base.equals("warped") ? "_stem" : "_log") : b));
+                            adds.add(new Object[]{ax, y, az, pil});
+                        }
+                    }
+                }
+
+                // windows: a sill under and a lintel over each glass pane set in a wall, shutters at its sides
+                for (int y = 2; y < top; y++) {
+                    String g = this.get(x, y, z);
+                    if (g == null || !g.contains("glass")) {
+                        continue;
+                    }
+
+                    for (int[] d : dirs) {
+                        int ax = x + d[0];
+                        int az = z + d[1];
+                        if (!this.empty(ax, y, az) || sd.applyAsDouble(ax, az) <= 3.0) {
+                            continue;
+                        }
+
+                        String below = this.get(x, y - 1, z);
+                        String above = this.get(x, y + 1, z);
+                        String toWall = dir(-d[0], -d[1]);
+                        if (stairBase(below) != null && this.empty(ax, y - 1, az)) {
+                            adds.add(new Object[]{ax, y - 1, az, stairsOf(stairBase(below), toWall, false)});
+                        }
+
+                        if (stairBase(above) != null && this.empty(ax, y + 1, az)) {
+                            adds.add(new Object[]{ax, y + 1, az, stairsOf(stairBase(above), toWall, true)});
+                        }
+
+                        for (int s = -1; s <= 1; s += 2) {
+                            int sx = x + d[1] * s;
+                            int szz = z + d[0] * s;
+                            if (this.wallAt(sx, y, szz) && this.empty(sx + d[0], y, szz + d[1])) {
+                                adds.add(new Object[]{sx + d[0], y, szz + d[1], "spruce_trapdoor[facing=" + dir(d[0], d[1]) + ",half=bottom,open=true]"});
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        for (Object[] w : swaps) {
+            this.set((Integer)w[0], (Integer)w[1], (Integer)w[2], (String)w[3]);
+        }
+
+        for (Object[] a : adds) {
+            int ax = (Integer)a[0];
+            int ay = (Integer)a[1];
+            int az = (Integer)a[2];
+            if (this.empty(ax, ay, az)) {
+                this.set(ax, ay, az, (String)a[3]);
+            }
+        }
     }
 }

@@ -1,9 +1,9 @@
 {
   "CMCPvP": {
-    "version": "1.0.18",
-    "url": "https://raw.githubusercontent.com/Rayanboonty/3Dmodel/refs/heads/claude/vortex-realm-pvp-plugin-2x1tq1/vortex-realm/dist/CMCPvP-1.0.18.jar",
-    "sha256": "d4161e9870adc7e47be8038a313d8d7d7bb79586cb98e54eaaa371606abd91e7",
-    "notes": "CMCPVP 1.0.18: rank-up ring removed, /menu is a command only (no hotbar item), pets, shoulder pets and wings removed (PvP only), admin editors in /pvpadmin -> Layout & Placement (main menu buttons, lobby hotbar, scoreboard lines, holograms, leaderboards, NPCs), kit group and order editing (featured kits show first), search every setting and edit list settings in game, flyover and lobby tour fixes"
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/Rayanboonty/3Dmodel/refs/heads/claude/vortex-realm-pvp-plugin-2x1tq1/vortex-realm/dist/CMCPvP-1.1.0.jar",
+    "sha256": "521b461d2e7911e36d8dfdda44b12dda357e39b3e752aad3017456ac3e4f7366",
+    "notes": "CMCPVP 1.1.0 (launch): clean look with no AI-style effects (no capsule, flyovers, 3D cards, rank-up animations, kill or win effects, sparkles, emoji or rainbow text; plain titles and one sound), ranks match the Discord roles (Owner red to white, solid colours for the rest), the Trident water bucket and other kit items work in arenas while the map stays protected, clean one-tone arena floors with detailed walls and real banners (maps rebuild once), a new wooden Club Spawn square (the two black holes are gone), fixes"
   },
   "PracticePvP": {
     "version": "2.14.10",

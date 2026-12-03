@@ -46,7 +46,7 @@ public final class TabManager {
     private static final List<String> CMC_COLORS = List.of("#3B0F7A", "#6A2BE0", "#9B5CFF", "#4FC3FF", "#8FF6FF");
     private static final List<String> OLD_COLORS = List.of("#C0141E", "#E8261C", "#FF4E1F", "#FF7A1A", "#FFB547");
     private boolean refreshQueued;
-    private static final List<String> OLD_HEADER = List.of("", "<b><mood:✦ <server> ✦></b>", "<gray><mode>", "");
+    private static final List<String> OLD_HEADER = List.of("", "<b><mood:<server> ></b>", "<gray><mode>", "");
     private static final List<String> PREV_HEADER = List.of(
         "", "<brand>", "<line>", "<#B9A89A>Playing <mode> <dark_gray>•</dark_gray> <#FFB547><online></#FFB547> <#B9A89A>online", ""
     );

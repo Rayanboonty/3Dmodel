@@ -416,7 +416,7 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
         for (int i = 0; i < 4; i++) {
             String piece = names[i];
             String[] t = this.pieceTrim(p.getUniqueId(), "", piece);
-            tiles.add(tile(hide(new ItemStack(icons[i])), "<gold><b>" + nice(piece), this.trimLabel(t), List.of("<green>▶ Click to choose this piece's trim"),
+            tiles.add(tile(hide(new ItemStack(icons[i])), "<gold><b>" + nice(piece), this.trimLabel(t), List.of("Click to choose this piece's trim"),
                 () -> this.patterns(p, ALL + "@" + piece)));
         }
 
@@ -791,7 +791,7 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
                 this.trimIcon(all),
                 "<gold><b>Armor Trim",
                 "<gray>Every kit: " + this.trimLabel(all),
-                List.of("<gray>A trim pattern and material on all", "<gray>the armor of your kits.", "", "<green>▶ Click to choose"),
+                List.of("<gray>A trim pattern and material on all", "<gray>the armor of your kits.", "", "Click to choose"),
                 () -> this.patterns(p, ALL)
             )
         );
@@ -808,24 +808,24 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
                 new ItemStack(Material.ARMOR_STAND),
                 "<gold><b>Trim per Kit",
                 "<gray>" + (custom == 0 ? "All kits use the same trim" : custom + " kit" + (custom == 1 ? "" : "s") + " with their own trim"),
-                List.of("<gray>Give one kit a different trim", "<gray>(or none).", "", "<green>▶ Click to pick a kit"),
+                List.of("<gray>Give one kit a different trim", "<gray>(or none).", "", "Click to pick a kit"),
                 () -> this.kits(p)
             )
         );
         tiles.add(tile(hide(new ItemStack(Material.NETHERITE_CHESTPLATE)), "<gold><b>Trim per Piece", "<gray>A different trim on each piece",
-            List.of("<gray>Helmet, chestplate, leggings and boots", "<gray>each with their own pattern and material.", "", "<green>▶ Click to choose"), () -> this.pieces(p)));
+            List.of("<gray>Helmet, chestplate, leggings and boots", "<gray>each with their own pattern and material.", "", "Click to choose"), () -> this.pieces(p)));
         SwordSkin skin = SwordSkin.of(d.extra.get("swordskin"));
         tiles.add(tile(new ItemStack(skin == null ? Material.DIAMOND_SWORD : java.util.Objects.requireNonNullElse(Material.matchMaterial(skin.model), Material.STICK)),
             "<gold><b>Sword Skin", skin == null ? "<gray>Normal swords" : "<white>" + skin.display,
-            List.of("<gray>Your swords look like another item.", "<gray>Play more to unlock more.", "", "<green>▶ Click to choose"), () -> this.swordSkins(p)));
+            List.of("<gray>Your swords look like another item.", "<gray>Play more to unlock more.", "", "Click to choose"), () -> this.swordSkins(p)));
         tiles.add(tile(new ItemStack(Material.LEATHER_CHESTPLATE), "<gold><b>Leather Colour", d.extra.get("dye") == null ? "<gray>Natural" : "<" + d.extra.get("dye") + ">" + d.extra.get("dye"),
-            List.of("<gray>Dye the leather armor of your kits.", "", "<green>▶ Click to choose"), () -> this.leatherColours(p)));
+            List.of("<gray>Dye the leather armor of your kits.", "", "Click to choose"), () -> this.leatherColours(p)));
         tiles.add(
             tile(
                 this.shieldIcon(p),
                 "<gold><b>Shield Design",
                 d.shieldBase == null ? "<gray>Plain shield" : "<white>" + nice(d.shieldBase) + " <gray>with " + d.layers.size() + " layer" + (d.layers.size() == 1 ? "" : "s"),
-                List.of("<gray>Base colour and up to " + MAX_LAYERS + " patterns,", "<gray>or a ready-made design.", "", "<green>▶ Click to design"),
+                List.of("<gray>Base colour and up to " + MAX_LAYERS + " patterns,", "<gray>or a ready-made design.", "", "Click to design"),
                 () -> this.shield(p)
             )
         );
@@ -851,7 +851,7 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
                             "<gray>" + (k == CosmeticModels.Kind.PET ? "A chubby pet that follows you and rolls" : (k == CosmeticModels.Kind.WINGS ? "Animated wings on your back" : "A tiny pet on your shoulder")),
                             "<gray>Play more to unlock more <dark_gray>(you: <white>" + String.format(java.util.Locale.ROOT, "%.1f", hours) + "h</white>)",
                             "",
-                            "<green>▶ Click to choose"
+                            "Click to choose"
                         ),
                         () -> this.models(p, k)
                     )
@@ -862,10 +862,10 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
             String collar = d.extra.get("collar");
             tiles.add(tile(new ItemStack(collar == null ? Material.STRING : java.util.Objects.requireNonNullElse(Material.matchMaterial(collar + "_wool"), Material.STRING)),
                 "<gold><b>Pet Collar", collar == null ? "<gray>No collar" : "<white>" + nice(collar) + " collar",
-                List.of("<gray>A coloured collar with a gold tag", "<gray>on the pet that follows you.", "", "<green>▶ Click to choose"), () -> this.collars(p)));
+                List.of("<gray>A coloured collar with a gold tag", "<gray>on the pet that follows you.", "", "Click to choose"), () -> this.collars(p)));
             boolean lead = "on".equals(d.extra.get("lead"));
             tiles.add(tile(new ItemStack(Material.LEAD), "<gold><b>Pet Lead", lead ? "<green>On: you walk your pet" : "<gray>Off",
-                List.of("<gray>A lead from your hand to", "<gray>your pet's collar.", "", "<green>▶ Click to turn " + (lead ? "off" : "on")), () -> {
+                List.of("<gray>A lead from your hand to", "<gray>your pet's collar.", "", "Click to turn " + (lead ? "off" : "on")), () -> {
                     if (lead) {
                         d.extra.remove("lead");
                     } else {
@@ -912,7 +912,7 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
                         k.iconStack(),
                         k.color + "<b>" + Text.esc(k.displayName),
                         own == null ? "<gray>Same as every kit" : this.trimLabel(t),
-                        List.of("<green>▶ Click to choose a trim for this kit"),
+                        List.of("Click to choose a trim for this kit"),
                         () -> this.patterns(p, k.id)
                     )
                 );
@@ -973,7 +973,7 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
                     this.trimIcon(new String[]{pat, mat}),
                     (on ? "<green>✔ " : "") + "<gold><b>" + nice(pat),
                     "<gray>Then pick the material",
-                    List.of("<green>▶ Click to choose its material"),
+                    List.of("Click to choose its material"),
                     () -> this.materials(p, target, pat)
                 )
             );
@@ -1002,7 +1002,7 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
                     this.trimIcon(new String[]{pattern, m}),
                     "<gold><b>" + nice(m),
                     "<gray>" + nice(pattern) + " in " + nice(m),
-                    List.of("<green>▶ Click to use it"),
+                    List.of("Click to use it"),
                     () -> {
                         d.trims.put(target, pattern + ":" + m);
                         this.save(p.getUniqueId());
@@ -1046,7 +1046,7 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
                 this.shieldIcon(p),
                 "<gold><b>Base Colour",
                 d.shieldBase == null ? "<gray>Plain" : "<white>" + nice(d.shieldBase),
-                List.of("<green>▶ Click to change"),
+                List.of("Click to change"),
                 () -> this.baseColours(p)
             )
         );
@@ -1056,7 +1056,7 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
                     new ItemStack(Material.LOOM),
                     "<gold><b>Add a Layer",
                     "<gray>" + d.layers.size() + "/" + MAX_LAYERS + " layers",
-                    List.of("<gray>A banner pattern on top.", "", "<green>▶ Click to add"),
+                    List.of("<gray>A banner pattern on top.", "", "Click to add"),
                     () -> this.layerPatterns(p)
                 )
             );
@@ -1083,7 +1083,7 @@ public final class Cosmetics implements Listener, CommandExecutor, org.bukkit.co
                     withShield(new ItemStack(Material.SHIELD), base, layers),
                     "<aqua><b>" + preset[0],
                     "<gray>Ready-made design",
-                    List.of("<green>▶ Click to use it"),
+                    List.of("Click to use it"),
                     () -> {
                         d.shieldBase = base;
                         d.layers.clear();

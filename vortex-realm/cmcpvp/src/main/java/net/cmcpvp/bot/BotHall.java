@@ -206,7 +206,7 @@ public final class BotHall implements Listener {
             td.setPersistent(true);
             td.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
             td.setShadowed(true);
-            td.text(Text.mm(colourOf(theme) + "<b>" + Text.esc(t.display) + "</b>\n<green>▶ Click to fight a bot"));
+            td.text(Text.mm(colourOf(theme) + "<b>" + Text.esc(t.display) + "</b>\nClick to fight a bot"));
         });
         name.getPersistentDataContainer().set(this.mapKey, PersistentDataType.STRING, theme);
         ids.add(name.getUniqueId().toString());
@@ -237,7 +237,7 @@ public final class BotHall implements Listener {
         TextDisplay name = w.spawn(l.clone().add(0.0, 2.35, 0.0), TextDisplay.class, td -> {
             td.setBillboard(Billboard.CENTER);
             td.setPersistent(true);
-            td.text(Text.mm(title + "\n<gray>▶ Click"));
+            td.text(Text.mm(title + "\nClick"));
         });
         ids.add(name.getUniqueId().toString());
     }

@@ -107,7 +107,7 @@ public final class TierTests implements Listener, CommandExecutor, TabCompleter 
         for (Player t : Bukkit.getOnlinePlayers()) {
             if (t.hasPermission(PERM) && !t.equals(p)) {
                 testers++;
-                t.sendMessage(Text.mm("<#E3172B>▶ <white>" + Text.esc(p.getName()) + "</white> <gray>(").append(Text.mm(ks.tier().mm()))
+                t.sendMessage(Text.mm("<#E3172B><white>" + Text.esc(p.getName()) + "</white> <gray>(").append(Text.mm(ks.tier().mm()))
                     .append(Text.mm("<gray>) joined the ")).append(kit.label())
                     .append(Text.mm(" <gray>test waitlist. <#E3172B><click:run_command:'/testqueue'>[OPEN QUEUE]</click>")));
             }
@@ -201,7 +201,7 @@ public final class TierTests implements Listener, CommandExecutor, TabCompleter 
                 .append(Text.mm(" <dark_gray>|</dark_gray> <gray>" + mins + "m"));
             Component tip = Text.mm(kit.color + "<b>" + Text.esc(kit.displayName) + "</b>\n<gray>Tier ").append(Text.mm(tier))
                 .append(Text.mm("<gray>, peak ")).append(Text.mm(peak))
-                .append(Text.mm("\n<gray>Ping <white>" + p.getPing() + "ms</white>\n\n<#E3172B>▶ <white>Click to start the test duel"));
+                .append(Text.mm("\n<gray>Ping <white>" + p.getPing() + "ms</white>\n\n<#E3172B><white>Click to start the test duel"));
             buttons.add(Dialogs.button(label, tip, 260, d.action(t, () -> {
                 t.closeDialog();
                 this.accept(t, p, kit);

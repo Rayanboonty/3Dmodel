@@ -63,7 +63,7 @@ public final class LeaderboardMenu extends Menu {
                 lore.add("");
                 lore.add("<gray>Your position: " + (pos > 0 ? "<gold>#" + pos : "<dark_gray>unranked"));
                 lore.add("");
-                lore.add("<yellow>▶ Click for the full leaderboard");
+                lore.add("Click for the full leaderboard");
                 this.set(
                     slots[i++],
                     Items.of(k.iconStack()).name(k.color + "<b>" + Text.esc(k.displayName)).lore(lore).hideAll().build(),
@@ -75,7 +75,7 @@ public final class LeaderboardMenu extends Menu {
         List<String> lore = topLines(this.plugin.leaderboards().overall(), 10);
         lore.add("");
         lore.add("<gray>Rank points summed across every kit.");
-        lore.add("<yellow>▶ Click for the full leaderboard");
+        lore.add("Click for the full leaderboard");
         this.set(
             4,
             Items.of(Material.GOLDEN_HELMET).name("<gold><b>Overall").lore(lore).hideAll().glint(true).build(),
@@ -83,7 +83,7 @@ public final class LeaderboardMenu extends Menu {
         );
         this.set(
             49,
-            Items.of(Material.PLAYER_HEAD).skull(this.viewer).name("<gold><b>Your Stats").lore("<yellow>▶ Click to view").build(),
+            Items.of(Material.PLAYER_HEAD).skull(this.viewer).name("<gold><b>Your Stats").lore("Click to view").build(),
             t -> new StatsMenu(this.plugin, this.viewer, this.viewer.getUniqueId(), this.viewer.getName()).open()
         );
     }
@@ -129,7 +129,7 @@ public final class LeaderboardMenu extends Menu {
                         "<gray>Wins: <green>" + e.wins() + " <gray>Losses: <red>" + e.losses(),
                         "<gray>Win rate: <white>" + (total == 0 ? "-" : Fmt.percent((double)e.wins() / total)),
                         "",
-                        "<yellow>▶ Click for full stats"
+                        "Click for full stats"
                     )
                     .build(),
                 c -> this.openStats(e)

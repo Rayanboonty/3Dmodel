@@ -60,17 +60,17 @@ public final class LayoutDialogs {
         b.add(this.btn(p, "<white><b>⚒ Lobby Hotbar", "<gray>Slot, item and name of every hotbar item", 150, () -> this.hotbar(p, Hotbar.Layout.LOBBY)));
         b.add(this.btn(p, "<#E3172B><b>▤ Scoreboard", "<gray>Title, colours and which lines show", 150, () -> this.board(p)));
         b.add(this.btn(p, "<white><b>✎ Holograms", "<gray>Text holograms: move, edit, face, size", 150, () -> this.plugin.textHolograms().menu(p)));
-        b.add(this.btn(p, "<#E3172B><b>🏆 Leaderboard Nearest", "<gray>Edit or move the leaderboard closest to you", 150, () -> {
+        b.add(this.btn(p, "<#E3172B>Leaderboard Nearest", "<gray>Edit or move the leaderboard closest to you", 150, () -> {
             if (!this.plugin.holograms().editNearest(p)) {
                 p.sendMessage(Text.mm("<gray>No leaderboard hologram near you. <white>Holograms → + Leaderboard</white> places one."));
             }
         }));
         b.add(this.btn(p, "<white><b>☺ NPCs", "<gray>Every NPC: move here, face, text, skin", 150, () -> this.plugin.npcs().list(p)));
         if (this.plugin.decos() != null) {
-            b.add(this.btn(p, "<#E3172B><b>✦ Decorations", "<gray>3D decorations in the lobby", 150, () -> this.plugin.decos().menu(p)));
+            b.add(this.btn(p, "<#E3172B>Decorations", "<gray>3D decorations in the lobby", 150, () -> this.plugin.decos().menu(p)));
         }
 
-        b.add(this.btn(p, "<white><b>⚔ Kits", "<gray>Contents, group and order in the menus", 150, () -> {
+        b.add(this.btn(p, "Kits", "<gray>Contents, group and order in the menus", 150, () -> {
             p.closeDialog();
             new net.practicepvp.gui.admin.KitListMenu(this.plugin, p).open();
         }));
@@ -168,7 +168,7 @@ public final class LayoutDialogs {
         }
 
         List<Component> lines = new ArrayList<>();
-        lines.add(Text.mm("<gray>Slots 1-9 from the left. <white>◀ ▶</white> move, <aqua>Item</aqua> = the item in your hand, <red>✖</red> removes."));
+        lines.add(Text.mm("<gray>Slots 1-9 from the left. <white>◀ move, <aqua>Item</aqua> = the item in your hand, <red>✖</red> removes."));
         StringBuilder bar = new StringBuilder("<dark_gray>");
         List<Hotbar.Entry> entries = new ArrayList<>(hb.layout(layout));
         entries.sort(java.util.Comparator.comparingInt(Hotbar.Entry::slot));
@@ -195,7 +195,7 @@ public final class LayoutDialogs {
                 this.applyHotbars();
                 this.hotbar(p, layout);
             }));
-            b.add(this.btn(p, "<white>▶", "<gray>One slot right", 30, () -> {
+            b.add(this.btn(p, "", "<gray>One slot right", 30, () -> {
                 hb.change(layout, a, "slot", Math.min(8, slot + 1));
                 this.applyHotbars();
                 this.hotbar(p, layout);

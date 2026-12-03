@@ -58,6 +58,11 @@ final class StartSequence {
             this.mode = Opt.StartMode.FREEZE;
         }
 
+        // 1.1.0: clean visuals = no capsule, elevator or cage, just a frozen countdown on the spawn
+        if (net.practicepvp.fx.Fx.clean() && (this.mode == Opt.StartMode.ELEVATOR || this.mode == Opt.StartMode.CAPSULE || this.mode == Opt.StartMode.CAGE)) {
+            this.mode = Opt.StartMode.FREEZE;
+        }
+
         this.endTick = this.seconds * 20;
         switch (this.mode) {
             case ELEVATOR:
@@ -114,7 +119,7 @@ final class StartSequence {
                     p.getInventory().setItemInOffHand(ed[40]);
                     p.sendMessage(
                         Text.mm(
-                            "<gold>⚔ <gray>Arrange your kit and <white>crouch + right-click the chest</white> to save it. <white>Hit the gate</white> when you're ready."
+                            "<gray>Arrange your kit and <white>crouch + right-click the chest</white> to save it. <white>Hit the gate</white> when you're ready."
                         )
                     );
                 }

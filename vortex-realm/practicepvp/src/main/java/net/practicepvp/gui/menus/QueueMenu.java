@@ -73,7 +73,7 @@ public final class QueueMenu extends Menu {
             }
 
             lore.add("");
-            lore.add(queued ? "<red>▶ Click to leave this queue" : "<green>▶ Click to join this queue");
+            lore.add(queued ? "Click to leave this queue" : "Click to join this queue");
             ItemStack icon = Items.of(k.iconStack()).name(k.color + "<b>" + Text.esc(k.displayName)).lore(lore).hideAll().glint(queued).build();
             icon.setAmount(Math.max(1, Math.min(icon.getMaxStackSize(), players)));
             this.set(slots[i++], icon, c -> {
@@ -105,7 +105,7 @@ public final class QueueMenu extends Menu {
                 .name(
                     sel ? "<white><b><i>" + Text.plain(Text.mm(label)) : String.valueOf(label)
                 )
-                .lore(sel ? "<gray>Showing" : "<yellow>▶ Click to show")
+                .lore(sel ? "<gray>Showing" : "Click to show")
                 .hideAll()
                 .glint(sel)
                 .build(),
@@ -150,7 +150,7 @@ public final class QueueMenu extends Menu {
                 if (k != null && ax.ready() && i < slots.length) {
                     ItemStack icon = Items.of(k.iconStack())
                         .name(k.color + "<b>" + Text.esc(ax.displayName))
-                        .lore("<gray>" + ax.players.size() + " players", "<gray>Kit: <white>" + Text.esc(k.displayName), "", "<green>▶ Click to join")
+                        .lore("<gray>" + ax.players.size() + " players", "<gray>Kit: <white>" + Text.esc(k.displayName), "", "Click to join")
                         .hideAll()
                         .build();
                     icon.setAmount(Math.max(1, Math.min(icon.getMaxStackSize(), ax.players.size())));

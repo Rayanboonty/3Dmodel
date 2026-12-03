@@ -94,10 +94,10 @@ public final class SettingsDialogs {
             buttons.add(this.btn(p, "<#FF5C5C>■ <white>Privacy", "<gray>Requests, teleports, location and visibility", () -> this.privacy(p)));
             buttons.add(this.btn(p, "<#FFB547>☰ <white>Chat", "<gray>Messages, spectator chat and alerts", () -> this.chat(p)));
             buttons.add(this.btn(p, "<#FFE066>✎ <white>Name Tag", "<gray>What shows above your head", () -> this.nameTag(p)));
-            buttons.add(this.btn(p, "<#55FF55>⚔ <white>Gameplay", "<gray>Matchmaking, effects, sounds and the lobby", () -> this.plugin.dialogs().lobby().settings(p, Setting.Category.GAMEPLAY)));
+            buttons.add(this.btn(p, "<#55FF55><white>Gameplay", "<gray>Matchmaking, effects, sounds and the lobby", () -> this.plugin.dialogs().lobby().settings(p, Setting.Category.GAMEPLAY)));
             buttons.add(this.btn(p, "<#55FFFF>◆ <white>Regions", "<gray>Pick the server closest to you", () -> this.regions(p)));
             if (this.plugin.cosmetics() != null) {
-                buttons.add(this.btn(p, "<#C9A6FF>✦ <white>Cosmetics", "<gray>Armor trims and your shield design", () -> this.plugin.cosmetics().open(p)));
+                buttons.add(this.btn(p, "<#C9A6FF><white>Cosmetics", "<gray>Armor trims and your shield design", () -> this.plugin.cosmetics().open(p)));
             }
             if (this.social() != null) {
                 buttons.add(this.btn(p, "<#FFD84A>☺ <white>Friends", "<gray>Your friends and requests", () -> this.social().openFriends(p)));
@@ -154,7 +154,7 @@ public final class SettingsDialogs {
 
     public void privacy(Player p) {
         List<ActionButton> buttons = new ArrayList<>();
-        buttons.add(this.btn(p, "<#C9C9C9>⚔ <white>Requests", "<gray>Who can send you duels, invites, messages and friend requests", () -> this.requests(p, null)));
+        buttons.add(this.btn(p, "<#C9C9C9><white>Requests", "<gray>Who can send you duels, invites, messages and friend requests", () -> this.requests(p, null)));
         buttons.add(this.btn(p, "<#55AAFF>⚑ <white>Location", "<gray>Your flag and region", () -> this.location(p)));
         buttons.add(this.btn(p, "<#AAAAAA>◐ <white>Visibility", "<gray>Who sees you online, spectators and lobby players", () -> this.list(
             p, "Visibility", List.of(Setting.VISIBILITY, Setting.ALLOW_SPECTATORS, Setting.LOBBY_PLAYERS), () -> this.privacy(p)
@@ -342,12 +342,12 @@ public final class SettingsDialogs {
                     }
 
                     if (shown++ < 10) {
-                        hover.add(Text.mm(sel ? "<green><b>▶ " + Text.esc(o.label()) : "<gray>  " + Text.esc(o.label())));
+                        hover.add(Text.mm(sel ? "" + Text.esc(o.label()) : "<gray>  " + Text.esc(o.label())));
                     }
                 }
 
                 hover.add(Component.empty());
-                hover.add(Text.mm("<green>▶ Click for the next option"));
+                hover.add(Text.mm("Click for the next option"));
                 boolean off = "off".equals(cur) || "none".equals(cur) || "nobody".equals(cur) || "hide".equals(cur);
                 tiles.add(new LobbyDialogs.Tile(new ItemStack(s.icon), Text.mm("<gold><b>" + s.title), Text.mm((off ? "<red>" : "<green>") + Text.esc(curLabel)), hover, () -> {
                     if (this.apply(p, s, SettingsMenu.step(this.plugin, this.plugin.profiles().get(p), s, 1))) {

@@ -63,6 +63,11 @@ public final class Flair implements Listener {
             Player p = Bukkit.getPlayer(u);
             // 1.0.17: everyone gets a win pose - the crown until they pick another one
             String chosen = this.selected(u, "win");
+            // 1.1.0: clean visuals = only a win effect the player picked themselves, never a default pose
+            if (net.cmcpvp.fx.Fx.clean() && (chosen == null || !chosen.equals("fireworks"))) {
+                continue;
+            }
+
             String fx = chosen == null ? "crown" : chosen;
             if (p != null) {
                 Location at = p.getLocation();
@@ -78,7 +83,7 @@ public final class Flair implements Listener {
 
         // the death message style of the winner, for the people who lost
         MatchTeam l = e.match().otherTeam(w);
-        if (l != null && !w.members.isEmpty()) {
+        if (l != null && !w.members.isEmpty() && !net.cmcpvp.fx.Fx.clean()) {
             UUID k = w.members.get(0);
             String style = this.selected(k, "death");
             if (style != null) {
@@ -240,9 +245,9 @@ public final class Flair implements Listener {
         String v = "<white>" + Text.esc(victim) + "</white>";
         String k = "<white>" + Text.esc(killer) + "</white>";
         return switch (style) {
-            case "dramatic" -> "<gray>☠ " + v + " fell dramatically before " + k + "'s blade...";
-            case "pirate" -> "<gold>☠ " + v + " walked the plank, courtesy o' Cap'n " + k + "!";
-            case "knight" -> "<yellow>⚔ " + v + " was bested in honourable combat by Sir " + k + ".";
+            case "dramatic" -> "" + v + " fell dramatically before " + k + "'s blade...";
+            case "pirate" -> "" + v + " walked the plank, courtesy o' Cap'n " + k + "!";
+            case "knight" -> "" + v + " was bested in honourable combat by Sir " + k + ".";
             case "robot" -> "<aqua>🤖 " + v + ".exe has stopped working. Cause: " + k + ".";
             case "chef" -> "<red>🍳 " + v + " got cooked by Chef " + k + ". Well done!";
             default -> "<gray>" + v + " was slain by " + k;
@@ -292,7 +297,7 @@ public final class Flair implements Listener {
                 : new Material[]{Material.FIREWORK_ROCKET, Material.SKELETON_SKULL, Material.BONE, Material.BLAZE_ROD};
             for (int i = 0; i < groups.length; i++) {
                 String gr = groups[i];
-                g.item(1 + i * 2, Items.of(icons[i]).name((gr.equals(g0) ? "<green>▶ " : "<yellow>") + Progression.nice(gr.equals("win") ? "win effects" : gr + "s")).glint(gr.equals(g0)).hideAll().build(),
+                g.item(1 + i * 2, Items.of(icons[i]).name((gr.equals(g0) ? "" : "<yellow>") + Progression.nice(gr.equals("win") ? "win effects" : gr + "s")).glint(gr.equals(g0)).hideAll().build(),
                     c -> this.menu(p, gr));
             }
 
@@ -313,7 +318,7 @@ public final class Flair implements Listener {
                 g.item(slots.get(i), Items.of(owned ? (on ? Material.LIME_DYE : Material.LIGHT_BLUE_DYE) : Material.GRAY_DYE)
                     .name((owned ? "<aqua>" : "<gray>") + Progression.nice(v))
                     .lore(g0.equals("death") ? "<gray>" + Text.plain(Text.mm(deathLine(v, "Enemy", p.getName()))) : "",
-                        owned ? (on ? "<green>✔ Selected - click to turn off" : "<yellow>▶ Click to use") : "<red>Locked - unlock it from missions,", owned ? "" : "<red>the battle pass or achievements")
+                        owned ? (on ? "<green>✔ Selected - click to turn off" : "Click to use") : "<red>Locked - unlock it from missions,", owned ? "" : "<red>the battle pass or achievements")
                     .build(), c -> {
                         if (!owned) {
                             Snd.error(p);

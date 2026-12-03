@@ -100,7 +100,7 @@ public final class LeaderboardDialogs {
                     k.iconStack(),
                     Text.mm(k.color + "<b>" + Text.esc(k.displayName)),
                     Text.mm("<gray>" + n + " ranked"),
-                    List.of(Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Component.empty(), Text.mm("<green>▶ Click to open")),
+                    List.of(Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Component.empty(), Text.mm("Click to open")),
                     () -> {
                         if (profileOf != null) {
                             this.profile(p, profileOf, name, k.id);
@@ -248,7 +248,7 @@ public final class LeaderboardDialogs {
                                 + e.losses()
                                 + "L <gray>• "
                                 + rate
-                                + "\n<green>▶ Click for the profile"
+                                + "\nClick for the profile"
                         )
                     )
                 );

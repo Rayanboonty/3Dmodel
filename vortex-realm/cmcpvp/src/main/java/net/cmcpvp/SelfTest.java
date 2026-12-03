@@ -515,7 +515,7 @@ public final class SelfTest {
         this.check("Pack: server logo bundled", CMCPvP.class.getResource("/logo/vr.png") != null, "logo/vr.png missing from the jar");
         this.check(
             "Pack: pixel spaces build (13 px = 8+4+1)",
-            net.cmcpvp.pack.Glyphs.space(13) instanceof net.kyori.adventure.text.TextComponent tc && tc.content().codePointCount(0, tc.content().length()) == 3,
+            net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(net.cmcpvp.pack.Glyphs.space(13)).codePoints().count() == 3,
             "wrong glyph count"
         );
         this.check("Match found: the first version's pop by default (totem, then the kit's weapon)", "BOTH".equals(net.cmcpvp.config.Opt.FOUND_EFFECT.def), String.valueOf(net.cmcpvp.config.Opt.FOUND_EFFECT.def));

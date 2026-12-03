@@ -174,7 +174,7 @@ public final class Drills implements Listener {
                 g.item(slots[i++], Items.of(dr.icon).name("<yellow><b>" + dr.display).lore("<gray>" + dr.help, "",
                         "<gray>Your best: <white>" + (best == null ? "-" : fmt(best) + " " + dr.unit),
                         "<gray>Server best: <gold>" + (top.isEmpty() ? "-" : top.get(0).split("\\|")[1] + " (" + top.get(0).split("\\|")[2] + ")"),
-                        "", "<green>▶ Left-click to start", "<aqua>▶ Right-click for the top 10")
+                        "", "Left-click to start", "Right-click for the top 10")
                     .hideAll().build(), click -> {
                         if (click.isRightClick()) {
                             p.closeInventory();

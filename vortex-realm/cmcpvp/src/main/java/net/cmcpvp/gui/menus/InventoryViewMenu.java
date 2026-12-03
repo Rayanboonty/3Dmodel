@@ -111,7 +111,7 @@ public final class InventoryViewMenu extends Menu {
             if (other != null) {
                 this.set(
                     53,
-                    Items.of(Material.PLAYER_HEAD).name("<gold><b>View " + Text.esc(other.name)).lore("<yellow>▶ Click to switch").build(),
+                    Items.of(Material.PLAYER_HEAD).name("<gold><b>View " + Text.esc(other.name)).lore("Click to switch").build(),
                     c -> new InventoryViewMenu(this.plugin, this.viewer, other).open()
                 );
             }

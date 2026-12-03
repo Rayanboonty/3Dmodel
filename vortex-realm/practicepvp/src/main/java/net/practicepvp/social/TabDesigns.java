@@ -180,10 +180,10 @@ public final class TabDesigns {
         new TabDesigns.Design(
             "NEON",
             "Neon",
-            "Arcade / cyber style: fast magenta-to-cyan gradients, glowing dividers and ★ ⚡ section icons.",
+            "Arcade / cyber style: fast magenta-to-cyan gradients, glowing dividers and section icons.",
             Material.GLOW_INK_SAC,
-            List.of("", "<logo>", "<brand>", "<line>", "<#FF4FD8>⚡</#FF4FD8> <mood:<mode>> <#FF4FD8>⚡</#FF4FD8> <#9AF7FF><online></#9AF7FF> <#C9A6FF>online", ""),
-            List.of("", "<#C9A6FF>ping <#9AF7FF><ping>ms</#9AF7FF> <#FF4FD8>✦</#FF4FD8> tps <#9AF7FF><tps></#9AF7FF>", "<#FF4FD8><discord></#FF4FD8>", "<line_short>", ""),
+            List.of("", "<logo>", "<brand>", "<line>", "<#FF4FD8></#FF4FD8> <mood:<mode>> <#FF4FD8></#FF4FD8> <#9AF7FF><online></#9AF7FF> <#C9A6FF>online", ""),
+            List.of("", "<#C9A6FF>ping <#9AF7FF><ping>ms</#9AF7FF> <#FF4FD8></#FF4FD8> tps <#9AF7FF><tps></#9AF7FF>", "<#FF4FD8><discord></#FF4FD8>", "<line_short>", ""),
             List.of("#FF2BD6", "#B44DFF", "#5A6BFF", "#24D8FF", "#7CFFF4"),
             2.2,
             moods("#FF4FD8", "#24D8FF"),
@@ -193,12 +193,12 @@ public final class TabDesigns {
             8,
             new TabDesigns.Style(
                 titles(
-                    "online", "<#24D8FF>★</#24D8FF> <b><gradient:#FF4FD8:#24D8FF>ONLINE</gradient></b> <#C9A6FF>{count}",
-                    "top", "<#FFE04F>⚡</#FFE04F> <b><gradient:#FFE04F:#FF4FD8>TOP</gradient></b>",
+                    "online", "<#24D8FF></#24D8FF> <b><gradient:#FF4FD8:#24D8FF>ONLINE</gradient></b> <#C9A6FF>{count}",
+                    "top", "<#FFE04F></#FFE04F> <b><gradient:#FFE04F:#FF4FD8>TOP</gradient></b>",
                     "staff", "<#7CFFB0>✚</#7CFFB0> <b><gradient:#7CFFB0:#24D8FF>STAFF</gradient></b>",
                     "friends", "<#FF4FD8>♥</#FF4FD8> <b><gradient:#FF4FD8:#B44DFF>FRIENDS</gradient></b>",
-                    "creators", "<#FF4FD8>▶</#FF4FD8> <b><gradient:#FF4FD8:#FF2B6B>CREATORS</gradient></b>",
-                    "kit", "<#24D8FF>✦</#24D8FF> <b><gradient:#24D8FF:#B44DFF>{kit}</gradient></b>"
+                    "creators", "<#FF4FD8></#FF4FD8> <b><gradient:#FF4FD8:#FF2B6B>CREATORS</gradient></b>",
+                    "kit", "<#24D8FF></#24D8FF> <b><gradient:#24D8FF:#B44DFF>{kit}</gradient></b>"
                 ),
                 true,
                 true,
@@ -208,7 +208,7 @@ public final class TabDesigns {
                 true,
                 "<#5A2B7A>· · · · · ·"
             ),
-            List.of("Fast magenta→cyan animated logo", "Neon ★ ⚡ ♥ section titles", "Glowing dividers between sections")
+            List.of("Fast magenta→cyan animated logo", "Neon ♥ section titles", "Glowing dividers between sections")
         ),
         new TabDesigns.Design(
             "STATS_WALL",
@@ -331,7 +331,7 @@ public final class TabDesigns {
             List.of(
                 "",
                 "<#FF2E2E>PING <white><ping></white>  <#00E5FF>TPS <white><tps></white>  <#7CFF4F>LIVE <white><matches></white>",
-                "<#FFE600><b>INSERT COIN</b> <white>▶ <ip>",
+                "<#FFE600><b>INSERT COIN</b> <ip>",
                 ""
             ),
             List.of("#FF2E2E", "#FFE600", "#00E5FF", "#7CFF4F"),
@@ -399,12 +399,12 @@ public final class TabDesigns {
         new TabDesigns.Design(
             "AUTUMN",
             "Autumn",
-            "Warm seasonal style: orange, red and amber gradients with ✿ leaves and a cosy footer.",
+            "Warm seasonal style: orange, red and amber gradients with leaves and a cosy footer.",
             Material.PUMPKIN,
-            List.of("", "<logo>", "<b><gradient:#FFB347:#FF6B35:#C1121F><server></gradient></b>", "<line>", "<#F4A261>✿ <mode> <#F4A261>✿ <#FFD8A8><online></#FFD8A8> <#F4A261>online", ""),
+            List.of("", "<logo>", "<b><gradient:#FFB347:#FF6B35:#C1121F><server></gradient></b>", "<line>", "<#F4A261><mode> <#F4A261><#FFD8A8><online></#FFD8A8> <#F4A261>online", ""),
             List.of(
                 "",
-                "<#E76F51>✿ <#FFD8A8>Ping <white><ping>ms</white> <#E76F51>✿ <#FFD8A8>Here <white><here></white> <#E76F51>✿",
+                "<#E76F51><#FFD8A8>Ping <white><ping>ms</white> <#E76F51><#FFD8A8>Here <white><here></white> <#E76F51>",
                 "<#F4A261><discord> <#8C3B1E>•</#8C3B1E> <#FFB347><ip>",
                 "<line_short>",
                 ""
@@ -418,12 +418,12 @@ public final class TabDesigns {
             8,
             new TabDesigns.Style(
                 titles(
-                    "online", "<#FF6B35>✿</#FF6B35> <b><gradient:#FFD8A8:#FF6B35>HARVEST</gradient></b> <#F4A261>{count}",
-                    "top", "<#FFB347>✿</#FFB347> <b><gradient:#FFE0A3:#FFB347>GOLDEN LEAVES</gradient></b>",
-                    "staff", "<#C1121F>✿</#C1121F> <b><gradient:#FF8A65:#C1121F>KEEPERS</gradient></b>",
-                    "friends", "<#F4A261>✿</#F4A261> <b><gradient:#FFD8A8:#E76F51>HEARTH</gradient></b>",
-                    "creators", "<#E76F51>✿</#E76F51> <b><gradient:#FFB347:#E76F51>STORYTELLERS</gradient></b>",
-                    "kit", "<#FF6B35>✿</#FF6B35> <b><gradient:#FFE0A3:#E76F51>{kit}</gradient></b>"
+                    "online", "<#FF6B35></#FF6B35> <b><gradient:#FFD8A8:#FF6B35>HARVEST</gradient></b> <#F4A261>{count}",
+                    "top", "<#FFB347></#FFB347> <b><gradient:#FFE0A3:#FFB347>GOLDEN LEAVES</gradient></b>",
+                    "staff", "<#C1121F></#C1121F> <b><gradient:#FF8A65:#C1121F>KEEPERS</gradient></b>",
+                    "friends", "<#F4A261></#F4A261> <b><gradient:#FFD8A8:#E76F51>HEARTH</gradient></b>",
+                    "creators", "<#E76F51></#E76F51> <b><gradient:#FFB347:#E76F51>STORYTELLERS</gradient></b>",
+                    "kit", "<#FF6B35></#FF6B35> <b><gradient:#FFE0A3:#E76F51>{kit}</gradient></b>"
                 ),
                 true,
                 true,
@@ -431,9 +431,9 @@ public final class TabDesigns {
                 true,
                 false,
                 true,
-                "<#8C3B1E>✿ · ✿ · ✿"
+                "<#8C3B1E>· · "
             ),
-            List.of("Orange-to-red gradient title with ✿", "Harvest · Golden Leaves · Hearth columns", "Warm dividers and a cosy footer")
+            List.of("Orange-to-red gradient title with ", "Harvest · Golden Leaves · Hearth columns", "Warm dividers and a cosy footer")
         )
     );
 

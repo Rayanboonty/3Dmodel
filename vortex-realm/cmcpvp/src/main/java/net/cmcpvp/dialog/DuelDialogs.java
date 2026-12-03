@@ -45,8 +45,8 @@ public final class DuelDialogs {
     }
 
     public static enum Tab {
-        WEAPONS("<#55FFFF>⚔ <aqua>Skill", KitCategory.SKILL),
-        VANILLA("<#FF55FF>✦ <gold>Vanilla", KitCategory.VANILLA),
+        WEAPONS("<#55FFFF><aqua>Skill", KitCategory.SKILL),
+        VANILLA("<#FF55FF><gold>Vanilla", KitCategory.VANILLA),
         SKILLS("<#FF55FF>✚ <light_purple>Community", KitCategory.OTHER),
         MOST_PLAYED("<#55FF55>■ <white><b><i>Most Played", null);
 
@@ -145,7 +145,7 @@ public final class DuelDialogs {
 
                 hover.add(Component.empty());
                 hover.add(Text.mm("<gray>You: " + (mt == null ? "<dark_gray>Unranked" : mt.mm()) + " <dark_gray>· <gray>" + Text.esc(target.getName()) + ": " + (tt == null ? "<dark_gray>Unranked" : tt.mm())));
-                hover.add(Text.mm(ok ? "<green>▶ Click to continue" : "<red>Both players need a tier in this kit"));
+                hover.add(Text.mm(ok ? "Click to continue" : "<red>Both players need a tier in this kit"));
                 tiles.add(
                     new LobbyDialogs.Tile(
                         k.iconStack(),

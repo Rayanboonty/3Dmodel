@@ -105,6 +105,19 @@ public final class CourtArenaDesign extends CourtParts implements ArenaVoxels {
         }
 
         this.outskirts();
+        // 1.1.0: PvPHQ-style floor (natural ground, paved middle, fair mirrored cover)
+        {
+            java.util.List<int[]> fs = new java.util.ArrayList<>();
+            for (int i = 0; this.ffa && i < 12; i++) {
+                fs.add(this.ffaSpot(i, 12));
+            }
+
+            this.dressFloor(this.seed, this::sd, 130, Math.abs(this.spawn(0)[0]), fs);
+        }
+
+        // 1.1.0: the builds outside the floor get pro-builder detailing (depth, trims, weathering)
+        this.detailFacades(this.seed, this::sd);
+
         this.barrierRing();
         this.finish();
     }

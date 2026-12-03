@@ -878,7 +878,7 @@ public final class Replays implements Listener {
 
         void controls() {
             org.bukkit.inventory.PlayerInventory inv = this.viewer.getInventory();
-            inv.setItem(0, this.ctl(this.paused ? Material.LIME_DYE : Material.GRAY_DYE, this.paused ? "<green>▶ Play" : "<yellow>⏸ Pause", "pause"));
+            inv.setItem(0, this.ctl(this.paused ? Material.LIME_DYE : Material.GRAY_DYE, this.paused ? "Play" : "<yellow>⏸ Pause", "pause"));
             inv.setItem(1, this.ctl(Material.ARROW, "<white>⏪ Back 5 seconds", "back"));
             inv.setItem(2, this.ctl(Material.SPECTRAL_ARROW, "<white>⏩ Forward 5 seconds", "fwd"));
             inv.setItem(3, this.ctl(Material.CLOCK, "<aqua>Speed: <white>" + this.speed + "x", "speed"));
@@ -961,7 +961,7 @@ public final class Replays implements Listener {
             this.lastShown = t;
             this.bar.progress(Math.max(0.0F, Math.min(1.0F, (float)t / Math.max(1, len - 1))));
             this.bar.name(Text.mm("<aqua>🎬 #" + this.id + " <white>" + secs / 60 + ":" + String.format("%02d", secs % 60) + " <gray>/ " + len / 20 / 60 + ":"
-                + String.format("%02d", len / 20 % 60) + " <dark_gray>• <white>" + this.speed + "x" + (this.paused ? " <yellow>⏸" : "") + (hit ? " <red>✦" : "")));
+                + String.format("%02d", len / 20 % 60) + " <dark_gray>• <white>" + this.speed + "x" + (this.paused ? " <yellow>⏸" : "") + (hit ? " " : "")));
             if (t >= len - 1) {
                 if (++this.endedFor > 200) {
                     Replays.this.stop(this.viewer);

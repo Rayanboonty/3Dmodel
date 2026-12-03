@@ -1184,6 +1184,10 @@ public final class Opt<T> {
         "Full backups (plugins/CMCPvP-Vault) by themselves every 6 hours, at shutdown and before updates. Off = only when you click Backup Everything in /pvpadmin (saves storage).",
         Material.ENDER_CHEST
     );
+    public static final Opt<Boolean> CLEAN_VISUALS = bool(
+        "visuals.clean", net.cmcpvp.Edition.PRACTICE_ONLY, Opt.Section.VISUALS, "Clean Visuals",
+        "Plain titles and single sounds for match found, countdown, rounds, wins and rank-ups. No capsules, camera moves, particle rings, floating text or animated letters.", Material.WHITE_CONCRETE
+    );
     public static final Opt<Boolean> ARENA_FLYOVER = bool(
         "match.arena-flyover", true, Opt.Section.MATCH, "Arena Flyover",
         "Before the first round, the camera glides over the arena down to your spawn (2 seconds).", Material.ELYTRA
@@ -1194,7 +1198,7 @@ public final class Opt<T> {
     );
     public static final Opt<Boolean> QUEUE_POPULAR_FIRST = bool(
         "queue.popular-first", !net.cmcpvp.Edition.PRACTICE_ONLY, Opt.Section.QUEUE, "Most Played First",
-        "On = the first queue tab shows the kits with the most players. Off = it shows the first 6 kits in your order (/pvpadmin → Kits, ◀ ▶ to move).", Material.BLAZE_POWDER
+        "On = the first queue tab shows the kits with the most players. Off = it shows the first 6 kits in your order (/pvpadmin → Kits, ◀ to move).", Material.BLAZE_POWDER
     );
     public static final Opt<Boolean> QUEUE_BOSS_BAR = bool(
         "queue.boss-bar", true, Opt.Section.MATCH, "Queue Boss Bar",
@@ -2020,7 +2024,7 @@ public final class Opt<T> {
     );
     public static final Opt<String> FIRST_JOIN_MESSAGE = str(
         "chat.first-join-message",
-        "<gold>✦</gold> <yellow>Welcome <white><name></white> to the server! <gray>(#<count>)",
+        "<yellow>Welcome <white><name></white> to the server! <gray>(#<count>)",
         Opt.Section.CHAT,
         "First Join Message",
         "Shown to everyone when someone joins for the very first time (<name>, <count>).",

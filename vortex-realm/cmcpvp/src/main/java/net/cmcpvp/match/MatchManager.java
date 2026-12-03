@@ -59,14 +59,13 @@ public final class MatchManager {
                 Component sub = kit.iconComponent()
                     .append(Text.mm(" " + kit.color + Text.esc(kit.displayName) + " <dark_gray>• "))
                     .append(m.tierChallenge ? Text.mm("<gold>Tier Challenge") : (ranked ? Msg.get("summary.ranked") : Msg.get("summary.unranked")));
+                // 1.1.0: clean visuals = one plain "A vs B" title, no 3D card
                 if (a.isOnline()) {
-                    Versus.play(a, b, sub);
-                    net.cmcpvp.fx.VersusCard.play(a, b, kit);
+                    this.versus(a, b, sub);
                 }
 
                 if (b.isOnline()) {
-                    Versus.play(b, a, sub);
-                    net.cmcpvp.fx.VersusCard.play(b, a, kit);
+                    this.versus(b, a, sub);
                 }
             }
         });
@@ -104,7 +103,25 @@ public final class MatchManager {
         return Text.mm((t == null ? "<gray>Unranked" : t.mm()) + " <dark_gray>| <white>" + Text.esc(p.getName()));
     }
 
+    private void versus(Player viewer, Player opponent, Component sub) {
+        if (Fx.clean()) {
+            Fx.title(viewer, Text.mm("<white><b>" + Text.esc(viewer.getName()) + " <#E3172B>vs</#E3172B> " + Text.esc(opponent.getName())), sub, 3, 36, 8);
+        } else {
+            Versus.play(viewer, opponent, sub);
+            net.cmcpvp.fx.VersusCard.play(viewer, opponent, this.matchKit(viewer));
+        }
+    }
+
+    private net.cmcpvp.kit.Kit matchKit(Player p) {
+        Match m = this.plugin.sessions().get(p).match;
+        return m == null ? null : m.kit;
+    }
+
     private void foundEffect(Player p, Kit kit) {
+        if (Fx.clean()) {
+            return;
+        }
+
         Opt.FoundEffect fx = Cfg.e(Opt.FOUND_EFFECT, Opt.FoundEffect.class);
         if (fx == Opt.FoundEffect.ICON) {
             SwordPop.play(this.plugin, p, kit.iconStack(), SwordPop.iconSize(kit.iconStack()));

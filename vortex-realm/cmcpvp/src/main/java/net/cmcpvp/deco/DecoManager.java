@@ -382,7 +382,7 @@ public final class DecoManager implements Listener, TabExecutor {
                     new ItemStack(models.get(0).icon()),
                     Text.mm("<gold><b>" + cat),
                     Text.mm("<gray>" + models.size() + " models"),
-                    List.of(Text.mm("<gold><b>" + cat), Component.empty(), Text.mm("<green>▶ Click to browse")),
+                    List.of(Text.mm("<gold><b>" + cat), Component.empty(), Text.mm("Click to browse")),
                     () -> this.category(p, cat)
                 )
             );
@@ -434,7 +434,7 @@ public final class DecoManager implements Listener, TabExecutor {
                         new ItemStack(m.icon()),
                         Text.mm("<white><b>" + m.name()),
                         Text.mm("<gray>" + m.parts().size() + " parts <dark_gray>• <gray>" + anim),
-                        List.of(Text.mm("<white><b>" + m.name()), Component.empty(), Text.mm("<green>▶ Click to place where you look")),
+                        List.of(Text.mm("<white><b>" + m.name()), Component.empty(), Text.mm("Click to place where you look")),
                         () -> this.edit(p, this.place(p, m.id()))
                     )
                 );

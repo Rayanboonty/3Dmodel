@@ -185,7 +185,7 @@ public final class EventManager implements TabExecutor {
             e.joinUntil = System.currentTimeMillis() + e.joinSeconds * 1000L;
             e.bar = BossBar.bossBar((Component)Component.empty(), 1.0F, Color.YELLOW, Overlay.PROGRESS);
             this.announce(
-                Text.mm("<gold><b>⚔ TOURNAMENT</b> <white>" + Text.esc(e.name) + " <dark_gray>• ")
+                Text.mm("TOURNAMENT</b> <white>" + Text.esc(e.name) + " <dark_gray>• ")
                     .append(e.kit.label())
                     .append(
                         Text.mm(
@@ -248,7 +248,7 @@ public final class EventManager implements TabExecutor {
                 Snd.play(p, "block.note_block.pling", 0.7F, 1.4F);
                 this.announce(
                     Text.mm(
-                        "<gold>⚔ <white>"
+                        "<white>"
                             + Text.esc(p.getName())
                             + " <gray>joined <white>"
                             + Text.esc(e.name)
@@ -285,7 +285,7 @@ public final class EventManager implements TabExecutor {
             e.state = EventManager.State.ENDED;
             e.endedAt = System.currentTimeMillis();
             this.hideBar(e);
-            this.announce(Text.mm("<red>⚔ The tournament <white>" + Text.esc(e.name) + "</white> was cancelled" + (why == null ? "." : ": " + Text.esc(why))));
+            this.announce(Text.mm("The tournament <white>" + Text.esc(e.name) + "</white> was cancelled" + (why == null ? "." : ": " + Text.esc(why))));
             this.current = null;
         }
     }
@@ -312,7 +312,7 @@ public final class EventManager implements TabExecutor {
                     long left = this.secondsLeft(e);
                     e.bar
                         .name(
-                            Text.mm("<gold><b>⚔ " + Text.esc(e.name.toUpperCase(Locale.ROOT)) + "</b> <dark_gray>• ")
+                            Text.mm("" + Text.esc(e.name.toUpperCase(Locale.ROOT)) + "</b> <dark_gray>• ")
                                 .append(e.kit.label())
                                 .append(Text.mm(" <dark_gray>• <white>" + e.players.size() + "/" + e.max + " <dark_gray>• <yellow>starts in " + left + "s"))
                         );
@@ -320,7 +320,7 @@ public final class EventManager implements TabExecutor {
                     if (left == 30L || left == 10L || left <= 5L && left > 0L) {
                         this.announce(
                             Text.mm(
-                                "<gold>⚔ <white>"
+                                "<white>"
                                     + Text.esc(e.name)
                                     + " <gray>starts in <yellow>"
                                     + left
@@ -366,7 +366,7 @@ public final class EventManager implements TabExecutor {
             e.state = EventManager.State.QUALIFYING;
             this.announce(
                 Text.mm(
-                    "<gold><b>⚔ "
+                    ""
                         + Text.esc(e.name)
                         + " STARTED</b> <gray>- "
                         + e.players.size()
@@ -463,7 +463,7 @@ public final class EventManager implements TabExecutor {
                     if (pl != null) {
                         pl.sendMessage(
                             Text.mm(
-                                "<gold>⚔ <b>Qualifiers "
+                                "<b>Qualifiers "
                                     + e.quals.size()
                                     + "/"
                                     + e.qualRounds
@@ -476,7 +476,7 @@ public final class EventManager implements TabExecutor {
             } else {
                 Player pl = Bukkit.getPlayer(p.a);
                 if (pl != null) {
-                    pl.sendMessage(Text.mm("<gray>⚔ No opponent this round - you get a free win."));
+                    pl.sendMessage(Text.mm("No opponent this round - you get a free win."));
                 }
             }
         }
@@ -487,7 +487,7 @@ public final class EventManager implements TabExecutor {
         e.bar
             .name(
                 Text.mm(
-                    "<gold><b>⚔ "
+                    ""
                         + Text.esc(e.name.toUpperCase(Locale.ROOT))
                         + "</b> <dark_gray>• <white>Qualifiers "
                         + e.quals.size()
@@ -503,7 +503,7 @@ public final class EventManager implements TabExecutor {
             if (e.quals.size() < e.qualRounds && this.standingOrder(e).size() > 1) {
                 this.announce(
                     Text.mm(
-                        "<gold>⚔ <b>"
+                        "<b>"
                             + Text.esc(e.name)
                             + "</b> <gray>- qualifiers round "
                             + (e.quals.size() + 1)
@@ -522,14 +522,14 @@ public final class EventManager implements TabExecutor {
                     sb.append(sb.isEmpty() ? "" : ", ").append(Text.esc(this.name(e, u)));
                 }
 
-                this.announce(Text.mm("<gold>⚔ <b>Qualified for the bracket:</b> <white>" + sb));
+                this.announce(Text.mm("<b>Qualified for the bracket:</b> <white>" + sb));
 
                 for (UUID u : order.subList(top.size(), order.size())) {
                     Player p = Bukkit.getPlayer(u);
                     if (p != null) {
                         p.hideBossBar(e.bar);
                         p.sendMessage(
-                            Text.mm("<gray>⚔ You didn't make the top " + top.size() + " this time. GG! <aqua><click:run_command:'/event watch'>[WATCH]</click>")
+                            Text.mm("You didn't make the top " + top.size() + " this time. GG! <aqua><click:run_command:'/event watch'>[WATCH]</click>")
                         );
                     }
 
@@ -582,7 +582,7 @@ public final class EventManager implements TabExecutor {
 
             this.announce(
                 Text.mm(
-                    "<gold><b>⚔ "
+                    ""
                         + Text.esc(e.name)
                         + " - THE BRACKET</b> <gray>"
                         + seeds.size()
@@ -718,7 +718,7 @@ public final class EventManager implements TabExecutor {
                         for (Player x : List.of(a, b)) {
                             x.sendMessage(
                                 Text.mm(
-                                    "<gold>⚔ <b>"
+                                    "<b>"
                                         + Text.esc(stage)
                                         + "</b> <gray>vs <white>"
                                         + Text.esc((x == a ? b : a).getName())
@@ -742,7 +742,7 @@ public final class EventManager implements TabExecutor {
                                 if (x != null && !this.available(x)) {
                                     x.sendMessage(
                                         Text.mm(
-                                            "<gold>⚔ Your tournament match is waiting! <gray>Finish up - you forfeit in <white>"
+                                            "Your tournament match is waiting! <gray>Finish up - you forfeit in <white>"
                                                 + (limit - waited) / 1000L
                                                 + "s</white>."
                                         )
@@ -762,7 +762,7 @@ public final class EventManager implements TabExecutor {
                         }
 
                         this.record(e, p, stage, true);
-                        this.announce(Text.mm("<gray>⚔ " + Text.esc(this.name(e, p.winner)) + " advances (opponent didn't show up)."));
+                        this.announce(Text.mm("" + Text.esc(this.name(e, p.winner)) + " advances (opponent didn't show up)."));
                     }
                 }
             }
@@ -784,7 +784,7 @@ public final class EventManager implements TabExecutor {
         e.bar
             .name(
                 Text.mm(
-                    "<gold><b>⚔ "
+                    ""
                         + Text.esc(e.name.toUpperCase(Locale.ROOT))
                         + "</b> <dark_gray>• <white>"
                         + stage
@@ -820,7 +820,7 @@ public final class EventManager implements TabExecutor {
                 e.rounds.add(next);
                 this.announce(
                     Text.mm(
-                        "<gold>⚔ <b>"
+                        "<b>"
                             + Text.esc(e.name)
                             + "</b> <gray>- "
                             + this.roundName(e, e.rounds.size() - 1)
@@ -854,14 +854,14 @@ public final class EventManager implements TabExecutor {
                         lp.hideBossBar(e.bar);
                         lp.sendMessage(
                             Text.mm(
-                                "<gray>⚔ You're out of <white>" + Text.esc(e.name) + "</white>. GG! <aqua><click:run_command:'/event watch'>[WATCH]</click>"
+                                "You're out of <white>" + Text.esc(e.name) + "</white>. GG! <aqua><click:run_command:'/event watch'>[WATCH]</click>"
                             )
                         );
                     } else {
                         EventManager.Stand s = e.standings.get(loser);
                         lp.sendMessage(
                             Text.mm(
-                                "<gray>⚔ Lost this one - you're on <white>"
+                                "Lost this one - you're on <white>"
                                     + (s == null ? 0 : s.wins)
                                     + "-"
                                     + (s == null ? 0 : s.losses)
@@ -1056,7 +1056,7 @@ public final class EventManager implements TabExecutor {
         if (this.colosseumBuilt()) {
             p.sendMessage(Text.mm("<gray>The Champions Colosseum is already built."));
         } else {
-            p.sendMessage(Text.mm("<gold>⚔ Building the <b>Champions Colosseum</b>... <gray>(a minute or two, you can keep playing)"));
+            p.sendMessage(Text.mm("Building the <b>Champions Colosseum</b>... <gray>(a minute or two, you can keep playing)"));
             this.plugin
                 .arenas()
                 .generate("champions", "Champions Colosseum", ArenaTheme.CHAMPIONS_COLOSSEUM, 224, 3)
@@ -1198,7 +1198,7 @@ public final class EventManager implements TabExecutor {
                     k.iconStack(),
                     Text.mm(k.color + "<b>" + Text.esc(k.displayName)),
                     Text.mm("<gray>" + playing + " playing now <dark_gray>• <gray>" + this.plugin.arenas().forKit(k).size() + " maps"),
-                    List.of(Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Component.empty(), Text.mm("<green>▶ Click to set the rules")),
+                    List.of(Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Component.empty(), Text.mm("Click to set the rules")),
                     () -> this.hostForm(p, k)
                 )
             );

@@ -13,7 +13,7 @@ NOTES = {
     'VortexRealm': 'Fix: the SMP nether and end count as part of the SMP again, so /rtp, /tpa, /tpahere, /home, /sethome, /back, /spectate, claims and the SMP rules all work there',
     'PracticePvP': 'Fix: the SMP nether and end count as part of the SMP again, so /rtp, /tpa, /tpahere, /home, /sethome, /back, /spectate, claims and the SMP rules all work there',
     'VortexSMP': 'VortexSMP is now part of VortexRealm - remove this plugin',
-    'CMCPvP': 'CMCPVP 1.0.18: rank-up ring removed, /menu is a command only (no hotbar item), pets, shoulder pets and wings removed (PvP only), admin editors in /pvpadmin -> Layout & Placement (main menu buttons, lobby hotbar, scoreboard lines, holograms, leaderboards, NPCs), kit group and order editing (featured kits show first), search every setting and edit list settings in game, flyover and lobby tour fixes',
+    'CMCPvP': 'CMCPVP 1.1.0 (launch): clean look with no AI-style effects (no capsule, flyovers, 3D cards, rank-up animations, kill or win effects, sparkles, emoji or rainbow text; plain titles and one sound), ranks match the Discord roles (Owner red to white, solid colours for the rest), the Trident water bucket and other kit items work in arenas while the map stays protected, clean one-tone arena floors with detailed walls and real banners (maps rebuild once), a new wooden Club Spawn square (the two black holes are gone), fixes',
 }
 
 

@@ -31,7 +31,7 @@ import org.bukkit.inventory.ItemStack;
  */
 public final class BotArenaUI {
     public static enum Tab {
-        FIGHT("⚔ Fight", "<#FF8A3D>"),
+        FIGHT("Fight", "<#FF8A3D>"),
         SWORD("🗡 Sword", "<#7FD4FF>"),
         AIR("🪂 Air & Elytra", "<#B48CFF>"),
         SPEAR("🔱 Spear", "<#5CE1B0>"),
@@ -133,7 +133,7 @@ public final class BotArenaUI {
             if (sc > this.data.getDouble(key, 0.0)) {
                 this.data.set(key, sc);
                 if (sc > 0.0) {
-                    p.sendMessage(Text.mm("<gold><b>★ New personal best!</b> <white>" + fmt(sc) + " <gray>" + unit(b.dummy) + " on " + b.dummy.display));
+                    p.sendMessage(Text.mm("New personal best!</b> <white>" + fmt(sc) + " <gray>" + unit(b.dummy) + " on " + b.dummy.display));
                 }
             }
 
@@ -191,7 +191,7 @@ public final class BotArenaUI {
         List<Component> h = new ArrayList<>();
         h.add(Text.mm("<gray>Record <green>" + w + "W</green> <dark_gray>/</dark_gray> <red>" + l + "L</red> <dark_gray>•</dark_gray> <gray>Expert wins <gold>" + expert
             + "</gold> <dark_gray>•</dark_gray> <gray>Best streak <white>" + this.data.getInt(base + "best-streak")));
-        h.add(Text.mm("<yellow>✦ Featured today: <white>" + f.display + " <dark_gray>- <gray>" + f.goal));
+        h.add(Text.mm("Featured today: <white>" + f.display + " <dark_gray>- <gray>" + f.goal));
         if (!Cfg.bool(Opt.BOTS_ENABLED) || !Cfg.bool(Opt.BOTS_TRAINING)) {
             h.add(Text.mm("<red>" + (!Cfg.bool(Opt.BOTS_ENABLED) ? "Bot fights" : "Training") + " is turned off on this server."));
         }
@@ -212,7 +212,7 @@ public final class BotArenaUI {
         }
 
         String last = this.data.getString("players." + p.getUniqueId() + ".last");
-        b.add(this.ui().btn(p, "<green><b>▶ Quick Play</b>", last == null ? "<gray>Your last bot (play once first)" : "<gray>Again: <white>" + last.replace(":", " · "), () -> {
+        b.add(this.ui().btn(p, "Quick Play</b>", last == null ? "<gray>Your last bot (play once first)" : "<gray>Again: <white>" + last.replace(":", " · "), () -> {
             String l2 = this.data.getString("players." + p.getUniqueId() + ".last");
             if (l2 == null) {
                 this.open(p, Tab.FIGHT, arena);
@@ -252,7 +252,7 @@ public final class BotArenaUI {
                     k.iconStack(),
                     Text.mm(k.color + "<b>" + Text.esc(k.displayName)),
                     Text.mm("<gray>" + this.bots.skillsOf(k)),
-                    List.of(Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Text.mm("<gray>The bot uses: <white>" + this.bots.skillsOf(k)), Text.mm("<green>▶ Choose the difficulty")),
+                    List.of(Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Text.mm("<gray>The bot uses: <white>" + this.bots.skillsOf(k)), Text.mm("Choose the difficulty")),
                     () -> this.difficulty(p, k, arena)
                 ));
             }
@@ -282,7 +282,7 @@ public final class BotArenaUI {
                 }),
                 Text.mm(d.label + " <b>Bot"),
                 Text.mm("<gray>" + d.about + " <dark_gray>• <green>" + this.data.getInt(base + "wins." + dk) + "W <red>" + this.data.getInt(base + "losses." + dk) + "L"),
-                List.of(Text.mm(d.label + " <b>Bot"), Text.mm("<gray>" + d.about), Text.mm("<green>▶ Fight")),
+                List.of(Text.mm(d.label + " <b>Bot"), Text.mm("<gray>" + d.about), Text.mm("Fight")),
                 () -> {
                     p.closeDialog();
                     this.bots.fight(p, k, d, arena);
@@ -300,8 +300,8 @@ public final class BotArenaUI {
                 p.closeDialog();
                 this.bots.fight(p, k, matched, arena);
             }));
-        tiles.add(new LobbyDialogs.Tile(new ItemStack(Material.NETHER_STAR), Text.mm("<light_purple><b>★ Surprise me"), Text.mm("<gray>A random difficulty"),
-            List.of(Text.mm("<light_purple><b>★ Surprise me")), () -> {
+        tiles.add(new LobbyDialogs.Tile(new ItemStack(Material.NETHER_STAR), Text.mm("Surprise me"), Text.mm("<gray>A random difficulty"),
+            List.of(Text.mm("Surprise me")), () -> {
                 p.closeDialog();
                 Difficulty[] all = Difficulty.values();
                 this.bots.fight(p, k, all[java.util.concurrent.ThreadLocalRandom.current().nextInt(all.length)], arena);
@@ -324,10 +324,10 @@ public final class BotArenaUI {
             double best = this.best(p.getUniqueId(), t);
             tiles.add(new LobbyDialogs.Tile(
                 new ItemStack(t.icon),
-                Text.mm((t == feat ? "<yellow>✦ " : "") + tab.color + "<b>" + t.display),
+                Text.mm((t == feat ? "" : "") + tab.color + "<b>" + t.display),
                 Text.mm("<gray>" + t.goal + " <dark_gray>• <gray>Best <white>" + (best > 0 ? fmt(best) + " " + unit(t) : "-")),
                 List.of(Text.mm(tab.color + "<b>" + t.display), Text.mm("<gray>" + t.what), Text.mm("<yellow>Goal: <white>" + t.goal),
-                    Text.mm("<gray>Your best: <white>" + (best > 0 ? fmt(best) + " " + unit(t) : "none yet")), Text.mm("<green>▶ Start training")),
+                    Text.mm("<gray>Your best: <white>" + (best > 0 ? fmt(best) + " " + unit(t) : "none yet")), Text.mm("Start training")),
                 () -> {
                     p.closeDialog();
                     this.bots.train(p, t);
@@ -336,8 +336,8 @@ public final class BotArenaUI {
         }
 
         if (tab.name().equals("AIR")) {
-            tiles.add(0, new LobbyDialogs.Tile(new ItemStack(Material.MACE), Text.mm("<#E3172B><b>⚡ Stun Slam Lab"), Text.mm("<gray>8 drills: above you, ledges, double, air, elytra..."),
-                List.of(Text.mm("<#E3172B><b>⚡ Stun Slam Lab"), Text.mm("<gray>Many dummies and situations"), Text.mm("<green>▶ Open")), () -> this.labMenu(p)));
+            tiles.add(0, new LobbyDialogs.Tile(new ItemStack(Material.MACE), Text.mm("<#E3172B>Stun Slam Lab"), Text.mm("<gray>8 drills: above you, ledges, double, air, elytra..."),
+                List.of(Text.mm("<#E3172B>Stun Slam Lab"), Text.mm("<gray>Many dummies and situations"), Text.mm("Open")), () -> this.labMenu(p)));
         }
 
         this.ui().screen(p, title(tab), tiles, this.header(p, tab), Text.mm("<gray>Nothing here yet."), this.tabs(p, tab, null), 3, this.ui().close(p));
@@ -348,7 +348,7 @@ public final class BotArenaUI {
         List<LobbyDialogs.Tile> tiles = new ArrayList<>();
         for (SlamDrill d : SlamDrill.values()) {
             tiles.add(new LobbyDialogs.Tile(new ItemStack(d.icon), Text.mm("<#E3172B><b>" + d.display), Text.mm("<gray>" + d.what),
-                List.of(Text.mm("<#E3172B><b>" + d.display), Text.mm("<gray>" + d.what), Text.mm("<yellow>Goal: <white>" + d.goal), Text.mm("<green>▶ Start the drill")),
+                List.of(Text.mm("<#E3172B><b>" + d.display), Text.mm("<gray>" + d.what), Text.mm("<yellow>Goal: <white>" + d.goal), Text.mm("Start the drill")),
                 () -> {
                     p.closeDialog();
                     this.bots.lab(p, d);

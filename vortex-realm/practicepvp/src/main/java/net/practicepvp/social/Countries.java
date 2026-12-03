@@ -231,7 +231,7 @@ public final class Countries {
                         icon,
                         Text.mm("<white><b>" + e.getValue()),
                         Text.mm("<gray>" + n + " countries"),
-                        List.of(Text.mm("<white><b>" + e.getValue()), Component.empty(), Text.mm("<green>▶ Click to choose")),
+                        List.of(Text.mm("<white><b>" + e.getValue()), Component.empty(), Text.mm("Click to choose")),
                         () -> this.continent(p, e.getKey(), after)
                     )
                 );
@@ -306,7 +306,7 @@ public final class Countries {
                     banner(c),
                     Text.mm("<white>" + Text.esc(c.name())),
                     this.flag(c, p),
-                    List.of(Text.mm("<white><b>" + Text.esc(c.name())), c.tag(), Component.empty(), Text.mm("<green>▶ Click to pick")),
+                    List.of(Text.mm("<white><b>" + Text.esc(c.name())), c.tag(), Component.empty(), Text.mm("Click to pick")),
                     () -> {
                         this.set(p, c.code());
                         p.closeDialog();

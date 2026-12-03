@@ -47,6 +47,7 @@ public final class Ranks implements TabExecutor, Listener {
     private final Map<UUID, PermissionAttachment> attachments = new HashMap<>();
     private final RankAccess access = new RankAccess(this);
     private boolean needsSave;
+    private boolean cmcpvpRanks;
 
     public Ranks(CMCPvP plugin) {
         this.plugin = plugin;
@@ -68,6 +69,82 @@ public final class Ranks implements TabExecutor, Listener {
         r.weight = weight;
         this.ranks.put(id, r);
     }
+
+    /**
+     * 1.1.0: the CMCPVP ranks, matching the Discord roles. Solid colours only; the Owner is the one red to white
+     * gradient. No icons in the tag: just the name in its colour.
+     */
+    private void cmcpvpDefaults(String[] adminPerms) {
+        String[][] all = {
+            {"owner", "OWNER", "#E3172B", "#FFFFFF", "1000"},
+            {"coowner", "CO-OWNER", "#E3172B", "#E3172B", "980"},
+            {"manager", "MANAGER", "#FF5A36", "#FF5A36", "960"},
+            {"headadmin", "HEAD ADMIN", "#EF3B2D", "#EF3B2D", "940"},
+            {"admin", "ADMIN", "#F25C3C", "#F25C3C", "900"},
+            {"dev", "DEV", "#2FB7FF", "#2FB7FF", "850"},
+            {"srmod", "SR MOD", "#FF8A1F", "#FF8A1F", "820"},
+            {"mod", "MOD", "#FF9A2E", "#FF9A2E", "800"},
+            {"trialmod", "T-MOD", "#FFAA4D", "#FFAA4D", "780"},
+            {"helper", "HELPER", "#FFD23F", "#FFD23F", "700"},
+            {"support", "SUPPORT", "#FFC83D", "#FFC83D", "690"},
+            {"headtester", "HEAD TESTER", "#9B6BFF", "#9B6BFF", "685"},
+            {"tester", "TESTER", "#A47BFF", "#A47BFF", "680"},
+            {"events", "EVENTS", "#3BD16F", "#3BD16F", "660"},
+            {"mediamanager", "MEDIA MGR", "#FF5FA2", "#FF5FA2", "640"},
+            {"builder", "BUILDER", "#A0784A", "#A0784A", "600"},
+            {"partner", "PARTNER", "#1FC9B0", "#1FC9B0", "560"},
+            {"champion", "CHAMPION", "#FFC21A", "#FFC21A", "540"},
+            {"winner", "WINNER", "#FFD24D", "#FFD24D", "530"},
+            {"creator", "CREATOR", "#FF6FA8", "#FF6FA8", "520"},
+            {"youtube", "YOUTUBE", "#FF2E2E", "#FF2E2E", "515"},
+            {"streamer", "STREAMER", "#9B59FF", "#9B59FF", "510"},
+            {"media", "MEDIA", "#FF6FA8", "#FF6FA8", "505"},
+            {"legend", "LEGEND", "#FF9F1C", "#FF9F1C", "300"},
+            {"mvp", "MVP", "#2FD6E6", "#2FD6E6", "200"},
+            {"vip", "VIP", "#3BD16F", "#3BD16F", "100"},
+            {"donator", "DONATOR", "#FF6FD0", "#FF6FD0", "90"},
+            {"early", "EARLY", "#B9A6FF", "#B9A6FF", "60"},
+            {"beta", "BETA", "#1FC9B0", "#1FC9B0", "50"},
+            {"bughunter", "BUG HUNTER", "#3BB273", "#3BB273", "40"},
+            {"default", "", "#FFFFFF", "#FFFFFF", "0"}
+        };
+        for (String[] r : all) {
+            this.def(r[0], r[1], r[2], r[3], "", r[0].equals("owner") ? "#FFFFFF" : (r[0].equals("default") ? "#E0E0E0" : r[2]), Integer.parseInt(r[4]));
+        }
+
+        for (String id : List.of("owner", "coowner", "manager", "headadmin", "admin")) {
+            this.perms(id, true, "", id.equals("owner") || id.equals("coowner") ? "Runs CMCPVP." : "Manages the server and the staff team.", adminPerms);
+        }
+
+        this.perms("dev", true, "", "Builds the plugin and the website.", "cmcpvp.admin", "cmcpvp.staff", "cmcpvp.staff.mod", "cmcpvp.chat.bypass", "cmcpvp.lobbyfly");
+        for (String id : List.of("srmod", "mod")) {
+            this.perms(id, true, "", "Keeps games fair: reports, the hacker pool, chat.", "cmcpvp.staff", "cmcpvp.staff.mod", "cmcpvp.tiertester",
+                "cmcpvp.chat.bypass", "cmcpvp.lobbyfly", "cmcpvp.teleport.bypass");
+        }
+
+        this.perms("trialmod", true, "", "Moderator in training.", "cmcpvp.staff", "cmcpvp.staff.mod", "cmcpvp.chat.bypass", "cmcpvp.lobbyfly");
+        this.perms("helper", true, "", "Answers questions and helps new players.", "cmcpvp.staff", "cmcpvp.lobbyfly");
+        this.perms("support", true, "", "Handles tickets and appeals on Discord.", "cmcpvp.staff");
+        this.perms("headtester", true, "", "Runs the tier testers and official tests.", "cmcpvp.staff", "cmcpvp.tiertester", "cmcpvp.lobbyfly");
+        this.perms("tester", true, "", "Tier Tester: duels players from /testqueue and sets their tier (LT5-HT1).", "cmcpvp.staff", "cmcpvp.tiertester");
+        this.perms("events", true, "", "Hosts tournaments and events.", "cmcpvp.staff", "cmcpvp.events.host", "cmcpvp.lobbyfly");
+        this.perms("mediamanager", true, "", "Handles creators.", "cmcpvp.staff", "cmcpvp.lobbyfly");
+        this.perms("builder", true, "", "Builds the lobbies and arenas.", "cmcpvp.lobbyfly", "cmcpvp.warps.admin");
+        for (String id : List.of("partner", "champion", "winner", "creator", "youtube", "streamer", "media")) {
+            this.perms(id, false, "", "", "cmcpvp.lobbyfly");
+        }
+
+        this.get("vip").permissions.add("cmcpvp.lobbyfly");
+        this.get("mvp").inherit = "vip";
+        this.get("legend").inherit = "mvp";
+        this.get("donator").inherit = "vip";
+        this.sell("vip", "$4.99", "Support the server.", "Green VIP tag", "Fly in the lobby");
+        this.sell("mvp", "$9.99", "Stand out in the lobby.", "Everything in VIP", "Cyan MVP tag");
+        this.sell("legend", "$19.99", "For the regulars.", "Everything in MVP", "Orange LEGEND tag");
+    }
+
+    /** Old rank ids from before 1.1.0 that the CMCPVP set doesn't have, and where their players go. */
+    private static final Map<String, String> RETIRED = Map.of("supreme", "legend", "frost", "legend", "booster", "donator");
 
     private void defaults() {
         this.def("owner", "OWNER", "#FF5F5F", "#FF9A3D", "item/nether_star", "#FF7070", 1000);
@@ -101,6 +178,12 @@ public final class Ranks implements TabExecutor, Listener {
             "cmcpvp.lobbyfly",
             "cmcpvp.ah.unlimited"
         };
+        if (net.cmcpvp.Edition.PRACTICE_ONLY) {
+            this.ranks.clear();
+            this.cmcpvpDefaults(adminPerms);
+            return;
+        }
+
         this.perms("owner", true, "", "Runs CMCPVP.", adminPerms);
         this.perms("admin", true, "", "Manages the server and the staff team.", adminPerms);
         this.perms(
@@ -266,6 +349,29 @@ public final class Ranks implements TabExecutor, Listener {
                 }
             }
 
+            // 1.1.0: CMCPVP ranks match the Discord roles, solid colours only (once)
+            if (net.cmcpvp.Edition.PRACTICE_ONLY && y.getInt("cmcpvp-ranks", 0) < 1) {
+                Map<String, Ranks.Rank> mine = new LinkedHashMap<>(this.ranks);
+                this.ranks.clear();
+                this.defaults();
+                Map<String, Ranks.Rank> fresh = new LinkedHashMap<>(this.ranks);
+                for (Entry<String, Ranks.Rank> e : mine.entrySet()) {
+                    if (!fresh.containsKey(e.getKey()) && !RETIRED.containsKey(e.getKey())) {
+                        // a rank the owner made: kept, but in one colour
+                        Ranks.Rank r = e.getValue();
+                        r.to = r.from;
+                        fresh.put(e.getKey(), r);
+                    }
+                }
+
+                this.ranks.clear();
+                this.ranks.putAll(fresh);
+                this.assigned.replaceAll((u, id) -> RETIRED.getOrDefault(id, id));
+                this.cmcpvpRanks = true;
+                this.needsSave = true;
+                this.plugin.getLogger().info("Ranks updated to the CMCPVP set (Discord colours, no gradients).");
+            }
+
             if (this.needsSave) {
                 this.needsSave = false;
                 this.save();
@@ -365,6 +471,9 @@ public final class Ranks implements TabExecutor, Listener {
     public void save() {
         YamlConfiguration y = new YamlConfiguration();
         y.set("version", 3);
+        if (net.cmcpvp.Edition.PRACTICE_ONLY) {
+            y.set("cmcpvp-ranks", 1);
+        }
         y.options()
             .setHeader(
                 List.of(
@@ -780,7 +889,7 @@ public final class Ranks implements TabExecutor, Listener {
                 String var5 = this.icon.substring(6);
 
                 Component g = (Component)(switch (var5) {
-                    case "play" -> pack ? Glyphs.play() : Text.mm("<#FF1A1A>▶");
+                    case "play" -> pack ? Glyphs.play() : Text.mm("<#FF1A1A>");
                     case "verified" -> Icons.spriteOr("gui:icon/checkmark", "<#3DDC84>✔");
                     default -> Component.empty();
                 });

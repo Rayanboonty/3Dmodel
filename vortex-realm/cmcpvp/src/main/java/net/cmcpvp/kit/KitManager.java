@@ -156,6 +156,23 @@ public final class KitManager {
                 }
 
                 this.plugin.getLogger().info("Loaded " + this.kits.size() + " kits.");
+                // 1.0.19: kits with placeable items but no build mode (they still work: their own items can be used)
+                for (Kit k : this.kits.values()) {
+                    if (!k.build) {
+                        java.util.Set<String> items = new java.util.TreeSet<>();
+                        for (org.bukkit.inventory.ItemStack it : k.contents) {
+                            if (it != null && !it.getType().name().endsWith("SHULKER_BOX") && (it.getType().isBlock() && it.getType().isSolid() || it.getType().name().endsWith("_BUCKET")
+                                || it.getType() == org.bukkit.Material.COBWEB)) {
+                                items.add(it.getType().name().toLowerCase(java.util.Locale.ROOT));
+                            }
+                        }
+
+                        if (!items.isEmpty()) {
+                            this.plugin.getLogger().info("Kit " + k.id + " has build mode off but carries " + items
+                                + ": players can use those items in the arena (the map stays protected).");
+                        }
+                    }
+                }
             }
         }
     }
@@ -340,7 +357,7 @@ public final class KitManager {
         Kit k = new Kit(id, s.getString("name", id));
         k.color = s.getString("color", "<gold>");
         k.sprite = s.getString("sprite", "");
-        k.glyph = s.getString("glyph", "⚔");
+        k.glyph = s.getString("glyph", "");
         ItemStack icon = s.getItemStack("icon");
         k.icon = icon != null ? icon : new ItemStack(Material.DIAMOND_SWORD);
         k.category = KitCategory.parse(s.getString("category"), KitCategory.OTHER);

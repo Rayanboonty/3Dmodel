@@ -85,7 +85,7 @@ public final class CombatTag implements Listener {
             boolean was = this.tagged(p);
             this.until.put(p.getUniqueId(), System.currentTimeMillis() + seconds * 1000L);
             if (!was) {
-                p.sendActionBar(Text.mm("<red><b>⚔ IN COMBAT</b> <gray>- don't log out (" + seconds + "s)"));
+                p.sendActionBar(Text.mm("IN COMBAT</b> <gray>- don't log out (" + seconds + "s)"));
                 Snd.play(p, "block.note_block.bass", 0.6F, 0.8F);
             }
         }
@@ -120,7 +120,7 @@ public final class CombatTag implements Listener {
                 it.remove();
                 p.sendActionBar(Text.mm("<green>You are no longer in combat."));
             } else {
-                p.sendActionBar(Text.mm("<red><b>⚔ IN COMBAT</b> <gray>" + this.secondsLeft(p) + "s"));
+                p.sendActionBar(Text.mm("IN COMBAT</b> <gray>" + this.secondsLeft(p) + "s"));
             }
         }
     }
@@ -186,7 +186,7 @@ public final class CombatTag implements Listener {
             p.setHealth(0.0);
 
             for (Player o : p.getWorld().getPlayers()) {
-                o.sendMessage(Text.mm("<red>☠ <white>" + Text.esc(p.getName()) + " <gray>logged out in combat and died."));
+                o.sendMessage(Text.mm("<white>" + Text.esc(p.getName()) + " <gray>logged out in combat and died."));
             }
         } else {
             this.until.remove(p.getUniqueId());

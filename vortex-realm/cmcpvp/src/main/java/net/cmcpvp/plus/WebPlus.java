@@ -343,7 +343,7 @@ public final class WebPlus {
             b.append("<p class=muted>Picked every Monday.</p>");
         }
 
-        b.append("</div><div class=card style='margin-top:12px'><h3>🏆 Weekly champions</h3><table>");
+        b.append("</div><div class=card style='margin-top:12px'>Weekly champions</h3><table>");
         for (String c : this.plus.store().doc("weekly").getStringList("champions")) {
             String[] p = c.split("\\|");
             b.append("<tr><td>").append(h(p[0])).append("</td><td>").append(h(p.length > 1 ? p[1] : "")).append("</td><td>").append(h(p.length > 2 ? p[2] : "")).append("</td></tr>");

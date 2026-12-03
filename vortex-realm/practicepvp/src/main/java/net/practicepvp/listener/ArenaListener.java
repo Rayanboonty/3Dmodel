@@ -151,7 +151,10 @@ public final class ArenaListener implements Listener {
     /** A kit without build mode: its own items may be placed, and only what this session changed may be taken back. */
     public static boolean kitItem(Kit k, ChangeTracker t, Block b, Material item, boolean place) {
         if (place) {
-            return item != null && item != Material.AIR && k.countOf(item) > 0;
+            // containers (shulker boxes, chests...) carry loot, never placed
+            String n = item == null ? "" : item.name();
+            boolean container = n.endsWith("SHULKER_BOX") || n.equals("CHEST") || n.equals("TRAPPED_CHEST") || n.equals("BARREL") || n.equals("ENDER_CHEST");
+            return item != null && item != Material.AIR && !container && k.countOf(item) > 0;
         }
 
         return t != null && t.touched(b);

@@ -342,7 +342,7 @@ public final class Reports implements TabExecutor {
                     slots[i],
                     Items.of(m == null ? Material.PAPER : m)
                         .name("<red><b>" + reason)
-                        .lore("<gray>Report " + Text.esc(this.target.getName()) + " for", "<white>" + reason, "", "<green>▶ Click to send")
+                        .lore("<gray>Report " + Text.esc(this.target.getName()) + " for", "<white>" + reason, "", "Click to send")
                         .hideAll()
                         .build(),
                     c -> {

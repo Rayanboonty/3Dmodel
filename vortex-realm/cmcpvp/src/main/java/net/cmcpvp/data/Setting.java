@@ -167,7 +167,8 @@ public enum Setting {
 
     /** 1.0.18: settings this build doesn't have (no wings or shoulder pets in CMCPVP). */
     public boolean hidden() {
-        return this == OWN_COSMETICS && net.cmcpvp.Edition.PRACTICE_ONLY;
+        return this == OWN_COSMETICS && net.cmcpvp.Edition.PRACTICE_ONLY
+            || (this == KILL_EFFECT || this == TRAIL) && net.cmcpvp.fx.Fx.clean();
     }
 
     public final Setting.Category category;

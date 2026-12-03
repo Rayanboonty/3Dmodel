@@ -51,7 +51,7 @@ public final class SmpDialogs {
         }
 
         h.add(Component.empty());
-        h.add(Text.mm("<yellow>▶ Click"));
+        h.add(Text.mm("Click"));
         return new LobbyDialogs.Tile(new ItemStack(icon), Text.mm(name), Text.mm(line), h, click);
     }
 

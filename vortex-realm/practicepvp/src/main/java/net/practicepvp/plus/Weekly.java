@@ -132,7 +132,7 @@ public final class Weekly {
         y.set("tour-at", System.currentTimeMillis());
         y.set("tour-done", false);
         this.plus.store().dirty("weekly");
-        this.plus.discord().post("🏆 **" + ev.name + "** (" + Text.plain(Text.mm(k.displayName)) + ") has started - join in game with /event join!");
+        this.plus.discord().post("**" + ev.name + "** (" + Text.plain(Text.mm(k.displayName)) + ") has started - join in game with /event join!");
         by.sendMessage(Text.mm("<green>Hosted " + ev.name + "."));
         return true;
     }
@@ -164,8 +164,8 @@ public final class Weekly {
                     this.plus.progression().xp(u, 500L, "tournament win");
                 }
 
-                Bukkit.broadcast(Text.mm("<gradient:#FFD700:#FF6B00><b>🏆 " + Text.esc(name) + " CHAMPION:</b></gradient> <white>" + Text.esc(p.winner())));
-                this.plus.discord().post("🏆 **" + p.winner() + "** won **" + name + "**!");
+                Bukkit.broadcast(Text.mm("<gradient:#FFD700:#FF6B00>" + Text.esc(name) + " CHAMPION:</b></gradient> <white>" + Text.esc(p.winner())));
+                this.plus.discord().post("**" + p.winner() + "** won **" + name + "**!");
                 return;
             }
         }
@@ -264,7 +264,7 @@ public final class Weekly {
                     boolean mine = owner.equals(myVote);
                     g.item(slots[i++], Items.of(this.icon(s)).name("<yellow>" + Text.esc(s.getString("name", "?")))
                         .lore("<gray>By <white>" + Text.esc(s.getString("owner", "?")), "<gray>Votes: <gold>" + counts.getOrDefault(owner, 0), "",
-                            mine ? "<green>✔ Your vote" : "<green>▶ Left-click to vote", "<aqua>▶ Right-click to see the items")
+                            mine ? "<green>✔ Your vote" : "Left-click to vote", "Right-click to see the items")
                         .glint(mine).hideAll().build(), c -> {
                             if (c.isRightClick()) {
                                 this.preview(p, s);

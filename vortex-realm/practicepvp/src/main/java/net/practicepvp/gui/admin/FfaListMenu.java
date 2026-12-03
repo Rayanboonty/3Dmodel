@@ -65,7 +65,7 @@ public final class FfaListMenu extends Menu {
             }
 
             lore.add("");
-            lore.add("<yellow>▶ Click to edit");
+            lore.add("Click to edit");
             this.set(
                 slots[i++],
                 Items.of(a.iconBlock.isItem() ? a.iconBlock : Material.GRASS_BLOCK)
@@ -156,7 +156,7 @@ public final class FfaListMenu extends Menu {
                 11,
                 Items.of(kit == null ? Material.BARRIER : kit.iconStack().getType())
                     .name("<gold><b>Kit: <white>" + (kit == null ? "none" : Text.esc(kit.displayName)))
-                    .lore("<yellow>▶ Click to choose")
+                    .lore("Click to choose")
                     .hideAll()
                     .build(),
                 c -> new KitSelectMenu(this.plugin, this.viewer, Text.mm("<gold><b>FFA Kit"), k -> k.enabled, k -> {

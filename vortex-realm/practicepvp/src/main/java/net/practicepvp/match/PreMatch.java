@@ -807,7 +807,7 @@ public final class PreMatch {
                     4,
                     Items.of(Material.FILLED_MAP)
                         .name("<red><b>Ban a Map")
-                        .lore("<gray>Open the list of maps and", "<gray>click the one you want to ban.", "", "<yellow>▶ Click")
+                        .lore("<gray>Open the list of maps and", "<gray>click the one you want to ban.", "", "Click")
                         .action("pm_ban")
                         .hideAll()
                         .build()

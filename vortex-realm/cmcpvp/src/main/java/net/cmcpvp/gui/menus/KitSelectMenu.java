@@ -79,13 +79,13 @@ public final class KitSelectMenu extends Menu {
                         lore.add("");
                         lore.add("<gray>Layout: " + (custom ? "<green>Custom" : "<white>Default"));
                         lore.add("");
-                        lore.add("<yellow>▶ Click to edit");
+                        lore.add("Click to edit");
                         if (custom) {
                             lore.add("<red>Shift-click to reset to default");
                         }
                     } else {
                         lore.add("");
-                        lore.add("<yellow>▶ Click to select");
+                        lore.add("Click to select");
                     }
 
                     this.set(slots[i++], Items.of(k.iconStack()).name(k.color + "<b>" + Text.esc(k.displayName)).lore(lore).hideAll().build(), type -> {

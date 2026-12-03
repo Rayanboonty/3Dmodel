@@ -606,7 +606,7 @@ public final class HologramManager {
             String color = h.design == HologramManager.Design.CLASSIC ? "<gold>" : "<" + h.accent + ">";
             String t = Text.esc(name) + (h.stat.equals("ELO") ? " Leaderboard" : " - " + statName(h.stat));
             return switch (h.design) {
-                case MEDALS -> "<#FFD54A>★ <b>" + t + "</b> ★";
+                case MEDALS -> "<#FFD54A><b>" + t + "</b> ";
                 case GRADIENT -> "<b><gradient:" + h.accent + ":#FFFFFF>" + t + "</gradient>";
                 case MINIMAL -> "<white><b>" + t;
                 case TROPHY -> "<#FFD54A>♛ <b>" + t + "</b> ♛";
@@ -625,7 +625,7 @@ public final class HologramManager {
         String name = Text.esc(e.name());
         switch (h.design) {
             case MEDALS -> {
-                String star = i == 0 ? "<#FFD700>★" : (i == 1 ? "<#D9D9D9>★" : (i == 2 ? "<#CD7F32>★" : "<dark_gray>•"));
+                String star = i == 0 ? "<#FFD700>" : (i == 1 ? "<#D9D9D9>" : (i == 2 ? "<#CD7F32>" : "<dark_gray>•"));
                 return star + " <white>" + name + " <dark_gray>- " + tier + "<gray>" + val + wl;
             }
             case GRADIENT -> {
@@ -637,7 +637,7 @@ public final class HologramManager {
                 return "<gray>" + (i + 1) + ". <white>" + name + " <dark_gray>" + val;
             }
             case TROPHY -> {
-                String mark = i == 0 ? "<#FFD54A>♛" : (i < 3 ? "<#FFE9A6>★" : "<#B08A3E>✦");
+                String mark = i == 0 ? "<#FFD54A>♛" : (i < 3 ? "<#FFE9A6>" : "<#B08A3E>");
                 return mark + " <#FFF3D0>" + name + " <#B08A3E>- " + tier + "<#FFE9A6>" + val;
             }
             case ESPORTS -> {
@@ -723,7 +723,7 @@ public final class HologramManager {
         } else if (h.design == HologramManager.Design.ESPORTS) {
             out.add("<#FF3B3B>━━━━━━━━━━━━━━");
         } else if (h.design == HologramManager.Design.TROPHY) {
-            out.add("<#B08A3E>✦ ✦ ✦ ✦ ✦ ✦ ✦");
+            out.add("<#B08A3E>");
         } else if (h.design != HologramManager.Design.CLASSIC) {
             out.add("<" + h.accent + ">▬▬▬▬▬▬▬▬▬▬▬▬▬▬");
         }

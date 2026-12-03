@@ -113,7 +113,7 @@ public final class StatsMenu extends Menu {
                         lore.add("");
                         lore.add("<gold><b>⚠ Tier Test Challenge ready</b> <gray>→ " + (to == null ? "?" : to.mm()));
                         if (self) {
-                            lore.add("<yellow>▶ Click to take it");
+                            lore.add("Click to take it");
                         }
                     }
 

@@ -58,9 +58,9 @@ public final class KitListMenu extends Menu {
                         "<gray>Build " + yn(k.build) + " <gray>Regen " + yn(k.regen) + " <gray>Hunger " + yn(k.hunger),
                         "<gray>Position: <white>#" + pos,
                         "",
-                        "<yellow>▶ Left click to edit",
-                        "<yellow>▶ Right click: move later",
-                        "<yellow>▶ Shift + right click: move earlier"
+                        "Left click to edit",
+                        "Right click: move later",
+                        "Shift + right click: move earlier"
                     )
                     .hideAll()
                     .build(),
@@ -184,7 +184,7 @@ public final class KitListMenu extends Menu {
                 10,
                 Items.of(Material.CHEST)
                     .name("<gold><b>Edit Contents")
-                    .lore("<gray>Inventory, hotbar, <white>armor</white> and offhand.", "", "<yellow>▶ Click to open")
+                    .lore("<gray>Inventory, hotbar, <white>armor</white> and offhand.", "", "Click to open")
                     .build(),
                 c -> new KitContentsMenu(this.plugin, this.viewer, this.k).open()
             );
@@ -247,7 +247,7 @@ public final class KitListMenu extends Menu {
                         "<gray>Examples: <white>item/mace, item/end_crystal,",
                         "<white>gui:hud/heart/full",
                         "",
-                        "<yellow>▶ Click to change"
+                        "Click to change"
                     )
                     .build(),
                 c -> this.plugin.dialogs().text(this.viewer, Text.mm("<gold><b>Kit Sprite"), "Sprite (item/<name> or gui:<sprite>)", this.k.sprite, 64, vx -> {
@@ -260,7 +260,7 @@ public final class KitListMenu extends Menu {
                 16,
                 Items.of(Material.ORANGE_DYE)
                     .name("<gold><b>Name Colour")
-                    .lore("<gray>Current: " + this.k.color + Text.esc(this.k.displayName), "", "<yellow>▶ Click to change")
+                    .lore("<gray>Current: " + this.k.color + Text.esc(this.k.displayName), "", "Click to change")
                     .build(),
                 c -> {
                     List<Dialogs.Choice> colors = new ArrayList<>();
@@ -282,7 +282,7 @@ public final class KitListMenu extends Menu {
                 19,
                 Items.of(Material.BOOKSHELF)
                     .name("<gold><b>Queue Tab: " + this.k.category.color + this.k.category.title)
-                    .lore("<yellow>▶ Click to cycle")
+                    .lore("Click to cycle")
                     .build(),
                 c -> {
                     KitCategory[] vx = KitCategory.values();
@@ -330,7 +330,7 @@ public final class KitListMenu extends Menu {
                 29,
                 Items.of(Material.TARGET)
                     .name("<gold><b>Rounds To Win: <white>" + (this.k.roundsToWin > 0 ? this.k.roundsToWin : "default (" + this.k.rounds() + ")"))
-                    .lore("<yellow>▶ Click to set")
+                    .lore("Click to set")
                     .build(),
                 c -> this.plugin
                     .dialogs()
@@ -344,7 +344,7 @@ public final class KitListMenu extends Menu {
                 30,
                 Items.of(Material.LADDER)
                     .name("<gold><b>Build Height: <white>" + (this.k.buildHeight > 0 ? this.k.buildHeight : "default"))
-                    .lore("<yellow>▶ Click to set")
+                    .lore("Click to set")
                     .build(),
                 c -> this.plugin
                     .dialogs()
@@ -367,7 +367,7 @@ public final class KitListMenu extends Menu {
                 31,
                 Items.of(Material.TOTEM_OF_UNDYING)
                     .name("<gold><b>Totem Limit Vote: <white>" + (currentVote == null ? "off" : currentVote.amount()))
-                    .lore("<gray>Pre-match vote 'Limit to N Totems'.", "<gray>Other votes: kits.yml.", "", "<yellow>▶ Click to set (0 = off)")
+                    .lore("<gray>Pre-match vote 'Limit to N Totems'.", "<gray>Other votes: kits.yml.", "", "Click to set (0 = off)")
                     .build(),
                 c -> this.plugin
                     .dialogs()
@@ -400,7 +400,7 @@ public final class KitListMenu extends Menu {
                         "<gray>(now: " + (this.k.throwBetweenRounds() ? "<green>throws" : "<red>teleports") + "<gray>).",
                         "<gray>ON / OFF for this kit only.",
                         "",
-                        "<yellow>▶ Click to cycle"
+                        "Click to cycle"
                     )
                     .build(),
                 c -> {
@@ -447,7 +447,7 @@ public final class KitListMenu extends Menu {
                 37,
                 Items.of(Material.PISTON)
                     .name("<gold><b>Knockback: <white>" + this.k.knockback + "%")
-                    .lore("<gray>100% = vanilla. Lower = combo style,", "<gray>higher = pushes further.", "", "<yellow>▶ Click to set")
+                    .lore("<gray>100% = vanilla. Lower = combo style,", "<gray>higher = pushes further.", "", "Click to set")
                     .build(),
                 c -> this.number("Knockback", "Percent (100 = vanilla)", 0.0F, 300.0F, 5.0F, this.k.knockback, v -> this.k.knockback = Math.round(v))
             );
@@ -455,7 +455,7 @@ public final class KitListMenu extends Menu {
                 38,
                 Items.of(Material.CLOCK)
                     .name("<gold><b>Hit Delay: <white>" + (this.k.hitDelay >= 0 ? this.k.hitDelay + " ticks" : "default (" + this.k.hitDelayTicks() + ")"))
-                    .lore("<gray>Ticks between hits. 20 = vanilla,", "<gray>low values = combo kits.", "", "<yellow>▶ Click to set (-1 = default)")
+                    .lore("<gray>Ticks between hits. 20 = vanilla,", "<gray>low values = combo kits.", "", "Click to set (-1 = default)")
                     .build(),
                 c -> this.number("Hit Delay", "Ticks (-1 = default)", -1.0F, 20.0F, 1.0F, this.k.hitDelay, v -> this.k.hitDelay = Math.round(v))
             );
@@ -463,7 +463,7 @@ public final class KitListMenu extends Menu {
                 39,
                 Items.of(Material.ENDER_PEARL)
                     .name("<gold><b>Pearl Cooldown: <white>" + (this.k.pearlCooldown >= 0 ? this.k.pearlCooldown + " ticks" : "default"))
-                    .lore("<gray>20 ticks = 1 second.", "", "<yellow>▶ Click to set (-1 = default)")
+                    .lore("<gray>20 ticks = 1 second.", "", "Click to set (-1 = default)")
                     .build(),
                 c -> this.number("Pearl Cooldown", "Ticks (-1 = default)", -1.0F, 400.0F, 5.0F, this.k.pearlCooldown, v -> this.k.pearlCooldown = Math.round(v))
             );
@@ -471,7 +471,7 @@ public final class KitListMenu extends Menu {
                 40,
                 Items.of(Material.WIND_CHARGE)
                     .name("<gold><b>Wind Charge Cooldown: <white>" + (this.k.windCooldown >= 0 ? this.k.windCooldown + " ticks" : "default"))
-                    .lore("<gray>20 ticks = 1 second.", "", "<yellow>▶ Click to set (-1 = default)")
+                    .lore("<gray>20 ticks = 1 second.", "", "Click to set (-1 = default)")
                     .build(),
                 c -> this.number("Wind Charge Cooldown", "Ticks (-1 = default)", -1.0F, 400.0F, 5.0F, this.k.windCooldown, v -> this.k.windCooldown = Math.round(v))
             );
@@ -479,7 +479,7 @@ public final class KitListMenu extends Menu {
                 41,
                 Items.of(Material.FILLED_MAP)
                     .name("<gold><b>Maps: <white>" + this.k.arenaType)
-                    .lore("<gray>Which maps this kit plays on.", "<gray>Now: <white>" + this.k.arenaKind(), "", "<yellow>▶ Click to choose")
+                    .lore("<gray>Which maps this kit plays on.", "<gray>Now: <white>" + this.k.arenaKind(), "", "Click to choose")
                     .build(),
                 c -> {
                     List<Dialogs.Choice> opts = new ArrayList<>();
@@ -517,13 +517,13 @@ public final class KitListMenu extends Menu {
                 43,
                 Items.of(Material.WRITABLE_BOOK)
                     .name("<gold><b>Votes <white>(" + this.k.votes.size() + ")")
-                    .lore("<gray>Pre-match votes for this kit:", "<gray>item limits, no regen, knockback,", "<gray>rounds and more.", "", "<yellow>▶ Click to edit")
+                    .lore("<gray>Pre-match votes for this kit:", "<gray>item limits, no regen, knockback,", "<gray>rounds and more.", "", "Click to edit")
                     .build(),
                 c -> new KitListMenu.KitVotesMenu(this.plugin, this.viewer, this.k).open()
             );
             // 1.0.18: the group tab and the position in the menus
             this.set(47, Items.of(Material.BOOKSHELF).name("<gold><b>Group: " + this.k.category.color + this.k.category.title)
-                .lore("<gray>The queue tab this kit is in.", "", "<yellow>▶ Click for the next group").build(), c -> {
+                .lore("<gray>The queue tab this kit is in.", "", "Click for the next group").build(), c -> {
                 KitCategory[] all = KitCategory.values();
                 this.k.category = all[(this.k.category.ordinal() + 1) % all.length];
                 this.changed();
@@ -533,7 +533,7 @@ public final class KitListMenu extends Menu {
                 this.plugin.kits().move(this.k, -1);
                 this.redraw();
             });
-            this.set(50, Items.of(Material.ARROW).name("<gold><b>Show Later ▶").lore("<gray>Position: <white>#" + pos).build(), c -> {
+            this.set(50, Items.of(Material.ARROW).name("<gold><b>Show Later ").lore("<gray>Position: <white>#" + pos).build(), c -> {
                 this.plugin.kits().move(this.k, 1);
                 this.redraw();
             });
@@ -584,7 +584,7 @@ public final class KitListMenu extends Menu {
                     slots[i],
                     Items.of(v.material().isItem() ? v.material() : Material.PAPER)
                         .name("<white><b>" + Text.esc(v.question()))
-                        .lore("<gray>Type: <white>" + v.action().name().toLowerCase().replace('_', ' '), "", "<red>▶ Click to remove")
+                        .lore("<gray>Type: <white>" + v.action().name().toLowerCase().replace('_', ' '), "", "Click to remove")
                         .build(),
                     c -> {
                         this.k.votes.remove(v);

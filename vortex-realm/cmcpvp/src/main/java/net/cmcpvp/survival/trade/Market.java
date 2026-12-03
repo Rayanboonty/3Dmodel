@@ -252,7 +252,7 @@ public final class Market implements Listener, TabExecutor {
             lore.add("<green>They give: <white>" + describe(give));
             lore.add("<gold>They want: <white>" + describe(this.want(id)));
             lore.add("");
-            lore.add(mine ? "<red>▶ Shift-click to cancel (items back to you)" : (can ? "<green>▶ Click to trade" : "<gray>You don't have what they want"));
+            lore.add(mine ? "Shift-click to cancel (items back to you)" : (can ? "Click to trade" : "<gray>You don't have what they want"));
             b.inv.setItem(b.ids.size(), Items.of(icon).lore(lore).build());
             b.ids.add(id);
         }

@@ -515,7 +515,7 @@ public final class SelfTest {
         this.check("Pack: server logo bundled", PracticePlugin.class.getResource("/logo/vr.png") != null, "logo/vr.png missing from the jar");
         this.check(
             "Pack: pixel spaces build (13 px = 8+4+1)",
-            net.practicepvp.pack.Glyphs.space(13) instanceof net.kyori.adventure.text.TextComponent tc && tc.content().codePointCount(0, tc.content().length()) == 3,
+            net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(net.practicepvp.pack.Glyphs.space(13)).codePoints().count() == 3,
             "wrong glyph count"
         );
         this.check("Match found: the first version's pop by default (totem, then the kit's weapon)", "BOTH".equals(net.practicepvp.config.Opt.FOUND_EFFECT.def), String.valueOf(net.practicepvp.config.Opt.FOUND_EFFECT.def));

@@ -123,7 +123,7 @@ public final class TournamentArenas {
     void planRoad(EventManager.Event e, int rounds, List<String> stages, boolean colosseumFinal, Consumer<Component> announce) {
         List<Arena> arenas = this.all(e.kit);
         Collections.shuffle(arenas);
-        StringBuilder road = new StringBuilder("<gold><b>⚔ THE ROAD TO THE COLOSSEUM</b>");
+        StringBuilder road = new StringBuilder("THE ROAD TO THE COLOSSEUM</b>");
         for (int r = 0; r < rounds; r++) {
             boolean fin = r == rounds - 1;
             String id;
@@ -160,7 +160,7 @@ public final class TournamentArenas {
     /** A big title for the players: the stage on top, the arena under it, and a fanfare. */
     static void reveal(List<Player> to, String stage, Arena a, String lead) {
         Title t = Title.title(
-            Text.mm("<gold><b>⚔ " + Text.esc(stage.toUpperCase(Locale.ROOT)) + "</b>"),
+            Text.mm("" + Text.esc(stage.toUpperCase(Locale.ROOT)) + "</b>"),
             Text.mm(lead + " <white><b>" + Text.esc(nameOf(a)) + "</b>"),
             Title.Times.times(Duration.ofMillis(250), Duration.ofMillis(2200), Duration.ofMillis(500))
         );
@@ -241,7 +241,7 @@ public final class TournamentArenas {
         }
 
         void begin() {
-            this.announce.accept(Text.mm("<gold>⚔ <white>" + Text.esc(this.chooser.getName()) + "</white> <gray>earned the pick for the "
+            this.announce.accept(Text.mm("<white>" + Text.esc(this.chooser.getName()) + "</white> <gray>earned the pick for the "
                 + Text.esc(this.stage) + " vs <white>" + Text.esc(this.other.getName()) + "</white>..."));
             for (Player p : List.of(this.chooser, this.other)) {
                 Board b = new Board(this, p);
@@ -307,7 +307,7 @@ public final class TournamentArenas {
                 return;
             }
 
-            this.announce.accept(Text.mm("<gold>⚔ <white>" + Text.esc(this.chooser.getName()) + "</white> <gray>"
+            this.announce.accept(Text.mm("<white>" + Text.esc(this.chooser.getName()) + "</white> <gray>"
                 + (timedOut ? "ran out of time - fate picked" : "picked") + " <yellow>" + Text.esc(nameOf(a)) + "</yellow> for the " + Text.esc(this.stage) + "."));
             reveal(List.of(this.chooser, this.other), this.stage, a, timedOut ? "<gray>fate picked" : "<gray>" + Text.esc(this.chooser.getName()) + " picked");
             Tasks.later(40L, () -> this.done.accept(a));
@@ -323,7 +323,7 @@ public final class TournamentArenas {
 
             @Override
             protected Component title() {
-                return Text.mm("<gold><b>⚔ Champion's Choice</b> <dark_gray>» <gray>" + Text.esc(this.c.stage));
+                return Text.mm("Champion's Choice</b> <dark_gray>» <gray>" + Text.esc(this.c.stage));
             }
 
             @Override
@@ -337,7 +337,7 @@ public final class TournamentArenas {
                 int start = 13 - this.c.pool.size() / 2;
                 for (int i = 0; i < this.c.pool.size(); i++) {
                     Arena a = this.c.pool.get(i);
-                    ItemStack it = picks ? arenaItem(a, "<gray>Your opponent: <white>" + Text.esc(this.c.other.getName()), "", "<green>▶ Click to fight here")
+                    ItemStack it = picks ? arenaItem(a, "<gray>Your opponent: <white>" + Text.esc(this.c.other.getName()), "", "Click to fight here")
                         : arenaItem(a, "<gray>" + Text.esc(this.c.chooser.getName()) + " is picking...");
                     this.set(start + i, it, picks ? t -> this.c.choose(this.viewer, a) : null);
                 }
@@ -395,7 +395,7 @@ public final class TournamentArenas {
         }
 
         void begin() {
-            this.announce.accept(Text.mm("<gold>⚔ <gray>The arena roulette spins for <white>" + Text.esc(this.a.getName()) + "</white> vs <white>"
+            this.announce.accept(Text.mm("<gray>The arena roulette spins for <white>" + Text.esc(this.a.getName()) + "</white> vs <white>"
                 + Text.esc(this.b.getName()) + "</white> <dark_gray>(" + Text.esc(this.stage) + ")"));
             for (Player p : List.of(this.a, this.b)) {
                 Strip s = new Strip(this, p);
@@ -468,7 +468,7 @@ public final class TournamentArenas {
                     }
                 }
 
-                this.announce.accept(Text.mm("<gold>⚔ <gray>The roulette sends <white>" + Text.esc(this.a.getName()) + "</white> and <white>"
+                this.announce.accept(Text.mm("<gray>The roulette sends <white>" + Text.esc(this.a.getName()) + "</white> and <white>"
                     + Text.esc(this.b.getName()) + "</white> to <yellow>" + Text.esc(nameOf(won)) + "</yellow>."));
                 reveal(List.of(this.a, this.b), this.stage, won, "<gray>the roulette stops on");
                 Tasks.later(40L, () -> this.done.accept(won));
@@ -486,7 +486,7 @@ public final class TournamentArenas {
 
             @Override
             protected Component title() {
-                return Text.mm("<gold><b>⚔ Arena Roulette</b> <dark_gray>» <gray>" + Text.esc(this.r.stage));
+                return Text.mm("Arena Roulette</b> <dark_gray>» <gray>" + Text.esc(this.r.stage));
             }
 
             @Override

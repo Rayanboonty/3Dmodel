@@ -343,7 +343,7 @@ public final class Analysis implements Listener {
                     .lore("<gray>Hits <white>" + s.get("hits") + " <gray>Accuracy <white>" + s.get("acc") + "%", "<gray>Combo <white>" + s.get("combo") + " <gray>Crits <white>" + s.get("crits"),
                         "<gray>Damage <white>" + s.get("dealt") + "<gray>/<white>" + s.get("taken"), "<gray>W-taps <white>" + s.get("wtaps") + " <gray>Blocks <white>" + s.get("blocks"),
                         "<gray>Pots <white>" + s.get("pots") + " <gray>Gaps <white>" + s.get("gaps") + " <gray>Pearls <white>" + s.get("pearls"),
-                        "<gray>Length <white>" + s.get("secs") + "s", "", rid == null ? "<dark_gray>No replay" : "<aqua>▶ Click to watch the replay")
+                        "<gray>Length <white>" + s.get("secs") + "s", "", rid == null ? "<dark_gray>No replay" : "Click to watch the replay")
                     .build(), c -> {
                         if (rid != null) {
                             p.closeInventory();

@@ -41,7 +41,7 @@ public final class Ui {
         lore.add("");
         lore.add(on ? "<gray>Status: <green><b>ON" : "<gray>Status: <red><b>OFF");
         lore.add("");
-        lore.add("<yellow>▶ Click to toggle");
+        lore.add("Click to toggle");
         return Items.of(icon).name("<gold><b>" + name).lore(lore).hideAll().glint(on).build();
     }
 

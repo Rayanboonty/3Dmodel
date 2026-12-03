@@ -193,6 +193,19 @@ public final class ProArenaDesign extends CourtParts implements ArenaVoxels {
             this.court();
         }
 
+        // 1.1.0: PvPHQ-style floor (natural ground, paved middle, fair mirrored cover)
+        {
+            java.util.List<int[]> fs = new java.util.ArrayList<>();
+            for (int i = 0; i < 12; i++) {
+                fs.add(this.ffaSpot(i, 12));
+            }
+
+            this.dressFloor(this.seed, this::sd, 130, Math.abs(this.spawn(0)[0]), fs);
+        }
+
+        // 1.1.0: the builds outside the floor get pro-builder detailing (depth, trims, weathering)
+        this.detailFacades(this.seed, this::sd);
+
         if (barriers) {
             this.barrierRing();
         }
@@ -2238,6 +2251,20 @@ public final class ProArenaDesign extends CourtParts implements ArenaVoxels {
         int bi = 0;
         for (int u = -ws + 3; u <= ws - 3; u += 6) {
             this.cloth(f, u, 11, 3, 4, this.wool(bi++), p.clothTrim + "_wool", null);
+        }
+
+        // 1.1.0: a stone parapet in front of the stands - a stepped plinth, a panelled wall, a capping
+        // cornice, and piers under every post
+        String ws0 = stairOf(p.wall);
+        for (int u = -ws - 1; u <= ws + 1; u++) {
+            boolean pier = Math.floorMod(u, 6) == 0;
+            f.set(u, 1, -1, pier ? p.capital : wm.at(f.x(u, -1), 1, f.z(u, -1)));
+            f.set(u, 2, -1, pier ? p.capital : (Math.floorMod(u, 6) == 3 ? p.trim : wm.at(f.x(u, -1), 2, f.z(u, -1))));
+            f.set(u, 3, -1, pier ? p.capital : stairs(ws0, f.back(), true));
+            f.set(u, 1, -2, stairs(ws0, f.back(), false));
+            if (pier) {
+                f.set(u, 4, -1, stairs(ws0, f.back(), false));
+            }
         }
 
         if (this.named) {

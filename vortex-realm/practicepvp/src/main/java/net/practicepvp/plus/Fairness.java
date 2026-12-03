@@ -348,7 +348,7 @@ public final class Fairness implements Listener {
                 g.item(slots[i++], net.practicepvp.util.Items.of(replay.isEmpty() ? Material.PAPER : Material.ENDER_EYE)
                     .name("<red>" + Text.esc(p[2]) + " <gray>reported by <white>" + Text.esc(p[1]))
                     .lore("<gray>" + WHEN.format(Instant.ofEpochMilli(Long.parseLong(p[0]))), "<gray>Reason: <white>" + Text.esc(p[5].isEmpty() ? "-" : p[5]),
-                        replay.isEmpty() ? "<dark_gray>No replay" : "<aqua>▶ Click to watch replay #" + replay)
+                        replay.isEmpty() ? "<dark_gray>No replay" : "Click to watch replay #" + replay)
                     .build(), c -> {
                         if (!replay.isEmpty()) {
                             staff.closeInventory();
@@ -370,7 +370,7 @@ public final class Fairness implements Listener {
                 String replay = p[6];
                 g.item(slots[i++], net.practicepvp.util.Items.of(Material.REDSTONE).name("<dark_red>" + Text.esc(p[3]) + " <gray>- <white>" + Text.esc(p[2]))
                     .lore("<gray>" + WHEN.format(Instant.ofEpochMilli(Long.parseLong(p[0]))), "<gray>" + Text.esc(p[5]), "<yellow>Confidence " + p[4] + "%",
-                        replay.isEmpty() ? "<dark_gray>No replay" : "<aqua>▶ Click to watch replay #" + replay)
+                        replay.isEmpty() ? "<dark_gray>No replay" : "Click to watch replay #" + replay)
                     .build(), c -> {
                         if (!replay.isEmpty()) {
                             staff.closeInventory();

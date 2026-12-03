@@ -770,7 +770,7 @@ public final class SocialManager implements TabExecutor, Listener {
                 hover.add(Text.mm("<white><b>" + Text.esc(name)));
                 hover.add(Text.mm(on ? st.color + "● " + st.label : "<dark_gray>● Offline"));
                 hover.add(Component.empty());
-                hover.add(Text.mm("<green>▶ Click for options"));
+                hover.add(Text.mm("Click for options"));
                 tiles.add(
                     new LobbyDialogs.Tile(
                         f != null && this.appearsOnline(p, f) ? Items.of(Material.PLAYER_HEAD).skull(f).build() : Items.of(Material.SKELETON_SKULL).build(),
@@ -825,7 +825,7 @@ public final class SocialManager implements TabExecutor, Listener {
         boolean on = f != null && this.appearsOnline(p, f);
         List<ActionButton> buttons = new ArrayList<>();
         if (on) {
-            buttons.add(ld.btn(p, "<gold>⚔ Duel", "<gray>Send " + Text.esc(name) + " a duel request", () -> {
+            buttons.add(ld.btn(p, "Duel", "<gray>Send " + Text.esc(name) + " a duel request", () -> {
                 if (f.isOnline()) {
                     this.plugin.duelDialogs().pickKit(p, f);
                 }
@@ -899,7 +899,7 @@ public final class SocialManager implements TabExecutor, Listener {
                     f != null && this.appearsOnline(p, f) ? Items.of(Material.PLAYER_HEAD).skull(f).build() : Items.of(Material.SKELETON_SKULL).build(),
                     Text.mm("<white><b>" + Text.esc(name)),
                     Text.mm("<gray>sent " + ago(e.getValue())),
-                    List.of(Text.mm("<white><b>" + Text.esc(name)), Component.empty(), Text.mm("<green>▶ Click to accept or deny")),
+                    List.of(Text.mm("<white><b>" + Text.esc(name)), Component.empty(), Text.mm("Click to accept or deny")),
                     () -> this.plugin
                         .dialogs()
                         .lobby()
@@ -948,7 +948,7 @@ public final class SocialManager implements TabExecutor, Listener {
                     f != null && this.appearsOnline(p, f) ? Items.of(Material.PLAYER_HEAD).skull(f).build() : Items.of(Material.SKELETON_SKULL).build(),
                     Text.mm((on ? this.status(f).color + "● <white>" : "<dark_gray>● <gray>") + "<b>" + Text.esc(name)),
                     Text.mm(on ? this.whereabouts(f) : "<dark_gray>Offline"),
-                    List.of(Text.mm("<white><b>" + Text.esc(name)), Component.empty(), Text.mm("<red>▶ Click to unfollow")),
+                    List.of(Text.mm("<white><b>" + Text.esc(name)), Component.empty(), Text.mm("Click to unfollow")),
                     () -> {
                         this.unfollow(p.getUniqueId(), u);
                         this.openFollowing(p);
@@ -1245,7 +1245,7 @@ public final class SocialManager implements TabExecutor, Listener {
         FRIENDS("fr", "Friends", "<#FFD84A>☺", "Your friends"),
         FOLLOWING("fg", "Following", "<#FFB547>➹", "Players you follow"),
         FOLLOWERS("fl", "Followers", "<#C9C9C9>☻", "Players who follow you"),
-        FAMOUS("fm", "Famous", "<#FF4D4D>▶", "Creators and partners"),
+        FAMOUS("fm", "Famous", "<#FF4D4D>", "Creators and partners"),
         NOOBS("nb", "Noobs", "<#C08A5A>☹", "Everyone else - limited by the Tier and Ranking filters");
 
         public final String code;

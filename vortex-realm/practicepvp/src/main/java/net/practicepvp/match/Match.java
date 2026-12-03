@@ -521,7 +521,7 @@ public final class Match {
             this.plugin.getLogger().log(Level.WARNING, "Nametag/visibility update failed", (Throwable)var7);
         }
 
-        if (Cfg.bool(Opt.ARENA_FLYOVER) && !this.tierChallenge && this.instance != null && this.round() <= 1) {
+        if (Cfg.bool(Opt.ARENA_FLYOVER) && !Fx.clean() && !this.tierChallenge && this.instance != null && this.round() <= 1) {
             this.flyover();
         } else {
             this.startRound(true);
@@ -945,7 +945,13 @@ public final class Match {
             Location look = focus.clone().add(0.0, 1.2, 0.0);
             double dist = Math.hypot(at.getX() - focus.getX(), at.getZ() - focus.getZ());
             if (!(dist > 12.0) && !(dist < 2.0) && !(at.getY() < b.minY() + 2) && !(Math.abs(at.getY() - focus.getY()) > 6.0)) {
-                RankDrop.turn(p, look, 12);
+                if (Fx.clean()) {
+                    Location l = at.clone();
+                    l.setDirection(look.toVector().subtract(at.toVector()));
+                    Tp.to(p, l);
+                } else {
+                    RankDrop.turn(p, look, 12);
+                }
             } else {
                 // too far, too close or fell out: watch from a few blocks behind where they were, a little above
                 Vector away = at.toVector().subtract(focus.toVector()).setY(0);
@@ -1006,7 +1012,9 @@ public final class Match {
                     boolean won = mine == winner;
                     // the text keeps clear of the other player; the loser gets it once their camera has turned
                     Location avoid = won ? death : focus;
-                    Tasks.later(won ? 4L : 14L, () -> XpOrbText.score(this.plugin, p, death, text, avoid));
+                    if (!Fx.clean()) {
+                        Tasks.later(won ? 4L : 14L, () -> XpOrbText.score(this.plugin, p, death, text, avoid));
+                    }
                 }
             }
 
@@ -1415,7 +1423,7 @@ public final class Match {
                             if (mine == winner) {
                                 Fx.victory(px, my, their);
                                 Toasts.win(px, this.kit, this.ranked);
-                                if (Cfg.bool(Opt.TOTEM_ON_WIN)) {
+                                if (Cfg.bool(Opt.TOTEM_ON_WIN) && !Fx.clean()) {
                                     Tasks.later(6L, () -> TotemPop.play(px, new ItemStack(Material.TOTEM_OF_UNDYING)));
                                 }
 
@@ -1542,7 +1550,9 @@ public final class Match {
                                     .append(Text.mm(" <dark_gray>(" + r.points() + " pts)</dark_gray><gray>. Play ranked to climb!"))
                             );
                             Opt.RankUpStyle style = Cfg.e(Opt.RANKUP_STYLE, Opt.RankUpStyle.class);
-                            if (style == Opt.RankUpStyle.SCREEN && this.plugin.hasPack(p)) {
+                            if (Fx.clean()) {
+                                Fx.rankUp(p, null, tier, this.kit);
+                            } else if (style == Opt.RankUpStyle.SCREEN && this.plugin.hasPack(p)) {
                                 RankScreen.play(this.plugin, p, null, tier);
                             } else if (style == Opt.RankUpStyle.BLOCKS) {
                                 TierLetters.play(this.plugin, p, null, tier, facing);
@@ -1582,12 +1592,12 @@ public final class Match {
             }
         }
 
-        if (wp != null && !rankUp) {
+        if (wp != null && !rankUp && !Fx.clean()) {
             Tasks.later(30L, () -> PointsFx.show(wp, outcomes[0].delta(), lp == null ? null : lp.getLocation()));
             Tasks.later(62L, () -> Fx.ticker(wp, "<gray>Rating ", outcomes[0].delta(), " <gray>ELO", 18));
         }
 
-        if (lp != null) {
+        if (lp != null && !Fx.clean()) {
             Tasks.later(36L, () -> PointsFx.show(lp, outcomes[1].delta(), wp == null ? null : wp.getLocation()));
             Tasks.later(62L, () -> Fx.ticker(lp, "<gray>Rating ", outcomes[1].delta(), " <gray>ELO", 18));
         }
@@ -1598,6 +1608,15 @@ public final class Match {
             for (RankManager.RankEvent ex : outcomes[0].events()) {
                 if (ex.type() == RankManager.EventType.RANK_UP || ex.type() == RankManager.EventType.PLACED) {
                     this.celebratedHere.add(winnerId);
+                    if (Fx.clean()) {
+                        Tasks.later(20L, () -> {
+                            if (wp.isOnline()) {
+                                Fx.rankUp(wp, ex.from(), ex.to(), this.kit);
+                            }
+                        });
+                        return 60;
+                    }
+
                     Tasks.later(28L, () -> {
                         if (wp.isOnline() && this.plugin.sessions().get(wp).match == this) {
                             // the winner walked freely until now; the rank-up plays where they stand

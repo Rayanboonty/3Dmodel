@@ -221,7 +221,7 @@ public final class Dialogs {
                     )
                 );
                 hover.add(Component.empty());
-                hover.add(Text.mm(queued ? "<red>▶ Click to leave this queue" : "<green>▶ Click to enter its queue"));
+                hover.add(Text.mm(queued ? "Click to leave this queue" : "Click to enter its queue"));
                 Component hoverText = Component.join(JoinConfiguration.newlines(), hover);
                 Runnable click = this.safe(p, () -> this.onKitClick(p, kit, tab));
                 Component desc = Component.text()
@@ -302,15 +302,15 @@ public final class Dialogs {
         switch (tab) {
             case SKILL:
                 label = "<aqua>Skill Kits";
-                icon = Icons.spriteOr(KitCategory.SKILL.sprite, "<aqua>⚔");
+                icon = Icons.spriteOr(KitCategory.SKILL.sprite, "");
                 break;
             case VANILLA:
                 label = "<gold>Vanilla Kits";
-                icon = Icons.spriteOr(KitCategory.VANILLA.sprite, "<gold>✦");
+                icon = Icons.spriteOr(KitCategory.VANILLA.sprite, "");
                 break;
             case OTHER:
                 label = "<light_purple>Other Kits";
-                icon = Text.mm("<green>✦");
+                icon = Text.mm("");
                 break;
             default:
                 label = Cfg.bool(Opt.QUEUE_POPULAR_FIRST) ? "<white>Most Played Kits" : "<white>Featured Kits";
@@ -630,7 +630,7 @@ public final class Dialogs {
                 Kit kit = this.plugin.ffa().kitOf(a);
                 int n = a.players.size();
                 int filled = n == 0 ? 0 : Math.max(1, Math.round(5.0F * n / most));
-                Component tip = Text.mm(kit.color + "<b>" + Text.esc(a.displayName) + "</b>\n<gray>" + n + " player" + (n == 1 ? "" : "s") + " in the arena\n\n<#E3172B>▶ <white>Click to jump in");
+                Component tip = Text.mm(kit.color + "<b>" + Text.esc(a.displayName) + "</b>\n<gray>" + n + " player" + (n == 1 ? "" : "s") + " in the arena\n\n<#E3172B><white>Click to jump in");
                 Runnable join = () -> {
                     p.closeDialog();
                     this.plugin.ffa().join(p, a);
@@ -675,7 +675,7 @@ public final class Dialogs {
             if (t == current) {
                 sb.append("<white>[</white>").append(t.mm()).append("<white>]</white>");
             } else if (t == target) {
-                sb.append("<white>▶</white> <u>").append(t.mm()).append("</u>");
+                sb.append("<u>").append(t.mm()).append("</u>");
             } else if (current != null && t.ordinal() < current.ordinal()) {
                 sb.append(t.mm());
             } else {

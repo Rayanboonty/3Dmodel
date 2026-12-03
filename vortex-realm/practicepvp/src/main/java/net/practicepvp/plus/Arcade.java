@@ -168,10 +168,10 @@ public final class Arcade implements Listener {
             for (Mode m : Mode.values()) {
                 boolean in = this.queues.get(m).contains(p.getUniqueId());
                 Game running = this.games.get(m);
-                g.item(slots[i++], Items.of(m.icon).name((m == feat ? "<gradient:#FFD700:#FF6B00><b>★ " : "<yellow><b>") + m.display + (m == feat ? " ★" : "") + "</b>")
+                g.item(slots[i++], Items.of(m.icon).name((m == feat ? "<gradient:#FFD700:#FF6B00>" : "<yellow><b>") + m.display + (m == feat ? " " : "") + "</b>")
                     .lore("<gray>" + m.help, "", "<gray>Players: <white>" + m.min + (m.max > m.min ? "-" + m.max : ""),
                         "<gray>Waiting: <white>" + this.queues.get(m).size() + (running != null ? " <dark_gray>(a game is running)" : ""),
-                        m == feat ? "<gold>Featured this weekend: double XP!" : "", "", in ? "<red>▶ Click to leave the queue" : "<green>▶ Click to join")
+                        m == feat ? "<gold>Featured this weekend: double XP!" : "", "", in ? "Click to leave the queue" : "Click to join")
                     .glint(m == feat).hideAll().build(), c -> {
                         if (in) {
                             this.leaveQueue(p);
@@ -811,7 +811,7 @@ public final class Arcade implements Listener {
                 }
             }
 
-            this.say(g, "<gray>☠ <white>" + Text.esc(victim.getName()) + " <gray>was killed by <white>" + Text.esc(killer.getName()));
+            this.say(g, "<white>" + Text.esc(victim.getName()) + " <gray>was killed by <white>" + Text.esc(killer.getName()));
         }
 
         this.reset(victim, g.mode == Mode.BRIDGE ? GameMode.SURVIVAL : GameMode.ADVENTURE);

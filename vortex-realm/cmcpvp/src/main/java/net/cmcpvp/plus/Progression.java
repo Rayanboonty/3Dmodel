@@ -88,7 +88,7 @@ public final class Progression implements Listener {
             }
 
             if (passLevel(d.passXp) > oldPass) {
-                p.sendMessage(Text.mm("<gold>✦ Battle pass level <white>" + passLevel(d.passXp) + "</white> reached - <click:run_command:'/pass'><yellow>[claim rewards]</yellow></click>"));
+                p.sendMessage(Text.mm("Battle pass level <white>" + passLevel(d.passXp) + "</white> reached - <click:run_command:'/pass'><yellow>[claim rewards]</yellow></click>"));
             }
         }
 
@@ -112,7 +112,7 @@ public final class Progression implements Listener {
             d.dirty = true;
             Player p = Bukkit.getPlayer(u);
             if (p != null) {
-                p.sendMessage(Text.mm("<light_purple>✦ New title: <white>" + Text.esc(title) + "</white> <gray>- pick it in <white>/titles"));
+                p.sendMessage(Text.mm("New title: <white>" + Text.esc(title) + "</white> <gray>- pick it in <white>/titles"));
             }
         }
     }
@@ -123,7 +123,7 @@ public final class Progression implements Listener {
             d.dirty = true;
             Player p = Bukkit.getPlayer(u);
             if (p != null) {
-                p.sendMessage(Text.mm("<aqua>✦ Unlocked: <white>" + Text.esc(unlockName(key)) + "</white> <gray>- use it in <white>/vfx"));
+                p.sendMessage(Text.mm("Unlocked: <white>" + Text.esc(unlockName(key)) + "</white> <gray>- use it in <white>/vfx"));
             }
         }
     }
@@ -379,10 +379,10 @@ public final class Progression implements Listener {
                     default -> "<green>";
                 };
                 if (p != null) {
-                    p.sendMessage(Text.mm("<gold>🏆 Achievement: " + color + "<b>" + Text.esc(a.name()) + "</b></" + (a.rarity() == 4 ? "gradient" : "color") + "> <gray>- " + Text.esc(a.desc())));
+                    p.sendMessage(Text.mm("<gray>Achievement: </gray>" + color + "<b>" + Text.esc(a.name()) + "</b><reset> <gray>- " + Text.esc(a.desc())));
                     Snd.play(p, "ui.toast.challenge_complete", 0.8F, 1.0F);
                     if (a.rarity() >= 3) {
-                        Bukkit.broadcast(Text.mm("<gold>🏆 <white>" + Text.esc(p.getName()) + "</white> <gray>unlocked " + color + Text.esc(a.name())));
+                        Bukkit.broadcast(Text.mm("<white>" + Text.esc(p.getName()) + "</white> <gray>unlocked " + color + Text.esc(a.name())));
                     }
                 }
 
@@ -493,7 +493,7 @@ public final class Progression implements Listener {
                     g.item(t == 0 ? 18 + i : 36 + i, Items.of(m)
                         .name((premium ? "<gold>Premium" : "<aqua>Free") + " <white>- Level " + level)
                         .lore("<gray>" + Text.esc(rewardText(r)), "",
-                            claimed ? "<green>✔ Claimed" : (!reached ? "<red>Reach level " + level : (allowed ? "<yellow>▶ Click to claim" : "<red>Premium pass only")))
+                            claimed ? "<green>✔ Claimed" : (!reached ? "<red>Reach level " + level : (allowed ? "Click to claim" : "<red>Premium pass only")))
                         .build(), c -> {
                             if (!claimed && reached && allowed && d.passClaimed.add(key)) {
                                 d.dirty = true;
@@ -557,7 +557,7 @@ public final class Progression implements Listener {
                 boolean has = d.achievements.contains(a.id());
                 long cur = Math.min(a.goal(), d.count(a.counter()));
                 g.item(slots[i], Items.of(has ? Material.GOLD_INGOT : Material.IRON_NUGGET).name((has ? "<gold>" : "<gray>") + Text.esc(a.name()))
-                    .lore("<gray>" + Text.esc(a.desc()), "<gray>Rarity: " + "★".repeat(a.rarity()), has ? "<green>✔ Unlocked" : "<gray>" + cur + "/" + a.goal() + " " + bar(cur, a.goal()),
+                    .lore("<gray>" + Text.esc(a.desc()), "<gray>Rarity: " + "".repeat(a.rarity()), has ? "<green>✔ Unlocked" : "<gray>" + cur + "/" + a.goal() + " " + bar(cur, a.goal()),
                         a.title() == null ? "" : "<light_purple>Title: " + Text.esc(a.title()))
                     .build());
             }
@@ -581,7 +581,7 @@ public final class Progression implements Listener {
                 String t = list.get(i);
                 boolean on = t.equals(d.title);
                 g.item(slots[i], Items.of(on ? Material.NAME_TAG : Material.PAPER).name("<light_purple>" + Text.esc(t)).glint(on)
-                    .lore(on ? "<green>✔ Showing" : "<yellow>▶ Click to show it").build(), c -> {
+                    .lore(on ? "<green>✔ Showing" : "Click to show it").build(), c -> {
                         d.title = on ? "" : t;
                         d.dirty = true;
                         this.titlesMenu(p);
@@ -613,7 +613,7 @@ public final class Progression implements Listener {
                 boolean now = day == d.dailyDay && !claimedToday;
                 g.item(10 + i, Items.of(past ? Material.LIME_STAINED_GLASS_PANE : (now ? Material.CHEST_MINECART : Material.MINECART))
                     .name("<gold>Day " + (day + 1)).lore("<light_purple>" + DAILY[day] + " shards" + (day == 6 ? " + a title" : ""), "",
-                        past ? "<green>✔ Claimed" : (now ? "<yellow>▶ Click to claim" : "<gray>Come back tomorrow"))
+                        past ? "<green>✔ Claimed" : (now ? "Click to claim" : "<gray>Come back tomorrow"))
                     .build(), c -> {
                         if (now) {
                             d.dailyLastDay = today;

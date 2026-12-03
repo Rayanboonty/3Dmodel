@@ -146,6 +146,25 @@ public final class Fx {
         return CMCPvP.get().profiles().get(p).on(Setting.MATCH_SOUNDS);
     }
 
+    /**
+     * 1.1.0: clean visuals (CMCPVP default). Every match and rank moment is one plain title and one sound: no
+     * particle rings, no animated letters, no emoji frames. Admins can switch it off (visuals.clean).
+     */
+    public static boolean clean() {
+        return Cfg.bool(Opt.CLEAN_VISUALS);
+    }
+
+    private static final String ACCENT = "#E3172B";
+
+    /** A plain title, white text (or the red accent), shown at once and held still. */
+    private static void plain(Player p, String title, Component sub, int stay) {
+        if (titles(p)) {
+            title(p, Text.mm(title), sub == null ? Component.empty() : sub, 3, stay, 8);
+        } else {
+            p.sendActionBar(Text.mm(title).append(sub == null ? Component.empty() : Text.mm(" <dark_gray>|</dark_gray> ").append(sub)));
+        }
+    }
+
     public static void sound(Player p, String key, float vol, float pitch) {
         if (sounds(p)) {
             Snd.play(p, key, vol, pitch);
@@ -315,6 +334,15 @@ public final class Fx {
     }
 
     public static void matchFound(Player p, Component subtitle) {
+        if (clean()) {
+            if (sounds(p) || CMCPvP.get().profiles().get(p).on(Setting.QUEUE_SOUNDS)) {
+                Snd.play(p, "block.note_block.pling", 0.8F, 1.2F);
+            }
+
+            plain(p, "<white><b>Match found", subtitle, 30);
+            return;
+        }
+
         if (sounds(p) || CMCPvP.get().profiles().get(p).on(Setting.QUEUE_SOUNDS)) {
             Snd.play(p, "block.note_block.bell", 1.0F, 0.8F);
             Tasks.later(6L, () -> Snd.play(p, "entity.player.levelup", 0.8F, 1.4F));
@@ -324,11 +352,17 @@ public final class Fx {
         if (!titles(p)) {
             p.sendActionBar(Text.mm("<gold><b>MATCH FOUND</b></gold> <dark_gray>»</dark_gray> ").append(subtitle));
         } else {
-            play(p, typeIn(Text.mm("<gold>⚔</gold> "), "MATCH FOUND", GOLD, subtitle), 1, 34, 10);
+            play(p, typeIn(Text.mm(""), "MATCH FOUND", GOLD, subtitle), 1, 34, 10);
         }
     }
 
     public static void countdown(Player p, int secondsLeft, Component sub) {
+        if (clean()) {
+            sound(p, "ui.button.click", 0.7F, secondsLeft <= 1 ? 1.4F : 1.0F);
+            plain(p, (secondsLeft <= 1 ? "<" + ACCENT + "><b>" : "<white><b>") + secondsLeft, sub, 16);
+            return;
+        }
+
         String color = secondsLeft >= 4 ? "<green>" : (secondsLeft == 3 ? "<yellow>" : (secondsLeft == 2 ? "<gold>" : "<red>"));
         float pitch = 0.6F + (5 - Math.min(5, secondsLeft)) * 0.15F;
         sound(p, "block.note_block.hat", 1.0F, pitch);
@@ -372,6 +406,10 @@ public final class Fx {
      * 8 ticks. Only the player and people near them see it.
      */
     public static void ring(Player p, int rgb, boolean out) {
+        if (clean()) {
+            return;
+        }
+
         org.bukkit.Particle.DustOptions dust = new org.bukkit.Particle.DustOptions(org.bukkit.Color.fromRGB(rgb), 1.1F);
         for (int step = 0; step < 4; step++) {
             int k = step;
@@ -392,6 +430,12 @@ public final class Fx {
     }
 
     public static void fight(Player p) {
+        if (clean()) {
+            sound(p, "block.note_block.pling", 0.8F, 1.8F);
+            plain(p, "<" + ACCENT + "><b>Fight", null, 12);
+            return;
+        }
+
         sound(p, "block.note_block.pling", 1.0F, 2.0F);
         sound(p, "item.goat_horn.sound.0", 0.5F, 1.2F);
         sound(p, "entity.firework_rocket.blast", 0.6F, 1.1F);
@@ -408,12 +452,18 @@ public final class Fx {
 
     /** Match point for both sides: "DEATHMATCH" with crossed swords, next kill wins. */
     public static void deathmatch(Player p) {
+        if (clean()) {
+            sound(p, "block.note_block.bass", 0.8F, 0.8F);
+            plain(p, "<white><b>Match point", Text.mm("<gray>Next kill wins"), 30);
+            return;
+        }
+
         sound(p, "entity.wither.spawn", 0.35F, 1.6F);
         sound(p, "item.goat_horn.sound.2", 0.6F, 0.9F);
         if (!titles(p)) {
-            p.sendActionBar(Text.mm("<red><b>⚔ DEATHMATCH ⚔</b> <gray>Next kill wins!"));
+            p.sendActionBar(Text.mm("DEATHMATCH <gray>Next kill wins!"));
         } else {
-            play(p, slam(Text.mm("<gold>⚔</gold> "), "DEATHMATCH", Text.mm(" <gold>⚔"), RED, Text.mm("<yellow>Next kill wins!")), 1, 30, 10);
+            play(p, slam(Text.mm(""), "DEATHMATCH", Text.mm(" "), RED, Text.mm("<yellow>Next kill wins!")), 1, 30, 10);
         }
     }
 
@@ -422,6 +472,12 @@ public final class Fx {
     }
 
     public static void round(Player p, boolean won, int mine, int theirs) {
+        if (clean()) {
+            sound(p, won ? "entity.experience_orb.pickup" : "block.note_block.bass", 0.8F, won ? 1.2F : 0.7F);
+            plain(p, won ? "<white><b>Round won" : "<" + ACCENT + "><b>Round lost", Text.mm("<gray>" + mine + " - " + theirs), 30);
+            return;
+        }
+
         if (won) {
             sound(p, "entity.experience_orb.pickup", 1.0F, 1.2F);
             sound(p, "block.note_block.chime", 1.0F, 1.5F);
@@ -439,6 +495,12 @@ public final class Fx {
     }
 
     public static void victory(Player p, int mine, int theirs) {
+        if (clean()) {
+            sound(p, "entity.player.levelup", 0.8F, 1.0F);
+            plain(p, "<white><b>Victory", Text.mm("<gray>" + mine + " - " + theirs), 50);
+            return;
+        }
+
         sound(p, "ui.toast.challenge_complete", 0.8F, 1.0F);
         sound(p, "entity.player.levelup", 1.0F, 1.0F);
         if (!titles(p)) {
@@ -464,6 +526,12 @@ public final class Fx {
     }
 
     public static void defeat(Player p, int mine, int theirs) {
+        if (clean()) {
+            sound(p, "block.note_block.bass", 0.8F, 0.6F);
+            plain(p, "<" + ACCENT + "><b>Defeat", Text.mm("<gray>" + mine + " - " + theirs), 50);
+            return;
+        }
+
         sound(p, "entity.blaze.death", 0.7F, 0.8F);
         if (!titles(p)) {
             p.sendActionBar(Text.mm("<red><b>DEFEAT</b></red> ").append(score(mine, theirs)));
@@ -473,6 +541,12 @@ public final class Fx {
     }
 
     public static void draw(Player p) {
+        if (clean()) {
+            sound(p, "block.note_block.bass", 0.8F, 1.0F);
+            plain(p, "<white><b>Draw", Text.mm("<gray>Time limit reached"), 40);
+            return;
+        }
+
         sound(p, "block.note_block.bass", 1.0F, 1.0F);
         if (titles(p)) {
             play(p, split("DRAW", YELLOW, Text.mm("<gray>Time limit reached")), 1, 40, 10);
@@ -480,6 +554,13 @@ public final class Fx {
     }
 
     public static void rankUp(Player p, Tier from, Tier to, Kit kit) {
+        if (clean()) {
+            Snd.play(p, "entity.player.levelup", 0.8F, 1.2F);
+            plain(p, "<white><b>" + (from == null ? "Unranked" : from.label) + " <" + ACCENT + ">→</" + ACCENT + "> " + to.label,
+                Text.mm("<gray>").append(kit == null ? Component.empty() : Text.mm(Text.esc(kit.displayName))), 60);
+            return;
+        }
+
         Snd.play(p, "item.totem.use", 0.6F, 1.2F);
         Snd.play(p, "ui.toast.challenge_complete", 1.0F, 1.1F);
         Component sub = Text.mm((from == null ? "<gray>Unranked" : from.mm()) + " <dark_gray>➜</dark_gray> " + to.mm() + " <dark_gray>•</dark_gray> ")
@@ -526,6 +607,10 @@ public final class Fx {
     }
 
     public static void killEffect(String effect, Location at) {
+        if (clean()) {
+            return;
+        }
+
         if (Cfg.bool(Opt.KILL_EFFECTS) && effect != null && at.getWorld() != null) {
             World w = at.getWorld();
             Location c = at.clone().add(0.0, 1.0, 0.0);
@@ -642,6 +727,10 @@ public final class Fx {
 
     /** 1.0.17: a streak of light from the killer to where the victim fell. */
     public static void killStreak(Location from, Location to) {
+        if (clean()) {
+            return;
+        }
+
         if (from == null || to == null || from.getWorld() != to.getWorld()) {
             return;
         }

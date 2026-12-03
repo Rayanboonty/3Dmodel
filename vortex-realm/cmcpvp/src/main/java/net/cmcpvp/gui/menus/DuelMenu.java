@@ -77,7 +77,7 @@ public final class DuelMenu extends Menu {
                     } else if (!mapOk) {
                         lore.add("<red>The selected map doesn't allow this kit.");
                     } else {
-                        lore.add("<yellow>▶ Click to send the duel");
+                        lore.add("Click to send the duel");
                     }
 
                     this.set(slots[i++], Items.of(k.iconStack()).name(k.color + "<b>" + Text.esc(k.displayName)).lore(lore).hideAll().build(), c -> {
@@ -92,7 +92,7 @@ public final class DuelMenu extends Menu {
         }
 
         String rLabel = ROUNDS[this.roundsIndex] == 0 ? "Kit default" : "First to " + ROUNDS[this.roundsIndex];
-        this.set(47, Items.of(Material.TARGET).name("<gold><b>Rounds: <white>" + rLabel).lore("<yellow>▶ Click to change").build(), c -> {
+        this.set(47, Items.of(Material.TARGET).name("<gold><b>Rounds: <white>" + rLabel).lore("Click to change").build(), c -> {
             this.roundsIndex = (this.roundsIndex + 1) % ROUNDS.length;
             this.redraw();
         });

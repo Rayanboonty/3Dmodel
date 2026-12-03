@@ -1593,7 +1593,7 @@ public final class PracticeBot {
         Player t = this.target;
         if (t.isBlocking() && this.axe && this.diff.skill >= 3) {
             this.breakShield(t);
-            t.sendActionBar(Text.mm("<red>⚡ Stun slam!"));
+            t.sendActionBar(Text.mm("Stun slam!"));
         }
 
         this.body.getEquipment().setItemInMainHand(this.maceItem.clone());
@@ -1852,7 +1852,7 @@ public final class PracticeBot {
                 this.crits++;
                 this.bestCrit = Math.max(this.bestCrit, damage);
                 if (this.dummy == DummyType.CRIT) {
-                    p.sendActionBar(Text.mm("<gold><b>✦ CRIT!</b> <gray>" + String.format("%.1f", damage) + " damage"));
+                    p.sendActionBar(Text.mm("CRIT!</b> <gray>" + String.format("%.1f", damage) + " damage"));
                     Snd.play(p, "entity.player.attack.crit", 0.8F, 1.2F);
                 }
             }
@@ -1861,7 +1861,7 @@ public final class PracticeBot {
         if (!Items.isEmpty(hand) && hand.getType() == Material.MACE && this.dummy == DummyType.SPEAR_MACE && now - this.lastSpearAt < 2000L && this.lastSpearAt > 0L) {
             this.spearMaces++;
             this.lastSpearAt = 0L;
-            p.sendActionBar(Text.mm("<light_purple><b>⚔ SPEAR → MACE!</b> <gray>" + String.format("%.1f", damage) + " damage"));
+            p.sendActionBar(Text.mm("SPEAR → MACE!</b> <gray>" + String.format("%.1f", damage) + " damage"));
             Snd.play(p, "entity.experience_orb.pickup", 0.8F, 1.3F);
         }
 
@@ -1875,7 +1875,7 @@ public final class PracticeBot {
                 this.bestSlamMs = this.bestSlamMs <= 0 ? ms : Math.min(this.bestSlamMs, ms);
                 this.lastBreakAt = 0L;
                 String what = this.floating ? "AIR STUN SLAM!" : (this.dummy == DummyType.SPEAR_SLAM ? "SPEAR STUN SLAM!" : "STUN SLAM!");
-                p.sendActionBar(Text.mm("<gold><b>⚡ " + what + "</b> <white>" + ms + " ms</white> <gray>(best " + this.bestSlamMs + " ms) <dark_gray>• <gray>"
+                p.sendActionBar(Text.mm("" + what + "</b> <white>" + ms + " ms</white> <gray>(best " + this.bestSlamMs + " ms) <dark_gray>• <gray>"
                     + String.format("%.1f", damage) + " damage"));
                 Snd.play(p, "entity.experience_orb.pickup", 0.8F, 1.4F);
             }

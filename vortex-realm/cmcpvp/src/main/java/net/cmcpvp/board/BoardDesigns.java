@@ -13,7 +13,7 @@ public final class BoardDesigns {
         new BoardDesigns.Design("MINIMAL", "Minimal", "No lines, values right-aligned - clean like a menu."),
         new BoardDesigns.Design("BOXED", "Boxed", "A frame down the left side, values in white."),
         new BoardDesigns.Design("MCPVP", "MCPVP", "Gold and yellow, » bullets, bold headers."),
-        new BoardDesigns.Design("NEON", "Neon", "Glowing gradients and ✦ stars, dotted separators."),
+        new BoardDesigns.Design("NEON", "Neon", "Glowing gradients and stars, dotted separators."),
         new BoardDesigns.Design("COMPACT", "Compact", "Only the essentials, few lines."),
         new BoardDesigns.Design("ELEGANT", "Elegant", "Small-caps labels, dots, a spaced-out title."),
         new BoardDesigns.Design("DONUT", "Donut", "Icons in front of every stat, values right-aligned (DonutSMP style).")
@@ -30,7 +30,7 @@ public final class BoardDesigns {
             "PRACTICE",
             List.of(
                 BoardDesigns.Item.kv("●", "Online", "<online>"),
-                BoardDesigns.Item.kv("⚔", "Playing", "<playing>"),
+                BoardDesigns.Item.kv("", "Playing", "<playing>"),
                 BoardDesigns.Item.kv("⌛", "In Queue", "<queue>"),
                 BoardDesigns.Item.blank(),
                 BoardDesigns.Item.head("Your Ranks"),
@@ -42,7 +42,7 @@ public final class BoardDesigns {
         m.put(
             "HUB",
             List.of(
-                BoardDesigns.Item.kv("★", "Rank", "<rank>"),
+                BoardDesigns.Item.kv("", "Rank", "<rank>"),
                 BoardDesigns.Item.kv("⚑", "Country", "<country>"),
                 BoardDesigns.Item.blank(),
                 BoardDesigns.Item.kv("●", "Online", "<online>"),
@@ -54,10 +54,10 @@ public final class BoardDesigns {
         m.put(
             "SURVIVAL",
             List.of(
-                BoardDesigns.Item.kv("★", "Rank", "<rank>"),
+                BoardDesigns.Item.kv("", "Rank", "<rank>"),
                 BoardDesigns.Item.blank(),
-                BoardDesigns.Item.kv("⚔", "Kills", "<kills>"),
-                BoardDesigns.Item.kv("☠", "Deaths", "<deaths>"),
+                BoardDesigns.Item.kv("", "Kills", "<kills>"),
+                BoardDesigns.Item.kv("", "Deaths", "<deaths>"),
                 BoardDesigns.Item.kv("⌛", "Playtime", "<playtime>"),
                 BoardDesigns.Item.blank(),
                 BoardDesigns.Item.kv("●", "Online", "<here>")
@@ -68,9 +68,9 @@ public final class BoardDesigns {
             List.of(
                 BoardDesigns.Item.kv("❤", "Hearts", "<red><hearts>"),
                 BoardDesigns.Item.blank(),
-                BoardDesigns.Item.kv("⚔", "Kills", "<kills>"),
-                BoardDesigns.Item.kv("☠", "Deaths", "<deaths>"),
-                BoardDesigns.Item.kv("✦", "K/D", "<kdr>"),
+                BoardDesigns.Item.kv("", "Kills", "<kills>"),
+                BoardDesigns.Item.kv("", "Deaths", "<deaths>"),
+                BoardDesigns.Item.kv("", "K/D", "<kdr>"),
                 BoardDesigns.Item.blank(),
                 BoardDesigns.Item.kv("●", "Online", "<here>")
             )
@@ -78,11 +78,11 @@ public final class BoardDesigns {
         m.put(
             "STRENGTH",
             List.of(
-                BoardDesigns.Item.kv("⚡", "Strength", "<light_purple><strength>"),
+                BoardDesigns.Item.kv("", "Strength", "<light_purple><strength>"),
                 BoardDesigns.Item.blank(),
-                BoardDesigns.Item.kv("⚔", "Kills", "<kills>"),
-                BoardDesigns.Item.kv("☠", "Deaths", "<deaths>"),
-                BoardDesigns.Item.kv("✦", "K/D", "<kdr>"),
+                BoardDesigns.Item.kv("", "Kills", "<kills>"),
+                BoardDesigns.Item.kv("", "Deaths", "<deaths>"),
+                BoardDesigns.Item.kv("", "K/D", "<kdr>"),
                 BoardDesigns.Item.blank(),
                 BoardDesigns.Item.kv("●", "Online", "<here>")
             )
@@ -90,12 +90,12 @@ public final class BoardDesigns {
         m.put(
             "RANKED",
             List.of(
-                BoardDesigns.Item.kv("★", "Tier", "<tier>"),
+                BoardDesigns.Item.kv("", "Tier", "<tier>"),
                 BoardDesigns.Item.kv("⬆", "Points", "<points>"),
                 BoardDesigns.Item.blank(),
-                BoardDesigns.Item.kv("⚔", "Kills", "<kills>"),
-                BoardDesigns.Item.kv("☠", "Deaths", "<deaths>"),
-                BoardDesigns.Item.kv("✦", "K/D", "<kdr>"),
+                BoardDesigns.Item.kv("", "Kills", "<kills>"),
+                BoardDesigns.Item.kv("", "Deaths", "<deaths>"),
+                BoardDesigns.Item.kv("", "K/D", "<kdr>"),
                 BoardDesigns.Item.blank(),
                 BoardDesigns.Item.kv("●", "Online", "<here>")
             )
@@ -105,9 +105,9 @@ public final class BoardDesigns {
             List.of(
                 BoardDesigns.Item.kv("$", "Money", "<green>$<balance>"),
                 BoardDesigns.Item.blank(),
-                BoardDesigns.Item.kv("⚔", "Kills", "<kills>"),
-                BoardDesigns.Item.kv("☠", "Deaths", "<deaths>"),
-                BoardDesigns.Item.kv("✦", "K/D", "<kdr>"),
+                BoardDesigns.Item.kv("", "Kills", "<kills>"),
+                BoardDesigns.Item.kv("", "Deaths", "<deaths>"),
+                BoardDesigns.Item.kv("", "K/D", "<kdr>"),
                 BoardDesigns.Item.blank(),
                 BoardDesigns.Item.raw("<gray>/shop /sell /ah"),
                 BoardDesigns.Item.kv("●", "Online", "<here>")
@@ -183,7 +183,7 @@ public final class BoardDesigns {
                 sep = "<gray><st>                    </st>";
                 break;
             case "NEON":
-                title = "<b><mood:✦ " + n + " ✦></b>";
+                title = "<b><mood:" + n + " ></b>";
                 sep = "<dark_gray>· · · · · · · · · · · ·";
                 break;
             case "COMPACT":

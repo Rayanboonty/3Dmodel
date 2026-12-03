@@ -480,7 +480,7 @@ public final class Social implements Listener {
             cam.setDirection(mid.toVector().subtract(cam.toVector()));
             Tp.to(p, cam);
             if (this.plugin.events() != null && this.plugin.events().current() != null && tick % 20 == 0) {
-                p.sendActionBar(Text.mm("<gold>🏆 " + Text.esc(Text.plain(Text.mm(this.plugin.events().status())))));
+                p.sendActionBar(Text.mm("" + Text.esc(Text.plain(Text.mm(this.plugin.events().status())))));
             }
         }
     }

@@ -197,7 +197,7 @@ public final class SmpAdmin implements CommandExecutor, TabCompleter, Listener {
                 Text.mm("<gray>Health: <red>" + Math.round(ox.getHealth()) + " ❤ <gray>Food: <gold>" + ox.getFoodLevel()),
                 Text.mm("<gray>Mode: <white>" + ox.getGameMode().name().toLowerCase(Locale.ROOT) + " <gray>Ping: " + Fmt.pingColored(ox.getPing())),
                 Component.empty(),
-                Text.mm("<green>▶ Click to manage")
+                Text.mm("Click to manage")
             );
             tiles.add(
                 new LobbyDialogs.Tile(
@@ -336,7 +336,7 @@ public final class SmpAdmin implements CommandExecutor, TabCompleter, Listener {
                         Text.mm("<white><b>" + Text.esc(s.name())),
                         Text.mm("<gray>Logged out at " + where),
                         Component.empty(),
-                        Text.mm("<green>▶ Click to teleport there")
+                        Text.mm("Click to teleport there")
                     ),
                     () -> {
                         World w = Bukkit.getWorld(s.world());

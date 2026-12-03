@@ -78,7 +78,7 @@ public final class AdminMenu extends Menu {
             10,
             Items.of(Material.GRASS_BLOCK)
                 .name("<gold><b>Duel Arenas")
-                .lore("<gray>Create, edit, copy and reset", "<gray>duel maps.", "", "<yellow>▶ Click to open")
+                .lore("<gray>Create, edit, copy and reset", "<gray>duel maps.", "", "Click to open")
                 .build(),
             c -> new ArenaListMenu(this.plugin, this.viewer).open()
         );
@@ -86,7 +86,7 @@ public final class AdminMenu extends Menu {
             11,
             Items.of(Material.NETHERITE_AXE)
                 .name("<gold><b>FFA Arenas")
-                .lore("<gray>Free-for-all arenas, spawns, regen.", "", "<yellow>▶ Click to open")
+                .lore("<gray>Free-for-all arenas, spawns, regen.", "", "Click to open")
                 .hideAll()
                 .build(),
             c -> new FfaListMenu(this.plugin, this.viewer).open()
@@ -95,7 +95,7 @@ public final class AdminMenu extends Menu {
             12,
             Items.of(Material.DIAMOND_SWORD)
                 .name("<gold><b>Kits")
-                .lore("<gray>Contents (with armor), icons, rules,", "<gray>ranked / FFA availability.", "", "<yellow>▶ Click to open")
+                .lore("<gray>Contents (with armor), icons, rules,", "<gray>ranked / FFA availability.", "", "Click to open")
                 .hideAll()
                 .build(),
             c -> new KitListMenu(this.plugin, this.viewer).open()
@@ -104,7 +104,7 @@ public final class AdminMenu extends Menu {
             13,
             Items.of(Material.COMPARATOR)
                 .name("<gold><b>Settings")
-                .lore("<gray>Every option of the plugin:", "<gray>matches, ranks, queues, FFA, visuals...", "", "<yellow>▶ Click to open")
+                .lore("<gray>Every option of the plugin:", "<gray>matches, ranks, queues, FFA, visuals...", "", "Click to open")
                 .build(),
             c -> new ConfigMenu(this.plugin, this.viewer, null).open()
         );
@@ -112,21 +112,21 @@ public final class AdminMenu extends Menu {
             14,
             Items.of(Material.FILLED_MAP)
                 .name("<gold><b>World Manager")
-                .lore("<gray>Choose which worlds are PvP and", "<gray>which are SMP (separate inventories).", "", "<yellow>▶ Click to open")
+                .lore("<gray>Choose which worlds are PvP and", "<gray>which are SMP (separate inventories).", "", "Click to open")
                 .hideAll()
                 .build(),
             c -> new WorldsMenu(this.plugin, this.viewer).open()
         );
         this.set(
             15,
-            Items.of(Material.ENDER_EYE).name("<gold><b>Live Matches").lore("<gray>Spectate or end running matches.", "", "<yellow>▶ Click to open").build(),
+            Items.of(Material.ENDER_EYE).name("<gold><b>Live Matches").lore("<gray>Spectate or end running matches.", "", "Click to open").build(),
             c -> new MatchesMenu(this.plugin, this.viewer).open()
         );
         this.set(
             16,
             Items.of(Material.PLAYER_HEAD)
                 .name("<gold><b>Players")
-                .lore("<gray>Look up a player: ranks,", "<gray>reset stats.", "", "<yellow>▶ Click to search")
+                .lore("<gray>Look up a player: ranks,", "<gray>reset stats.", "", "Click to search")
                 .build(),
             c -> PlayerAdminMenu.prompt(this.plugin, this.viewer)
         );
@@ -139,7 +139,7 @@ public final class AdminMenu extends Menu {
                     "<gray>Badlands Mountains, Desert...)",
                     "<gray>with copies, ready to play.",
                     "",
-                    "<yellow>▶ Click to configure"
+                    "Click to configure"
                 )
                 .build(),
             c -> ArenaListMenu.generatePrompt(this.plugin, this.viewer, false)
@@ -148,7 +148,7 @@ public final class AdminMenu extends Menu {
             20,
             Items.of(Material.CHERRY_SAPLING)
                 .name("<green><b>Generate FFA Arena")
-                .lore("<gray>Builds a biome FFA arena with", "<gray>spawn points for a kit.", "", "<yellow>▶ Click to configure")
+                .lore("<gray>Builds a biome FFA arena with", "<gray>spawn points for a kit.", "", "Click to configure")
                 .build(),
             c -> ArenaListMenu.generatePrompt(this.plugin, this.viewer, true)
         );
@@ -159,7 +159,7 @@ public final class AdminMenu extends Menu {
                 .lore(
                     "<gray>Current: <white>" + (this.plugin.lobby().lobbySet() ? Locs.pretty(this.plugin.lobby().lobby()) : "not set"),
                     "",
-                    "<yellow>▶ Click to set to your position"
+                    "Click to set to your position"
                 )
                 .build(),
             c -> {
@@ -182,7 +182,7 @@ public final class AdminMenu extends Menu {
                     "<gray>Right-click block: <white>position 2",
                     "<gray>Used for arena bounds and gates.",
                     "",
-                    "<yellow>▶ Click to get one"
+                    "Click to get one"
                 )
                 .hideAll()
                 .build(),
@@ -246,7 +246,7 @@ public final class AdminMenu extends Menu {
             33,
             Items.of(Material.WRITABLE_BOOK)
                 .name("<gold><b>Reload Files")
-                .lore("<gray>Re-reads config.yml, messages.yml,", "<gray>hotbar.yml and kits.yml.", "", "<yellow>▶ Click to reload")
+                .lore("<gray>Re-reads config.yml, messages.yml,", "<gray>hotbar.yml and kits.yml.", "", "Click to reload")
                 .build(),
             c -> {
                 this.plugin.reloadFiles();
@@ -270,7 +270,7 @@ public final class AdminMenu extends Menu {
                     "<gray>Choose who is staff: Helper,",
                     "<gray>Mod or Admin. Staff: <white>" + this.plugin.staff().all().size(),
                     "",
-                    "<yellow>▶ Click to open"
+                    "Click to open"
                 )
                 .hideAll()
                 .build(),

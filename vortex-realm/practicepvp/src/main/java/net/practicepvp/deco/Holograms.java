@@ -93,7 +93,7 @@ public final class Holograms implements TabExecutor, Listener {
                 "<white><discord>",
                 "<gray>Events, giveaways, tier test results",
                 "<gray>and support - every day",
-                "<blink>▶ Click for the link"
+                "Click for the link"
             )
         ),
         new Holograms.Preset(
@@ -108,7 +108,7 @@ public final class Holograms implements TabExecutor, Listener {
                 "<gray>Win ranked duels to earn points",
                 "<gray>Reach a new tier, then win the <white>Tier Test",
                 "<#9E9E9E>LT5 <dark_gray>→ <#8BE08B>LT4 <dark_gray>→ <#2E9BFF>HT3 <dark_gray>→ <#C77DFF>MT2 <dark_gray>→ <#FFAA00>HT1",
-                "<blink>▶ Click to see your tier tests"
+                "Click to see your tier tests"
             )
         ),
         new Holograms.Preset(
@@ -118,7 +118,7 @@ public final class Holograms implements TabExecutor, Listener {
             "golden_helmet",
             "event",
             "#FF3D1F",
-            List.of("<white>⚔ TOURNAMENTS ⚔", "<event>", "<#FFE3D6>Qualifiers, a bracket in the colosseum", "<blink>▶ Click to join or watch")
+            List.of("TOURNAMENTS ", "<event>", "<#FFE3D6>Qualifiers, a bracket in the colosseum", "Click to join or watch")
         ),
         new Holograms.Preset(
             "practice",
@@ -131,7 +131,7 @@ public final class Holograms implements TabExecutor, Listener {
                 "<gradient:#FF4A1C:#FFB547>PRACTICE PVP</gradient>",
                 "<gray><playing> fighting <dark_gray>•</dark_gray> <queued> in queue <dark_gray>•</dark_gray> <ffa> in FFA",
                 "<gray>Sword, Axe, Mace, Crystal, UHC and more",
-                "<blink>▶ Click to play"
+                "Click to play"
             )
         ),
         new Holograms.Preset(
@@ -141,7 +141,7 @@ public final class Holograms implements TabExecutor, Listener {
             "",
             "website",
             "#FFB547",
-            List.of("<#FFB547>OUR WEBSITE", "<gray>Live leaderboards, tier lists,", "<gray>ranks and every player's profile", "<blink>▶ Click for the link")
+            List.of("<#FFB547>OUR WEBSITE", "<gray>Live leaderboards, tier lists,", "<gray>ranks and every player's profile", "Click for the link")
         ),
         new Holograms.Preset(
             "ranks",
@@ -154,7 +154,7 @@ public final class Holograms implements TabExecutor, Listener {
                 "<gradient:#FFC14D:#FF7A00>SERVER RANKS</gradient>",
                 "<#7CFF6B>VIP <dark_gray>•</dark_gray> <#FFB347>MVP <dark_gray>•</dark_gray> <#FFCB5C>LEGEND <dark_gray>•</dark_gray> <#A6C8FF>FROST <dark_gray>•</dark_gray> <#FF6B81>SUPREME",
                 "<gray>Tags, homes, lobby fly and more",
-                "<blink>▶ Click to see them"
+                "Click to see them"
             )
         )
     );
@@ -807,7 +807,7 @@ public final class Holograms implements TabExecutor, Listener {
                             + (dist < 0.0 ? Text.esc(h.world) : Math.round(dist) + " blocks away")
                             + (h.click.isBlank() ? "" : " <dark_gray>• <aqua>/" + Text.esc(h.click))
                     ),
-                    List.of(Text.mm("<white><b>" + Text.esc(first)), Component.empty(), Text.mm("<green>▶ Click to edit")),
+                    List.of(Text.mm("<white><b>" + Text.esc(first)), Component.empty(), Text.mm("Click to edit")),
                     () -> this.edit(p, h)
                 )
             );
@@ -890,7 +890,7 @@ public final class Holograms implements TabExecutor, Listener {
             }
 
             hover.add(Component.empty());
-            hover.add(Text.mm("<green>▶ Click to place where you look"));
+            hover.add(Text.mm("Click to place where you look"));
             Material icon = pr.icon().isBlank() ? designIcon(pr.design()) : Material.matchMaterial(pr.icon());
             tiles.add(
                 new LobbyDialogs.Tile(

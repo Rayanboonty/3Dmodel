@@ -32,7 +32,7 @@ public final class Hotbar {
             6,
             Material.EMERALD,
             "<b><gradient:#FFE066:#FFAA00>Leaderboards & Stats</gradient></b>",
-            List.of("<gray>Top players for every kit,", "<gray>your tiers and match history.", "", "<green>▶ Click to open"),
+            List.of("<gray>Top players for every kit,", "<gray>your tiers and match history.", "", "Click to open"),
             false
         );
         Hotbar.Def kitEditor = new Hotbar.Def(
@@ -40,7 +40,7 @@ public final class Hotbar {
             7,
             Material.BOOK,
             "<b><gradient:#FFE066:#FFAA00>Kit Editor</gradient></b>",
-            List.of("<gray>Move items where you want them.", "<gray>Saved per kit.", "", "<green>▶ Click to edit"),
+            List.of("<gray>Move items where you want them.", "<gray>Saved per kit.", "", "Click to edit"),
             false
         );
         Hotbar.Def partyLeave = new Hotbar.Def(
@@ -48,7 +48,7 @@ public final class Hotbar {
             8,
             Material.RED_DYE,
             "<b><red>Leave Party</red></b>",
-            List.of("<gray>Leave your current party.", "", "<red>▶ Click to leave"),
+            List.of("<gray>Leave your current party.", "", "Click to leave"),
             false
         );
         d.put(
@@ -65,7 +65,7 @@ public final class Hotbar {
                         "<gray>Enough points? Accept the <gold>Tier Test</gold>",
                         "<gray>and climb from <#9E9E9E>LT5</#9E9E9E> <gray>to <gold><b>HT1</b></gold><gray>.",
                         "",
-                        "<green>▶ Click to pick kits"
+                        "Click to pick kits"
                     ),
                     false
                 ),
@@ -74,7 +74,7 @@ public final class Hotbar {
                     2,
                     Material.NETHER_STAR,
                     "<b><gradient:#FFE066:#FFAA00>Free For All</gradient></b>",
-                    List.of("<gray>Drop straight into the FFA pit.", "<gray>Kill streaks, heal on kill.", "", "<green>▶ Click to choose an arena"),
+                    List.of("<gray>Drop straight into the FFA pit.", "<gray>Kill streaks, heal on kill.", "", "Click to choose an arena"),
                     true
                 ),
                 new Hotbar.Def(
@@ -82,7 +82,7 @@ public final class Hotbar {
                     4,
                     Material.NAME_TAG,
                     "<b><gradient:#FFE066:#FFAA00>Create Party</gradient></b>",
-                    List.of("<gray>Team up with friends for", "<gray>party FFA and split fights.", "", "<green>▶ Click to create"),
+                    List.of("<gray>Team up with friends for", "<gray>party FFA and split fights.", "", "Click to create"),
                     false
                 ),
                 new Hotbar.Def(
@@ -90,7 +90,7 @@ public final class Hotbar {
                     5,
                     Material.ENDER_EYE,
                     "<b><gradient:#FFE066:#FFAA00>Spectate</gradient></b>",
-                    List.of("<gray>Watch live matches.", "", "<green>▶ Click to browse"),
+                    List.of("<gray>Watch live matches.", "", "Click to browse"),
                     false
                 ),
                 leaderboards,
@@ -100,7 +100,7 @@ public final class Hotbar {
                     8,
                     Material.COMPARATOR,
                     "<b><gradient:#FFE066:#FFAA00>Settings</gradient></b>",
-                    List.of("<gray>Scoreboard, effects, sounds,", "<gray>matchmaking and more.", "", "<green>▶ Click to open"),
+                    List.of("<gray>Scoreboard, effects, sounds,", "<gray>matchmaking and more.", "", "Click to open"),
                     false
                 )
             )
@@ -113,7 +113,7 @@ public final class Hotbar {
                     0,
                     Material.GOLDEN_AXE,
                     "<b><gradient:#FFE066:#FFAA00>Party Games</gradient></b>",
-                    List.of("<gray>Start a Party FFA or a", "<gray>Party Split fight.", "", "<green>▶ Click to start"),
+                    List.of("<gray>Start a Party FFA or a", "<gray>Party Split fight.", "", "Click to start"),
                     true
                 ),
                 new Hotbar.Def(
@@ -121,7 +121,7 @@ public final class Hotbar {
                     1,
                     Material.PAPER,
                     "<b><gradient:#FFE066:#FFAA00>Party Info</gradient></b>",
-                    List.of("<gray>Members, leader and options.", "", "<green>▶ Click to open"),
+                    List.of("<gray>Members, leader and options.", "", "Click to open"),
                     false
                 ),
                 new Hotbar.Def(
@@ -129,7 +129,7 @@ public final class Hotbar {
                     2,
                     Material.NAME_TAG,
                     "<b><gradient:#FFE066:#FFAA00>Invite Player</gradient></b>",
-                    List.of("<gray>Invite someone by name.", "", "<green>▶ Click to invite"),
+                    List.of("<gray>Invite someone by name.", "", "Click to invite"),
                     false
                 ),
                 leaderboards,
@@ -145,7 +145,7 @@ public final class Hotbar {
                     0,
                     Material.PAPER,
                     "<b><gradient:#FFE066:#FFAA00>Party Info</gradient></b>",
-                    List.of("<gray>Members and leader.", "", "<green>▶ Click to open"),
+                    List.of("<gray>Members and leader.", "", "Click to open"),
                     false
                 ),
                 leaderboards,
@@ -161,7 +161,7 @@ public final class Hotbar {
                     8,
                     Material.RED_DYE,
                     "<b><red>Leave Queue</red></b>",
-                    List.of("<gray>Stop searching and get your", "<gray>lobby items back.", "", "<red>▶ Click to leave"),
+                    List.of("<gray>Stop searching and get your", "<gray>lobby items back.", "", "Click to leave"),
                     false
                 )
             )

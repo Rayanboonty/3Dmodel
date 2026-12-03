@@ -350,7 +350,7 @@ public final class SmpSeasons implements CommandExecutor, TabCompleter, Listener
             case "list" -> {
                 for (int i = 0; i < this.seasons.size(); i++) {
                     Season s = this.seasons.get(i);
-                    sender.sendMessage(Text.mm((i == this.current ? "<green>▶ " : "<gray>- ") + "Season " + s.number + ": <white>" + Text.esc(s.name) + " <dark_gray>(" + left(s) + ")"));
+                    sender.sendMessage(Text.mm((i == this.current ? "" : "<gray>- ") + "Season " + s.number + ": <white>" + Text.esc(s.name) + " <dark_gray>(" + left(s) + ")"));
                 }
             }
             case "start" -> {

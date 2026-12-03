@@ -53,7 +53,7 @@ public final class Sidebar implements Listener {
         l.add(" <gray>Player: <white>" + Text.esc(p.getName()));
         l.add(" <gray>Playtime: <white>" + Fmt.duration(minutes * 60L));
         if (this.plugin.combatTag() != null && this.plugin.combatTag().tagged(p)) {
-            l.add(" <red><b>⚔ In combat</b> <white>" + this.plugin.combatTag().secondsLeft(p) + "s");
+            l.add(" In combat</b> <white>" + this.plugin.combatTag().secondsLeft(p) + "s");
         }
 
         l.add("");
@@ -158,7 +158,7 @@ public final class Sidebar implements Listener {
             Player p = e.getPlayer();
             e.joinMessage(p.hasPlayedBefore()
                 ? Text.mm("<dark_gray>[<green>+</green>]</dark_gray> <white>" + Text.esc(p.getName()))
-                : Text.mm("<dark_gray>[<gold>★</gold>]</dark_gray> <gold>" + Text.esc(p.getName()) + " <gray>joined the SMP for the first time! Welcome!"));
+                : Text.mm("<dark_gray>[]</dark_gray> <gold>" + Text.esc(p.getName()) + " <gray>joined the SMP for the first time! Welcome!"));
         }
     }
 

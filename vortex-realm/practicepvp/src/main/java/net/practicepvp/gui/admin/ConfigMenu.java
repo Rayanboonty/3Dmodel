@@ -46,7 +46,7 @@ public final class ConfigMenu extends Menu {
                 if (count != 0L) {
                     this.set(
                         slots[i++],
-                        Items.of(s.icon).name("<gold><b>" + s.title).lore("<gray>" + count + " options", "", "<yellow>▶ Click to open").hideAll().build(),
+                        Items.of(s.icon).name("<gold><b>" + s.title).lore("<gray>" + count + " options", "", "Click to open").hideAll().build(),
                         c -> new ConfigMenu(this.plugin, this.viewer, s).open()
                     );
                 }
@@ -83,7 +83,7 @@ public final class ConfigMenu extends Menu {
         lore.add("");
         switch (o.type) {
             case BOOL:
-                lore.add("<yellow>▶ Click to toggle");
+                lore.add("Click to toggle");
                 break;
             case INT:
             case DOUBLE:
@@ -94,7 +94,7 @@ public final class ConfigMenu extends Menu {
                 lore.add("<yellow>Click <gray>next  <yellow>Right-click <gray>previous");
                 break;
             default:
-                lore.add("<yellow>▶ Click to edit");
+                lore.add("Click to edit");
         }
 
         lore.add("<dark_gray>" + o.path);

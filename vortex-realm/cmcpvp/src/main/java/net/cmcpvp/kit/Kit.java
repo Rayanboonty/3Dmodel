@@ -27,7 +27,7 @@ public final class Kit {
     public String displayName;
     public String color = "<gold>";
     public String sprite;
-    public String glyph = "⚔";
+    public String glyph = "";
     public ItemStack icon = new ItemStack(Material.DIAMOND_SWORD);
     public KitCategory category = KitCategory.OTHER;
     public int order = 100;

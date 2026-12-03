@@ -100,7 +100,7 @@ public final class ArenaEditMenu extends Menu {
                     "<gray>Pos 1: " + loc(s.wandPos1),
                     "<gray>Pos 2: " + loc(s.wandPos2),
                     "",
-                    "<yellow>▶ Click to use the wand selection",
+                    "Click to use the wand selection",
                     "<gray>(get a wand in the main admin menu)"
                 )
                 .hideAll()
@@ -119,7 +119,7 @@ public final class ArenaEditMenu extends Menu {
             16,
             Items.of(Material.CHEST)
                 .name("<gold><b>Allowed Kits")
-                .lore("<gray>Current: <white>" + (this.a.kits.isEmpty() ? "all kits" : String.join(", ", this.a.kits)), "", "<yellow>▶ Click to choose")
+                .lore("<gray>Current: <white>" + (this.a.kits.isEmpty() ? "all kits" : String.join(", ", this.a.kits)), "", "Click to choose")
                 .build(),
             c -> new ArenaEditMenu.KitToggleMenu(this.plugin, this.viewer, this.a).open()
         );
@@ -128,7 +128,7 @@ public final class ArenaEditMenu extends Menu {
             19,
             Items.of(this.a.iconBlock.isItem() ? this.a.iconBlock : Material.GRASS_BLOCK)
                 .name("<gold><b>Map Icon")
-                .lore("<gray>The block that floats in the map ban.", "", "<yellow>▶ Click while holding a block")
+                .lore("<gray>The block that floats in the map ban.", "", "Click while holding a block")
                 .build(),
             c -> {
                 if (held.getType().isBlock() && !held.getType().isAir()) {
@@ -143,7 +143,7 @@ public final class ArenaEditMenu extends Menu {
             20,
             Items.of(Material.PAINTING)
                 .name("<gold><b>Theme: <white>" + this.a.theme.display)
-                .lore("<gray>Used for display only.", "<yellow>▶ Click to cycle")
+                .lore("<gray>Used for display only.", "Click to cycle")
                 .build(),
             c -> {
                 ArenaTheme[] v = ArenaTheme.values();
@@ -155,7 +155,7 @@ public final class ArenaEditMenu extends Menu {
             21,
             Items.of(Material.SCAFFOLDING)
                 .name("<gold><b>Start Animation: <white>" + this.a.startMode)
-                .lore("<gray>DEFAULT uses the global setting.", "<gray>ELEVATOR, GATES or FREEZE.", "", "<yellow>▶ Click to cycle")
+                .lore("<gray>DEFAULT uses the global setting.", "<gray>ELEVATOR, GATES or FREEZE.", "", "Click to cycle")
                 .build(),
             c -> {
                 String[] modes = new String[]{"DEFAULT", "CAPSULE", "ELEVATOR", "GATES", "FREEZE"};
@@ -175,7 +175,7 @@ public final class ArenaEditMenu extends Menu {
             22,
             Items.of(Material.IRON_CHAIN)
                 .name("<gold><b>Elevator Depth: <white>" + (this.a.elevatorDepth > 0 ? this.a.elevatorDepth : "default"))
-                .lore("<yellow>▶ Click to set")
+                .lore("Click to set")
                 .build(),
             c -> this.plugin
                 .dialogs()
@@ -189,7 +189,7 @@ public final class ArenaEditMenu extends Menu {
             23,
             Items.of(Material.LADDER)
                 .name("<gold><b>Build Height: <white>" + (this.a.buildHeight > 0 ? this.a.buildHeight : "default"))
-                .lore("<gray>Blocks above the spawns players may build.", "<yellow>▶ Click to set")
+                .lore("<gray>Blocks above the spawns players may build.", "Click to set")
                 .build(),
             c -> this.plugin
                 .dialogs()
@@ -209,7 +209,7 @@ public final class ArenaEditMenu extends Menu {
                     "<gray>BOTH: tracked between rounds,",
                     "<gray>full check after the match (safest)",
                     "",
-                    "<yellow>▶ Click to cycle"
+                    "Click to cycle"
                 )
                 .build(),
             c -> {
@@ -394,7 +394,7 @@ public final class ArenaEditMenu extends Menu {
     }
 
     private ItemStack posItem(Material m, String label, Pos p) {
-        return Items.of(m).name("<gold><b>Set " + label).lore("<gray>Current: " + pos(p), "", "<yellow>▶ Click to set to where you stand").hideAll().build();
+        return Items.of(m).name("<gold><b>Set " + label).lore("<gray>Current: " + pos(p), "", "Click to set to where you stand").hideAll().build();
     }
 
     private void setPos(int which) {
@@ -543,7 +543,7 @@ public final class ArenaEditMenu extends Menu {
                     slots[i++],
                     Items.of(k.iconStack())
                         .name(k.color + "<b>" + Text.esc(k.displayName))
-                        .lore(on ? "<green>Allowed" : "<red>Not allowed", "", "<yellow>▶ Click to toggle")
+                        .lore(on ? "<green>Allowed" : "<red>Not allowed", "", "Click to toggle")
                         .hideAll()
                         .glint(on)
                         .build(),

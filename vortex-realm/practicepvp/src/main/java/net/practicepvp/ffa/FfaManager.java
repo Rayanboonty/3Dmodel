@@ -303,7 +303,7 @@ public final class FfaManager {
         s.spawnProtectionUntil = System.currentTimeMillis() + Cfg.i(Opt.FFA_SPAWN_PROT) * 1000L;
         s.combatUntil = 0L;
         s.lastAttacker = null;
-        if (Cfg.bool(Opt.FFA_SPAWN_ANIMATION)) {
+        if (Cfg.bool(Opt.FFA_SPAWN_ANIMATION) && !net.practicepvp.fx.Fx.clean()) {
             this.dropIn(p, spawn, kit);
         }
     }

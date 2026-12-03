@@ -43,7 +43,7 @@ final class MapBanMenu extends Menu {
                 slots[i],
                 Items.of(icon)
                     .name(banned ? "<red><st>" + Text.esc(PreMatch.mapName(a)) : "<gold><b>" + Text.esc(PreMatch.mapName(a)))
-                    .lore(banned ? new String[]{"<dark_red><b>BANNED"} : new String[]{"<gray>Biome: <white>" + a.theme.display, "", "<red>▶ Click to ban"})
+                    .lore(banned ? new String[]{"<dark_red><b>BANNED"} : new String[]{"<gray>Biome: <white>" + a.theme.display, "", "Click to ban"})
                     .hideAll()
                     .build(),
                 c -> {

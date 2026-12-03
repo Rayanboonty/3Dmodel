@@ -400,7 +400,7 @@ public final class ServerSelector {
 
                 hover.add(Component.empty());
                 hover.add(Text.mm(e.action == ServerSelector.Action.SERVER ? this.live(e) : "<gray>Playing: <white>" + n));
-                hover.add(Text.mm(st == ServerSelector.Status.OPEN ? "<green>▶ Click to join" : st.badge));
+                hover.add(Text.mm(st == ServerSelector.Status.OPEN ? "Click to join" : st.badge));
                 Component text = Component.text()
                     .append(Text.mm(e.name))
                     .append(Component.newline())
@@ -450,7 +450,7 @@ public final class ServerSelector {
                 this.modes.travel(p, hub);
             })));
         } else if (!this.plugin.worlds().managed(p.getWorld()) && this.plugin.lobby().lobby() != null) {
-            buttons.add(Dialogs.button(Text.mm("<gold>⚔ Practice"), Text.mm("<gray>The PvP lobby"), 150, this.plugin.dialogs().action(p, () -> {
+            buttons.add(Dialogs.button(Text.mm("Practice"), Text.mm("<gray>The PvP lobby"), 150, this.plugin.dialogs().action(p, () -> {
                 p.closeDialog();
                 this.plugin.lobby().sendToLobby(p);
             })));
@@ -458,7 +458,7 @@ public final class ServerSelector {
 
         buttons.add(
             Dialogs.button(
-                Text.mm("<gold>★ Profile"), Text.mm("<gray>Your ranks and stats"), 150, this.plugin.dialogs().action(p, () -> this.plugin.hub().profile(p))
+                Text.mm("Profile"), Text.mm("<gray>Your ranks and stats"), 150, this.plugin.dialogs().action(p, () -> this.plugin.hub().profile(p))
             )
         );
         buttons.add(
@@ -537,7 +537,7 @@ public final class ServerSelector {
                     new ItemStack(e.icon),
                     Text.mm(e.name),
                     Text.mm(e.status.badge + " <dark_gray>• <gray>" + target),
-                    List.of(Text.mm(e.name), Component.empty(), Text.mm("<green>▶ Click to edit")),
+                    List.of(Text.mm(e.name), Component.empty(), Text.mm("Click to edit")),
                     () -> this.edit(p, e)
                 )
             );
@@ -874,7 +874,7 @@ public final class ServerSelector {
                 }
 
                 lore.add("");
-                lore.add(st == ServerSelector.Status.OPEN ? "<green>▶ Click to join" : "<gray>Not available right now");
+                lore.add(st == ServerSelector.Status.OPEN ? "Click to join" : "<gray>Not available right now");
                 ItemStack icon = Items.of(e.icon).name(e.name).lore(lore).hideAll().glint(st == ServerSelector.Status.OPEN).build();
                 icon.setAmount(Math.max(1, Math.min(64, n)));
                 this.set(slots[i], icon, c -> {
@@ -887,7 +887,7 @@ public final class ServerSelector {
             World hub = ServerSelector.this.modes.hubWorld();
             if (hub != null && !this.viewer.getWorld().equals(hub)) {
                 this.set(
-                    last + 3, Items.of(Material.BEACON).name("<aqua><b>⌂ Hub").lore("<gray>Back to the server spawn.", "", "<green>▶ Click").build(), c -> {
+                    last + 3, Items.of(Material.BEACON).name("<aqua><b>⌂ Hub").lore("<gray>Back to the server spawn.", "", "Click").build(), c -> {
                         this.viewer.closeInventory();
                         ServerSelector.this.modes.travel(this.viewer, hub);
                     }
@@ -896,7 +896,7 @@ public final class ServerSelector {
 
             this.set(
                 last + 4,
-                Items.of(Material.PLAYER_HEAD).skull(this.viewer).name("<gold><b>★ Profile").lore("<gray>Your ranks and stats.", "", "<green>▶ Click").build(),
+                Items.of(Material.PLAYER_HEAD).skull(this.viewer).name("Profile").lore("<gray>Your ranks and stats.", "", "Click").build(),
                 c -> {
                     this.viewer.closeInventory();
                     this.plugin.hub().profile(this.viewer);

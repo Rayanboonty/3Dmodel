@@ -161,7 +161,7 @@ public final class KitManager {
                     if (!k.build) {
                         java.util.Set<String> items = new java.util.TreeSet<>();
                         for (org.bukkit.inventory.ItemStack it : k.contents) {
-                            if (it != null && (it.getType().isBlock() && it.getType().isSolid() || it.getType().name().endsWith("_BUCKET")
+                            if (it != null && !it.getType().name().endsWith("SHULKER_BOX") && (it.getType().isBlock() && it.getType().isSolid() || it.getType().name().endsWith("_BUCKET")
                                 || it.getType() == org.bukkit.Material.COBWEB)) {
                                 items.add(it.getType().name().toLowerCase(java.util.Locale.ROOT));
                             }
@@ -357,7 +357,7 @@ public final class KitManager {
         Kit k = new Kit(id, s.getString("name", id));
         k.color = s.getString("color", "<gold>");
         k.sprite = s.getString("sprite", "");
-        k.glyph = s.getString("glyph", "⚔");
+        k.glyph = s.getString("glyph", "");
         ItemStack icon = s.getItemStack("icon");
         k.icon = icon != null ? icon : new ItemStack(Material.DIAMOND_SWORD);
         k.category = KitCategory.parse(s.getString("category"), KitCategory.OTHER);

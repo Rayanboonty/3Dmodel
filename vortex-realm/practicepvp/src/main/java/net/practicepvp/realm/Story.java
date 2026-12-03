@@ -291,7 +291,7 @@ public final class Story implements Listener {
     void seasonStart() {
         List<String> intro = this.realm.story.getStringList("season-start");
         for (Player p : this.realm.smpPlayers()) {
-            this.play(p, intro, () -> p.sendMessage(Text.mm("<light_purple>✦ Choose your character: <white><click:run_command:'/character'>[/character]</click>")));
+            this.play(p, intro, () -> p.sendMessage(Text.mm("Choose your character: <white><click:run_command:'/character'>[/character]</click>")));
         }
 
         this.openVote(this.realm.chapter);
@@ -343,7 +343,7 @@ public final class Story implements Listener {
             if (this.realm.on(p)) {
                 this.play(p, all, () -> this.unlock(p));
             } else if (this.realm.sees(p)) {
-                p.sendMessage(Text.mm("<dark_purple>✦ <light_purple>The Unstable Realm enters <white>Chapter " + n + ": " + Text.esc(this.chapterName(n))));
+                p.sendMessage(Text.mm("<light_purple>The Unstable Realm enters <white>Chapter " + n + ": " + Text.esc(this.chapterName(n))));
             }
         }
 
@@ -470,7 +470,7 @@ public final class Story implements Listener {
         start.add("#" + str(s, "title", "A new path") + "|" + this.objectiveText(s, 0));
         start.addAll(lines(s, "start"));
         this.play(p, start, () -> {
-            p.sendMessage(Text.mm("<light_purple>✦ Quest: <white>" + Text.esc(str(s, "title", "?")) + " <dark_gray>» <gray>" + Text.esc(this.objectiveText(s, 0))));
+            p.sendMessage(Text.mm("Quest: <white>" + Text.esc(str(s, "title", "?")) + " <dark_gray>» <gray>" + Text.esc(this.objectiveText(s, 0))));
             Map<?, ?> o = map(s, "objective");
             if ("CHOICE".equalsIgnoreCase(str(o, "type", ""))) {
                 this.complete(p);
@@ -509,7 +509,7 @@ public final class Story implements Listener {
         if (st.progress >= need) {
             this.complete(p);
         } else {
-            p.sendActionBar(Text.mm("<light_purple>✦ <white>" + Text.esc(this.objectiveText(s, st.progress))));
+            p.sendActionBar(Text.mm("<white>" + Text.esc(this.objectiveText(s, st.progress))));
             Snd.play(p, Snd.ORB, 0.6F, 1.4F);
         }
     }
@@ -788,7 +788,7 @@ public final class Story implements Listener {
         List<Map<?, ?>> all = this.steps(st.character);
         for (int i = 0; i < all.size(); i++) {
             Map<?, ?> s = all.get(i);
-            String mark = i < st.step ? "<green>✔" : i == st.step ? (num(s, "chapter", 1) <= this.realm.chapter ? "<yellow>▶" : "<dark_gray>🔒") : "<dark_gray>🔒";
+            String mark = i < st.step ? "<green>✔" : i == st.step ? (num(s, "chapter", 1) <= this.realm.chapter ? "" : "<dark_gray>🔒") : "<dark_gray>🔒";
             String text = i <= st.step || num(s, "chapter", 1) <= this.realm.chapter ? Text.esc(str(s, "title", "?")) : "???";
             p.sendMessage(Text.mm(mark + " <white>" + text + " <dark_gray>(chapter " + num(s, "chapter", 1) + ")"));
         }

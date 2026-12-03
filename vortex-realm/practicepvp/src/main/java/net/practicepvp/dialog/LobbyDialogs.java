@@ -165,7 +165,7 @@ public final class LobbyDialogs {
                     hover.add(Text.mm("<gray>Map: <white>" + Text.esc(m.instance().arena.displayName)));
                     hover.add(Text.mm("<gray>Spectators: <white>" + m.spectators().size()));
                     hover.add(Component.empty());
-                    hover.add(Text.mm(allowed ? "<green>▶ Click to spectate" : "<red>The players disabled spectators"));
+                    hover.add(Text.mm(allowed ? "Click to spectate" : "<red>The players disabled spectators"));
                     tiles.add(
                         new LobbyDialogs.Tile(
                             m.kit.iconStack(),
@@ -219,7 +219,7 @@ public final class LobbyDialogs {
                         .build();
                     Runnable open = this.safeRun(p, () -> this.board(p, k.id));
                     Component clickable = text.clickEvent(ClickEvent.callback(a -> open.run(), Dialogs.OPTS))
-                        .hoverEvent(HoverEvent.showText(Text.mm(k.color + "<b>" + Text.esc(k.displayName) + "</b>\n<green>▶ Click for the top 10")));
+                        .hoverEvent(HoverEvent.showText(Text.mm(k.color + "<b>" + Text.esc(k.displayName) + "</b>\nClick for the top 10")));
                     ItemStack icon = k.iconStack();
                     icon.editMeta(m -> {
                         m.displayName(Text.noItalic(Text.mm(k.color + "<b>" + Text.esc(k.displayName))));
@@ -230,7 +230,7 @@ public final class LobbyDialogs {
             }
 
             List<ActionButton> buttons = new ArrayList<>();
-            buttons.add(this.btn(p, "<gold>★ Overall", "<gray>Rank points summed across every gamemode", () -> this.board(p, "overall")));
+            buttons.add(this.btn(p, "Overall", "<gray>Rank points summed across every gamemode", () -> this.board(p, "overall")));
             buttons.add(this.btn(p, "<green>Your Stats", "<gray>Your ranks and records", () -> {
                 p.closeDialog();
                 new StatsMenu(this.plugin, p, p.getUniqueId(), p.getName()).open();
@@ -367,7 +367,7 @@ public final class LobbyDialogs {
                                 + e.losses()
                                 + "L • "
                                 + rate
-                                + "\n<green>▶ Click for full stats"
+                                + "\nClick for full stats"
                         )
                     )
                 );
@@ -418,12 +418,12 @@ public final class LobbyDialogs {
                         }
 
                         if (shown++ < 10) {
-                            hover.add(Text.mm(sel ? "<green><b>▶ " + Text.esc(o.label()) : "<gray>  " + Text.esc(o.label())));
+                            hover.add(Text.mm(sel ? "" + Text.esc(o.label()) : "<gray>  " + Text.esc(o.label())));
                         }
                     }
 
                     hover.add(Component.empty());
-                    hover.add(Text.mm("<green>▶ Click for the next option"));
+                    hover.add(Text.mm("Click for the next option"));
                     boolean off = "off".equals(current) || "none".equals(current) || "nobody".equals(current) || "hide".equals(current);
                     tiles.add(
                         new LobbyDialogs.Tile(
@@ -494,7 +494,7 @@ public final class LobbyDialogs {
 
                         hover.add(Component.empty());
                         hover.add(Text.mm(custom ? "<#FFB547>✎ Your own layout - used in " + where : "<gray>The kit's default layout - used in " + where));
-                        hover.add(Text.mm("<green>▶ Click to " + (custom ? "change" : "make") + " your layout"));
+                        hover.add(Text.mm("Click to " + (custom ? "change" : "make") + " your layout"));
                         ItemStack icon = k.iconStack();
                         if (custom) {
                             icon.editMeta(m -> m.setEnchantmentGlintOverride(true));
@@ -554,7 +554,7 @@ public final class LobbyDialogs {
                         }
 
                         hover.add(Component.empty());
-                        hover.add(Text.mm(mapOk ? "<green>▶ Click to send the duel" : "<red>This map doesn't allow this kit"));
+                        hover.add(Text.mm(mapOk ? "Click to send the duel" : "<red>This map doesn't allow this kit"));
                         tiles.add(
                             new LobbyDialogs.Tile(
                                 k.iconStack(),
@@ -612,7 +612,7 @@ public final class LobbyDialogs {
                     hover.add(Text.mm(isLeader ? "<gold>Party leader" : "<gray>Member"));
                     if (leader && !isLeader) {
                         hover.add(Component.empty());
-                        hover.add(Text.mm("<green>▶ Click to manage"));
+                        hover.add(Text.mm("Click to manage"));
                     }
 
                     tiles.add(
@@ -629,7 +629,7 @@ public final class LobbyDialogs {
 
             List<ActionButton> buttons = new ArrayList<>();
             if (leader) {
-                buttons.add(this.btn(p, "<gold>⚔ Party Games", "<gray>Party Split or Party FFA", () -> this.partyGames(p, false)));
+                buttons.add(this.btn(p, "Party Games", "<gray>Party Split or Party FFA", () -> this.partyGames(p, false)));
                 buttons.add(this.btn(p, "<green>+ Invite", "<gray>Invite a player", () -> {
                     p.closeDialog();
                     PartyMenu.invitePrompt(this.plugin, p);
@@ -703,7 +703,7 @@ public final class LobbyDialogs {
                                     k.iconStack(),
                                     Text.mm(k.color + "<b>" + Text.esc(k.displayName)),
                                     Text.mm("<gray>" + (ffa ? "Party FFA" : "Party Split")),
-                                    List.of(Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Component.empty(), Text.mm("<green>▶ Click to start")),
+                                    List.of(Text.mm(k.color + "<b>" + Text.esc(k.displayName)), Component.empty(), Text.mm("Click to start")),
                                     () -> {
                                         p.closeDialog();
                                         this.plugin.parties().startGame(p, k, ffa ? Match.Type.PARTY_FFA : Match.Type.PARTY_SPLIT);

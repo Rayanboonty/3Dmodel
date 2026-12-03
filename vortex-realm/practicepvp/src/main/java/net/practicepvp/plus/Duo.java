@@ -192,7 +192,7 @@ public final class Duo implements Listener {
             for (UUID u : List.of(x.a, x.b, y.a, y.b)) {
                 Player p = Bukkit.getPlayer(u);
                 if (p != null) {
-                    p.sendMessage(Text.mm("<gold>⚔ Ranked 2v2 found! <gray>" + this.elo(key(x.a, x.b)) + " vs " + this.elo(key(y.a, y.b))));
+                    p.sendMessage(Text.mm("Ranked 2v2 found! <gray>" + this.elo(key(x.a, x.b)) + " vs " + this.elo(key(y.a, y.b))));
                 }
             }
         }
@@ -325,7 +325,7 @@ public final class Duo implements Listener {
         this.warInvites.put(target.getUniqueId(), p.getUniqueId());
         this.warKits.put(p.getUniqueId(), a.length > 1 ? a[1].toLowerCase(Locale.ROOT) : "sword");
         p.sendMessage(Text.mm("<green>Party war challenge sent to " + Text.esc(target.getName()) + "'s party."));
-        target.sendMessage(Text.mm("<gold>⚔ " + Text.esc(p.getName()) + "'s party (" + mine.online().size() + ") challenges yours to a party war! "
+        target.sendMessage(Text.mm("" + Text.esc(p.getName()) + "'s party (" + mine.online().size() + ") challenges yours to a party war! "
             + "<click:run_command:'/partywar accept'><green>[accept]</green></click>"));
     }
 

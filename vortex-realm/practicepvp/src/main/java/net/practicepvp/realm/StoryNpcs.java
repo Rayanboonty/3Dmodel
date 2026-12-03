@@ -278,7 +278,7 @@ public final class StoryNpcs implements Listener {
             for (int i = 0; i < shop.size(); i++) {
                 Map<?, ?> t = shop.get(i);
                 p.sendMessage(Text.mm("  <click:run_command:'/realm buy " + (i + 1) + "'><hover:show_text:'<gray>Click to buy'><light_purple>"
-                    + Story.num(t, "cost", 1) + " ✦</light_purple> <white>" + Story.num(t, "amount", 1) + "x " + Text.esc(Story.str(t, "name", "?")) + "</hover></click>"));
+                    + Story.num(t, "cost", 1) + " <white>" + Story.num(t, "amount", 1) + "x " + Text.esc(Story.str(t, "name", "?")) + "</hover></click>"));
             }
 
             return;

@@ -10,7 +10,7 @@ kits:
     name: End Game
     color: <light_purple>
     sprite: item/end_crystal
-    glyph: ✦
+    glyph: 
     icon:
       ==: org.bukkit.inventory.ItemStack
       DataVersion: 4671
@@ -323,7 +323,7 @@ kits:
     name: Sword
     color: <aqua>
     sprite: item/diamond_sword
-    glyph: ⚔
+    glyph: 
     icon:
       ==: org.bukkit.inventory.ItemStack
       DataVersion: 4671
@@ -1148,7 +1148,7 @@ kits:
     name: Creeper
     color: <green>
     sprite: item/creeper_spawn_egg
-    glyph: ☠
+    glyph: 
     icon:
       ==: org.bukkit.inventory.ItemStack
       DataVersion: 4671
