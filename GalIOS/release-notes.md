@@ -1,3 +1,3 @@
-GalaxyIOS 1.40 · Studio 1.31
+GalaxyIOS 1.41 · Studio 1.32
 
-**apfs-fuse builds with CMake 4.** Ubuntu now has CMake 4, which refuses projects written for CMake older than 3.5 (apfs-fuse is one). The build tells CMake to accept them. Press Do everything again.
+**apfs-fuse builds on newer Ubuntu compilers.** Standard headers newer gcc no longer pulls in are included, warnings are silenced, clang 23 is tried if gcc still refuses, and a failure now shows the error lines, not warnings.

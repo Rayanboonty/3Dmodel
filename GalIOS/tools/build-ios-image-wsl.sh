@@ -156,16 +156,19 @@ if ! command -v apfs-fuse >/dev/null; then
   # Built with gcc (cc/c++): apfs-fuse is plain C++ and needs nothing from clang 23.
   apfs_ok=0
   for try in 1 2 3; do
+    # gcc first; if this Ubuntu's gcc rejects the code, clang 23 next.
+    if [ $try = 2 ]; then ACC=$LLVM_BIN/clang ACXX=$LLVM_BIN/clang++; else ACC=/usr/bin/gcc ACXX=/usr/bin/g++; fi
     rm -rf "$WORK/src/apfs-fuse"
     if git clone -q https://github.com/sgan81/apfs-fuse.git "$WORK/src/apfs-fuse" &&
        git -C "$WORK/src/apfs-fuse" checkout -q "$APFS_FUSE_COMMIT" &&
        git -C "$WORK/src/apfs-fuse" submodule update -q --init --recursive &&
        cmake -S "$WORK/src/apfs-fuse" -B "$WORK/src/apfs-fuse/build" -DCMAKE_BUILD_TYPE=Release -DUSE_FUSE3=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-         -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ > "$WORK/apfs-fuse-build.log" 2>&1 &&
+         "-DCMAKE_CXX_FLAGS=-include cstdint -include cstring -include cstdio -w" "-DCMAKE_C_FLAGS=-w" \
+         -DCMAKE_C_COMPILER="$ACC" -DCMAKE_CXX_COMPILER="$ACXX" > "$WORK/apfs-fuse-build.log" 2>&1 &&
        make -C "$WORK/src/apfs-fuse/build" -j"$(nproc)" >> "$WORK/apfs-fuse-build.log" 2>&1; then
       apfs_ok=1; break
     fi
-    echo "apfs-fuse: try $try failed; the last lines:"; tail -n 15 "$WORK/apfs-fuse-build.log" 2>/dev/null
+    echo "apfs-fuse: try $try failed; the errors:"; grep -E -A3 'error|Error' "$WORK/apfs-fuse-build.log" 2>/dev/null | head -n 30
     sleep 5
   done
   [ $apfs_ok = 1 ] || die "apfs-fuse did not build (log: $WORK/apfs-fuse-build.log, its last lines are above)"
