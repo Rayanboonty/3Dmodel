@@ -86,11 +86,32 @@ func verb(ctx context.Context, s Settings, serial, in string, args ...string) Re
 	if in != "" {
 		cmd += " < " + shq(in)
 	}
-	lines, code, err := rootRun(ctx, s, serial, cmd)
-	if err != nil && len(lines) == 0 {
-		return Reply{Message: err.Error()}
+	var lines []string
+	var code int
+	var err error
+	for try := 1; ; try++ {
+		lines, code, err = rootRun(ctx, s, serial, cmd)
+		if err == nil || len(lines) > 0 || try == 4 || ctx.Err() != nil {
+			break
+		}
+		// No answer at all (adb's or su's exit 255 with no output): USB or root dropped for a moment. adb and root
+		// are found again and the verb runs again; every verb is safe to repeat.
+		forgetRoot(serial)
+		select {
+		case <-ctx.Done():
+		case <-time.After(time.Duration(try*3) * time.Second):
+		}
+		runLines(ctx, nil, adbExe(s), adbArgs(serial, "wait-for-device")...)
 	}
-	return parseReply(lines, code)
+	if err != nil && len(lines) == 0 {
+		return Reply{Message: "the phone gave no answer (" + err.Error() + "): check the USB cable and that root is still on, then press the button again"}
+	}
+	r := parseReply(lines, code)
+	if !r.OK && len(args) > 2 && args[0] == "receive" && strings.Contains(r.Message, "was already received") {
+		// The first try took the file before its answer was lost.
+		r.OK = true
+	}
+	return r
 }
 
 // verbBytes copies data to the phone and runs a verb with it as input.
