@@ -254,7 +254,7 @@ func adaptReadOnly(script []byte) ([]byte, bool) {
 // adaptPhoneCheck rewrites OneOS's S24-only phone check so it accepts the S25 Ultra too (as GalIOS does on the phone).
 func adaptPhoneCheck(script []byte) ([]byte, bool, error) {
 	text := string(script)
-	if regexp.MustCompile(`(?m)^\s*SM-S938\*\)`).MatchString(text) {
+	if regexp.MustCompile(`(?m)^\s*SM-S938\*(\)|:pa3q:SM8750)`).MatchString(text) {
 		return script, false, nil
 	}
 	lines := strings.Split(text, "\n")

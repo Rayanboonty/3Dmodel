@@ -113,7 +113,7 @@ object SwitchScriptAdapter {
 
     private fun adaptPhoneCheck(script: ByteArray): Result {
         val text = script.toString(Charsets.UTF_8)
-        if (Regex("""^\s*SM-S938\*\)""", RegexOption.MULTILINE).containsMatchIn(text)) return Result.AlreadySupports(script)
+        if (Regex("""^\s*SM-S938\*(\)|:pa3q:SM8750)""", RegexOption.MULTILINE).containsMatchIn(text)) return Result.AlreadySupports(script)
         val lines = text.split('\n')
         // The model line: a one-line case on $P_MODEL whose only accepted pattern is SM-S928*.
         val model = lines.indexOfFirst { l ->

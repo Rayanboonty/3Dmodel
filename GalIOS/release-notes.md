@@ -1,3 +1,3 @@
-GalaxyIOS 1.41 · Studio 1.32
+GalaxyIOS 1.42 · Studio 1.33
 
-**apfs-fuse builds on newer Ubuntu compilers.** Standard headers newer gcc no longer pulls in are included, warnings are silenced, clang 23 is tried if gcc still refuses, and a failure now shows the error lines, not warnings.
+**Works with the newest OneOS.** OneOS now supports the Galaxy S25 Ultra itself (its phone check lists SM-S938 / pa3q / SM8750). Studio and GalaxyIOS were still looking for the old S24-only check and stopped with "no SM-S928 model line"; they now use the newer OneOS switch as it is.
