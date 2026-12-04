@@ -248,6 +248,30 @@ func pickDistro(ds []string, want string) string {
 	return best
 }
 
+// orderedDistros lists the Ubuntus in ds, best first (see pickDistro).
+func orderedDistros(ds []string, want string) []string {
+	var out []string
+	rest := append([]string(nil), ds...)
+	for {
+		d := pickDistro(rest, want)
+		if d == "" {
+			return out
+		}
+		out = append(out, d)
+		for i, x := range rest {
+			if x == d {
+				rest = append(rest[:i], rest[i+1:]...)
+				break
+			}
+		}
+	}
+}
+
+// diskGone is true for WSL's "the distro's virtual disk file does not exist" failure.
+func diskGone(why string) bool {
+	return strings.Contains(why, "MountDisk") && (strings.Contains(why, "ERROR_FILE_NOT_FOUND") || strings.Contains(why, "ERROR_PATH_NOT_FOUND"))
+}
+
 // wslOn is true when WSL itself is turned on in Windows (its features are enabled, nothing waits for a restart).
 func wslOn(ctx context.Context) bool {
 	_, code, err := runLines(ctx, nil, wslExe(), "--status")
@@ -292,22 +316,31 @@ func ensureWSL(ctx context.Context, j *JobCtx, s *Settings) (restart bool, err e
 		if err != nil {
 			return false, ""
 		}
-		d := pickDistro(ds, s.Distro)
-		if d == "" {
-			return false, ""
+		lastWhy := ""
+		for _, d := range orderedDistros(ds, s.Distro) {
+			if v := wslVersion(ctx, d); v == 1 {
+				j.Log("%s runs on WSL 1; moving it to WSL 2 (the build needs it; a few minutes, nothing is lost)", d)
+				stream(ctx, nil, j.Line, wslExe(), "--set-version", d, "2")
+			}
+			why := distroWorks(ctx, d)
+			if why == "" {
+				if !strings.EqualFold(d, s.Distro) {
+					j.Log("using the %s you already have", d)
+					s.Distro = d
+				}
+				return true, ""
+			}
+			if diskGone(why) {
+				// Windows still lists it, but its disk file was deleted: an empty leftover that can never start.
+				// Removing the entry loses nothing (there is no disk) and lets it be installed again.
+				j.Log("%s's disk is gone (%s): removing the leftover entry so it can be installed fresh", d, why)
+				runLines(ctx, nil, wslExe(), "--unregister", d)
+				continue
+			}
+			j.Log("%s does not start: %s", d, why)
+			lastWhy = d + ": " + why
 		}
-		if v := wslVersion(ctx, d); v == 1 {
-			j.Log("%s runs on WSL 1; moving it to WSL 2 (the build needs it; a few minutes, nothing is lost)", d)
-			stream(ctx, nil, j.Line, wslExe(), "--set-version", d, "2")
-		}
-		if why := distroWorks(ctx, d); why != "" {
-			return false, d + ": " + why
-		}
-		if !strings.EqualFold(d, s.Distro) {
-			j.Log("using the %s you already have", d)
-			s.Distro = d
-		}
-		return true, ""
+		return false, lastWhy
 	}
 	if ok, _ := ready(); ok {
 		return false, nil
