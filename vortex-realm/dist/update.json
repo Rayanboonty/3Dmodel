@@ -1,0 +1,26 @@
+{
+  "CMCPvP": {
+    "version": "1.1.2",
+    "url": "https://raw.githubusercontent.com/Rayanboonty/3Dmodel/refs/heads/claude/vortex-realm-pvp-plugin-2x1tq1/vortex-realm/dist/CMCPvP-1.1.2.jar",
+    "sha256": "aadb36a36322f800d58811339bb79af4b113d9ab30d3f6608f76660d2f75c493",
+    "notes": "CMCPVP 1.1.2: fix the out-of-memory crash on start: arena copies are repaired one at a time (waiting while memory is high) instead of about 100 at once"
+  },
+  "PracticePvP": {
+    "version": "2.14.10",
+    "url": "https://raw.githubusercontent.com/Rayanboonty/3Dmodel/refs/heads/claude/vortex-realm-pvp-plugin-2x1tq1/vortex-realm/dist/PracticePvP-2.14.10.jar",
+    "sha256": "685eac983694a717d07140fbe29a0f9a9aaff3beff3d3653e7d010747bc6ea09",
+    "notes": "Fix: the SMP nether and end count as part of the SMP again, so /rtp, /tpa, /tpahere, /home, /sethome, /back, /spectate, claims and the SMP rules all work there"
+  },
+  "VortexRealm": {
+    "version": "3.14.10",
+    "url": "https://raw.githubusercontent.com/Rayanboonty/3Dmodel/refs/heads/claude/vortex-realm-pvp-plugin-2x1tq1/vortex-realm/dist/VortexRealm-3.14.10.jar",
+    "sha256": "b6766af0ab1d0a25e79ad0b4df5bacf255156eea559811650f434c4922f5183f",
+    "notes": "Fix: the SMP nether and end count as part of the SMP again, so /rtp, /tpa, /tpahere, /home, /sethome, /back, /spectate, claims and the SMP rules all work there"
+  },
+  "VortexSMP": {
+    "version": "1.6.0",
+    "url": "https://raw.githubusercontent.com/Rayanboonty/3Dmodel/refs/heads/claude/vortex-realm-pvp-plugin-2x1tq1/vortex-realm/dist/VortexSMP-1.6.0.jar",
+    "sha256": "1b66747e5c2088dfb25f6028bc37b639e7e690569256543f1a5bd15d82ea3425",
+    "notes": "VortexSMP is now part of VortexRealm - remove this plugin"
+  }
+}
