@@ -57,6 +57,30 @@ jobs:
           cd OneiOS
           scripts/setup/get-references.sh NativeMetal NativeAdreno AdrenoPM4 metal2vulkan mesa-droidvm NativeMobileDisplay
           kernel/fetch.sh Droid-VM-UniXNU     # the kernel base: one of the kernel's pinned sources
+      - name: GalIOS's Mesa fixes (GalIOS/gpu/mesa), added to the plug-in's Mesa patch list
+        run: |
+          cd OneiOS
+          B=external/Droid-VM-UniXNU
+          for p in "$GITHUB_WORKSPACE"/GalIOS/gpu/mesa/*.patch; do
+            n=$(basename "$p")
+            cp "$p" "$B/patches/mesa/$n"
+            python3 - "$B/scripts/data/adreno-compiler-inputs.json" "patches/mesa/$n" <<'PY'
+          import json, sys
+          path, entry = sys.argv[1], sys.argv[2]
+          d = json.load(open(path))
+          if entry not in d['patches']:
+              d['patches'].append(entry)
+          json.dump(d, open(path, 'w'), indent=2)
+          print('mesa patch list +', entry)
+          PY
+          done
+          # it must apply on top of the list: checked on a clone of the pinned Mesa before the long build
+          git clone -q external/mesa-droidvm /tmp/mesa-check
+          python3 -c "
+          import json, subprocess
+          for p in json.load(open('$B/scripts/data/adreno-compiler-inputs.json'))['patches']:
+              subprocess.run(['git', '-C', '/tmp/mesa-check', 'apply', '$PWD/$B/' + p], check=True)
+          print('every Mesa patch applies')"
       - name: Tools
         run: |
           brew install ninja glslang shaderc spirv-tools bison llvm meson || true
