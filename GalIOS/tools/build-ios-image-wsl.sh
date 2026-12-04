@@ -132,6 +132,9 @@ if [ ! -e /usr/include/dispatch/dispatch.h ] || ! ldconfig -p | grep -q 'libdisp
   say "Building libdispatch ($LIBDISPATCH_TAG)"
   rm -rf "$WORK/src/libdispatch"
   git clone -q --depth 1 -b "$LIBDISPATCH_TAG" https://github.com/swiftlang/swift-corelibs-libdispatch.git "$WORK/src/libdispatch"
+  # Its warnings are errors (-Werror), and clang 23 has warnings swift-6.0.3's code predates
+  # (-Wunused-but-set-global, stricter -Wsign-conversion): warnings stay warnings.
+  sed -i '/-Werror>/d' "$WORK/src/libdispatch/cmake/modules/DispatchCompilerWarnings.cmake"
   cmake -S "$WORK/src/libdispatch" -B "$WORK/src/libdispatch/build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF >/dev/null
   ninja -C "$WORK/src/libdispatch/build"

@@ -1,7 +1,5 @@
-GalaxyIOS 1.37 · Studio 1.28
+GalaxyIOS 1.38 · Studio 1.29
 
-**Studio repairs a broken Ubuntu by itself.** When Windows still lists an Ubuntu whose disk file (ext4.vhdx) was deleted ("Failed to attach disk … ERROR_FILE_NOT_FOUND"), Studio now removes that empty leftover (there is nothing on it to lose), uses another working Ubuntu if you have one, or installs a fresh Ubuntu-24.04. No restart needed.
+**The image build no longer stops at "Building libdispatch".** libdispatch (swift-6.0.3) turns every warning into an error, and clang 23 warns about two things in its code that older compilers did not (`-Wunused-but-set-global`, a stricter `-Wsign-conversion`). The build now keeps those as warnings; libdispatch builds with clang 23 (checked). Press Do everything again: it carries on from that step.
 
-Also from Studio 1.27: the Ubuntu you already have is used, a restart is asked for only when WSL itself was just turned on, and Do everything is never hidden.
-
-The app is unchanged apart from the version. Both update themselves.
+Also from Studio 1.28: a broken Ubuntu (its disk deleted) is removed and installed fresh, and the Ubuntu you already have is used without a restart.
