@@ -29,7 +29,7 @@ var uiFS embed.FS
 //go:embed assets
 var assetFS embed.FS
 
-const version = "1.26"
+const version = "1.27"
 
 type App struct {
 	hub           *Hub
@@ -182,6 +182,13 @@ func (a *App) refreshPC() {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 	st := checkPC(ctx, a.store.Get())
+	if cur := a.store.Get(); st.Distro != "" && st.Distro != cur.Distro {
+		cur.Distro = st.Distro // an Ubuntu the user already had: the build uses it, nothing to install
+		a.store.Set(cur)
+	}
+	if st.DistroReady {
+		a.restartNeeded.Store(false) // Ubuntu runs: whatever asked for a restart is over
+	}
 	a.mu.Lock()
 	a.pc = st
 	a.mu.Unlock()
@@ -305,7 +312,7 @@ func (a *App) handleAction(w http.ResponseWriter, r *http.Request) {
 		reply("Restarting in 5 seconds…", restartPC())
 	case "wsl.install":
 		start("Install WSL and "+s.Distro, func(ctx context.Context, j *JobCtx) (string, error) {
-			restart, err := ensureWSL(ctx, j, s)
+			restart, err := a.ensureWSL(ctx, j, &s)
 			if err != nil {
 				return "", err
 			}
@@ -393,7 +400,7 @@ func (a *App) handleAction(w http.ResponseWriter, r *http.Request) {
 	// ---- the image build in WSL
 	case "build.setup":
 		start("Set up the build tools", func(ctx context.Context, j *JobCtx) (string, error) {
-			if restart, err := ensureWSL(ctx, j, s); err != nil || restart {
+			if restart, err := a.ensureWSL(ctx, j, &s); err != nil || restart {
 				if restart {
 					a.restartNeeded.Store(true)
 					return "Windows needs to restart first: press Restart the PC.", nil
@@ -414,7 +421,7 @@ func (a *App) handleAction(w http.ResponseWriter, r *http.Request) {
 				return "", fmt.Errorf("choose your .ipsw first (Choose the .ipsw…), or use Download from Apple and build")
 			}
 			j.Log("using the .ipsw you chose: %s", p)
-			if restart, err := ensureWSL(ctx, j, s); err != nil || restart {
+			if restart, err := a.ensureWSL(ctx, j, &s); err != nil || restart {
 				if restart {
 					a.restartNeeded.Store(true)
 					return "Windows needs to restart first: press Restart the PC.", nil
@@ -426,7 +433,7 @@ func (a *App) handleAction(w http.ResponseWriter, r *http.Request) {
 		})
 	case "build.download":
 		start("Build the iOS 27 image (download from Apple)", func(ctx context.Context, j *JobCtx) (string, error) {
-			if restart, err := ensureWSL(ctx, j, s); err != nil || restart {
+			if restart, err := a.ensureWSL(ctx, j, &s); err != nil || restart {
 				if restart {
 					a.restartNeeded.Store(true)
 					return "Windows needs to restart first: press Restart the PC.", nil

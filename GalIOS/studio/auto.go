@@ -140,6 +140,7 @@ func (a *App) autoAll(ctx context.Context, j *JobCtx, script []byte) (string, er
 	} else if stop {
 		return msg, nil
 	}
+	s.Distro = a.store.Get().Distro // the Ubuntu ensureWSL chose
 
 	// 3. The phone.
 	head("The phone")
@@ -266,7 +267,7 @@ func (a *App) markImported(path string) {
 // autoBuild is Do everything's PC part: WSL and Ubuntu, then the image (built, or checked and brought up to date).
 // stop is true when Windows must restart first; msg then says so.
 func (a *App) autoBuild(ctx context.Context, j *JobCtx, s Settings, script []byte, built bool) (msg string, stop bool, err error) {
-	restart, err := ensureWSL(ctx, j, s)
+	restart, err := a.ensureWSL(ctx, j, &s)
 	if err != nil {
 		return "", false, err
 	}

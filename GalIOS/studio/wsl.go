@@ -104,6 +104,7 @@ type PCStatus struct {
 	WSLMessage  string   `json:"wslMessage"`
 	Distros     []string `json:"distros"`
 	DistroReady bool     `json:"distroReady"`
+	Distro      string   `json:"distro"` // the Ubuntu the build uses (one the user already had counts)
 	FreeGB      int      `json:"freeGB"`
 	MemGB       int      `json:"memGB"`
 	WSLMemGB    int      `json:"wslMemGB"`
@@ -153,10 +154,8 @@ func checkPC(ctx context.Context, s Settings) PCStatus {
 		return st
 	}
 	st.WSL, st.Distros = true, ds
-	for _, d := range ds {
-		if strings.EqualFold(d, s.Distro) {
-			st.DistroReady = true
-		}
+	if d := pickDistro(ds, s.Distro); d != "" {
+		s.Distro, st.Distro, st.DistroReady = d, d, true
 	}
 	if !st.DistroReady {
 		st.WSLMessage = fmt.Sprintf("%s is not installed in WSL. Use Install Ubuntu.", s.Distro)
@@ -218,52 +217,168 @@ func toWSLPath(p string) string {
 	return p
 }
 
-// ensureWSL makes sure WSL and the build's Ubuntu are installed and working, installing them when needed. Ubuntu is
-// registered with root as its user, so there is no username or password to choose. It reports when Windows must
-// restart first (the first WSL install turns on a Windows feature).
-func ensureWSL(ctx context.Context, j *JobCtx, s Settings) (restart bool, err error) {
-	ready := func() bool {
+// pickDistro chooses the Ubuntu to build in from WSL's list: the one in Settings when it is there, else an Ubuntu the
+// user already has (a plain "Ubuntu" from `wsl --install` is just as good), newest first. "" when there is none.
+func pickDistro(ds []string, want string) string {
+	for _, d := range ds {
+		if strings.EqualFold(d, want) {
+			return d
+		}
+	}
+	best, bestRank := "", 0
+	for _, d := range ds {
+		l := strings.ToLower(d)
+		rank := 0
+		switch {
+		case l == "ubuntu-24.04":
+			rank = 50
+		case l == "ubuntu":
+			rank = 40
+		case strings.HasPrefix(l, "ubuntu-2") && l > "ubuntu-24.04":
+			rank = 45
+		case l == "ubuntu-22.04":
+			rank = 30
+		case strings.HasPrefix(l, "ubuntu") && !strings.Contains(l, "preview"):
+			rank = 10
+		}
+		if rank > bestRank {
+			best, bestRank = d, rank
+		}
+	}
+	return best
+}
+
+// wslOn is true when WSL itself is turned on in Windows (its features are enabled, nothing waits for a restart).
+func wslOn(ctx context.Context) bool {
+	_, code, err := runLines(ctx, nil, wslExe(), "--status")
+	return err == nil && code == 0
+}
+
+// distroWorks runs a command as root in d; "" when it works, else what went wrong.
+func distroWorks(ctx context.Context, d string) string {
+	cctx, cancel := context.WithTimeout(ctx, 3*time.Minute) // the first start after Windows boots can be slow
+	defer cancel()
+	l, code, _ := inWSL(cctx, d, "echo galios-ok")
+	if code == 0 && strings.Contains(strings.Join(l, " "), "galios-ok") {
+		return ""
+	}
+	msg := strings.TrimSpace(strings.Join(l, " "))
+	if msg == "" {
+		msg = fmt.Sprintf("exit %d", code)
+	}
+	return msg
+}
+
+// wslVersion is the WSL version (1 or 2) WSL lists for d, 0 when unknown.
+func wslVersion(ctx context.Context, d string) int {
+	lines, _, _ := runLines(ctx, nil, wslExe(), "-l", "-v")
+	for _, l := range lines {
+		f := strings.Fields(strings.TrimPrefix(strings.TrimSpace(l), "*"))
+		if len(f) >= 3 && strings.EqualFold(f[0], d) {
+			n, _ := strconv.Atoi(f[len(f)-1])
+			return n
+		}
+	}
+	return 0
+}
+
+// ensureWSL makes sure WSL and an Ubuntu are installed and working, installing them only when needed. An Ubuntu the
+// user already has is used (s.Distro is changed to it). Ubuntu is registered with root as its user, so there is no
+// username or password to choose. restart is true only when Windows really must restart first: WSL itself was off
+// and has just been turned on. When WSL was already on, nothing needs a restart, and a failure says what failed.
+func ensureWSL(ctx context.Context, j *JobCtx, s *Settings) (restart bool, err error) {
+	ready := func() (bool, string) {
 		ds, err := wslList(ctx)
 		if err != nil {
-			return false
+			return false, ""
 		}
-		for _, d := range ds {
-			if strings.EqualFold(d, s.Distro) {
-				l, code, _ := inWSL(ctx, s.Distro, "echo galios-ok")
-				return code == 0 && strings.Contains(strings.Join(l, " "), "galios-ok")
-			}
+		d := pickDistro(ds, s.Distro)
+		if d == "" {
+			return false, ""
 		}
-		return false
+		if v := wslVersion(ctx, d); v == 1 {
+			j.Log("%s runs on WSL 1; moving it to WSL 2 (the build needs it; a few minutes, nothing is lost)", d)
+			stream(ctx, nil, j.Line, wslExe(), "--set-version", d, "2")
+		}
+		if why := distroWorks(ctx, d); why != "" {
+			return false, d + ": " + why
+		}
+		if !strings.EqualFold(d, s.Distro) {
+			j.Log("using the %s you already have", d)
+			s.Distro = d
+		}
+		return true, ""
 	}
-	if ready() {
+	if ok, _ := ready(); ok {
 		return false, nil
 	}
 	if runtime.GOOS != "windows" {
 		return false, fmt.Errorf("WSL is for Windows")
 	}
-	j.Step("Installing WSL and " + s.Distro + " (Windows asks for permission once)")
+	wasOn := wslOn(ctx)
+	if !wasOn {
+		// WSL is listed by Windows but its service may still be starting after a restart: give it a moment.
+		for i := 0; i < 6 && !wasOn; i++ {
+			select {
+			case <-ctx.Done():
+				return false, ctx.Err()
+			case <-time.After(5 * time.Second):
+			}
+			wasOn = wslOn(ctx)
+		}
+		if ok, _ := ready(); ok {
+			return false, nil
+		}
+	}
+	want := s.Distro
+	if want == "" || !strings.HasPrefix(strings.ToLower(want), "ubuntu") {
+		want = "Ubuntu-24.04"
+	}
+	j.Step("Installing WSL and " + want + " (Windows asks for permission once)")
 	j.Log("Windows downloads Ubuntu (about 500 MB). This window may look still for a few minutes.")
-	ps := fmt.Sprintf(`$p = Start-Process wsl.exe -ArgumentList '--install','-d','%s','--no-launch','--web-download' -Verb RunAs -Wait -PassThru -WindowStyle Hidden; exit $p.ExitCode`, s.Distro)
+	ps := fmt.Sprintf(`$p = Start-Process wsl.exe -ArgumentList '--install','-d','%s','--no-launch','--web-download' -Verb RunAs -Wait -PassThru -WindowStyle Hidden; exit $p.ExitCode`, want)
 	code, err := stream(ctx, nil, j.Line, "powershell.exe", "-NoProfile", "-NonInteractive", "-Command", ps)
-	if err != nil && code != 0 && code != 1 {
+	if err != nil && code != 0 && code != 1 && code != 3010 {
 		if strings.Contains(err.Error(), "canceled") || code == -1 {
 			return false, fmt.Errorf("Windows' permission prompt was declined: press Do everything again and choose Yes")
 		}
 	}
 	j.Log("wsl --install finished (exit %d)", code)
+	s.Distro = want
 	// An Ubuntu from the Store is registered by its own launcher; --root makes root its user (no questions).
-	if !ready() {
-		launcher := strings.ToLower(strings.ReplaceAll(strings.ReplaceAll(s.Distro, "-", ""), ".", "")) + ".exe" // ubuntu2404.exe
-		j.Log("registering %s", s.Distro)
+	if ok, _ := ready(); !ok && wslOn(ctx) {
+		launcher := strings.ToLower(strings.ReplaceAll(strings.ReplaceAll(want, "-", ""), ".", "")) + ".exe" // ubuntu2404.exe
+		j.Log("registering %s", want)
 		cctx, cancel := context.WithTimeout(ctx, 15*time.Minute)
 		stream(cctx, nil, j.Line, launcher, "install", "--root")
 		cancel()
 	}
-	if ready() {
+	ok, why := ready()
+	if ok {
 		return false, nil
 	}
-	// WSL itself was just turned on: Windows must restart before Ubuntu can run.
-	return true, nil
+	if !wasOn {
+		// WSL itself was just turned on: Windows must restart before Ubuntu can run.
+		return true, nil
+	}
+	// WSL was on before: a restart would not help, so say what is wrong instead of asking for one.
+	if why == "" {
+		why = "WSL lists no Ubuntu after the install"
+	}
+	return false, fmt.Errorf("WSL is on but Ubuntu does not start (%s). Open Ubuntu once from the Start menu "+
+		"(or run `wsl --update` in a terminal), then press Do everything again: no restart is needed", why)
+}
+
+// ensureWSL is ensureWSL that remembers the Ubuntu it chose, so the next steps and the next run use it.
+func (a *App) ensureWSL(ctx context.Context, j *JobCtx, s *Settings) (bool, error) {
+	before := s.Distro
+	restart, err := ensureWSL(ctx, j, s)
+	if s.Distro != before {
+		cur := a.store.Get()
+		cur.Distro = s.Distro
+		a.store.Set(cur)
+	}
+	return restart, err
 }
 
 // ensureWSLConfig gives Ubuntu enough memory for the kernel build (only when the user has no .wslconfig yet).

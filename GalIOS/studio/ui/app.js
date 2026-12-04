@@ -160,11 +160,13 @@ function render() {
   }).join('');
   $('#restartBtn').classList.toggle('hidden', !s.restartNeeded);
   $('#autoBootBtn').classList.toggle('hidden', !st.ready || autoRunning);
-  $('#autoBtn').classList.toggle('hidden', !!s.restartNeeded);
-  $('#autoBtn').textContent = st.ready ? 'Check everything again' : built ? 'Carry on' : 'Do everything for me';
+  // Never locked behind the restart: if Ubuntu already works, Do everything carries on without one.
+  $('#autoBtn').classList.remove('hidden');
+  $('#autoBtn').textContent = st.ready ? 'Check everything again' : s.restartNeeded ? 'Try again without restarting'
+    : built ? 'Carry on' : 'Do everything for me';
   $('#autoLine').textContent = autoRunning ? (j.step || 'Working…')
     : st.ready ? 'Everything is ready on the phone. Boot whenever you like.'
-    : s.restartNeeded ? 'Windows has to restart to finish installing WSL. Studio opens by itself afterwards and carries on.'
+    : s.restartNeeded ? 'Windows may need a restart to finish installing WSL (Studio opens by itself afterwards and carries on). If Ubuntu already opens, press Try again instead.'
     : 'Press once, then leave the PC on. The image build takes 1–3 hours; the rest happens by itself.';
 
   renderJob(s.job);
