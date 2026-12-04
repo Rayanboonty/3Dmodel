@@ -1,3 +1,3 @@
-GalaxyIOS 1.43 · Studio 1.34
+GalaxyIOS 1.44 · Studio 1.35
 
-**Works with whatever OneOS you have installed.** Studio and GalaxyIOS no longer stop with "no SM-S928 model line". If OneOS names the Galaxy S25 Ultra anywhere in its switch, it is used as it is; if it has the old S24-only check, the S25 Ultra is added to it as before; any other check is OneOS's own and is staged unchanged (OneOS's own preflight then says whether it runs on this phone).
+**Installing the runtime works with the newest OneOS.** Its root script now also records the runtime's own kernel when it finishes a runtime install (three more values). GalaxyIOS's runtime brings no kernel of its own, so Studio and GalaxyIOS give "none" for the three when the root script asks for them. Older OneOS keeps working as before.

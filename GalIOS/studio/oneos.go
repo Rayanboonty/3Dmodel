@@ -544,7 +544,12 @@ func importArchive(ctx context.Context, j *JobCtx, s Settings, serial, kind, pat
 	} else {
 		args = append(args, m.Format.String(), m.Version, m.Build)
 	}
-	if r := verb(ctx, s, serial, "", args...); !r.OK {
+	r := verb(ctx, s, serial, "", args...)
+	if !r.OK && kind == "runtime" && strings.Contains(r.Message, "kernelBuildId") {
+		// A newer OneOS root script also records the runtime's own kernel: this runtime brings none.
+		r = verb(ctx, s, serial, "", append(args, "none", "none", "none")...)
+	}
+	if !r.OK {
 		return "", fmt.Errorf("finish: %s", r.Message)
 	}
 	return label + " is on the phone.", nil

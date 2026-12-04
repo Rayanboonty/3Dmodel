@@ -140,7 +140,12 @@ class PackageImport(
         if (missing.isNotEmpty()) throw ImportException("the archive ended without ${missing.first()}" + if (missing.size > 1) " and ${missing.size - 1} more" else "")
         stage.receive(kind, kind.manifest, manifest.raw.size.toLong(), StageClient.sha256(manifest.raw), "0644", ByteArrayInputStream(manifest.raw)).orThrow()
         onProgress(Progress(manifest.label, "Checking and putting it in place", manifest.files.size, manifest.files.size, manifest.totalBytes, manifest.totalBytes))
-        stage.finish(kind, manifest.files.size + 1, manifest.facts).orThrow()
+        var fin = stage.finish(kind, manifest.files.size + 1, manifest.facts)
+        if (!fin.ok && kind == StageClient.Kind.RUNTIME && "kernelBuildId" in fin.message) {
+            // A newer OneOS root script also records the runtime's own kernel: this runtime brings none.
+            fin = stage.finish(kind, manifest.files.size + 1, manifest.facts + listOf("none", "none", "none"))
+        }
+        fin.orThrow()
         return manifest
     }
 }
