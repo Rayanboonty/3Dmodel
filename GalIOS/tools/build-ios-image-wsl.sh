@@ -110,6 +110,8 @@ ok "build packages installed"
 # OneiOS's kernel is built on Linux with clang 23 (kernel/README.md: "clang 23.1.4 + ld64-956.6"); Ubuntu 24.04's own
 # clang is 18, too old for it. LLVM's own package server has clang 23 for Ubuntu 24.04 (amd64 and arm64).
 LLVM_VER=23
+# CMake 4 refuses old projects (cmake_minimum_required < 3.5): accept them.
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
 LLVM_BIN=/usr/lib/llvm-$LLVM_VER/bin
 if [ ! -x "$LLVM_BIN/clang" ] || [ ! -x "$LLVM_BIN/ld.lld" ]; then
   say "Installing clang $LLVM_VER from apt.llvm.org (the kernel needs it; Ubuntu's clang is 18)"
@@ -158,7 +160,7 @@ if ! command -v apfs-fuse >/dev/null; then
     if git clone -q https://github.com/sgan81/apfs-fuse.git "$WORK/src/apfs-fuse" &&
        git -C "$WORK/src/apfs-fuse" checkout -q "$APFS_FUSE_COMMIT" &&
        git -C "$WORK/src/apfs-fuse" submodule update -q --init --recursive &&
-       cmake -S "$WORK/src/apfs-fuse" -B "$WORK/src/apfs-fuse/build" -DCMAKE_BUILD_TYPE=Release -DUSE_FUSE3=ON \
+       cmake -S "$WORK/src/apfs-fuse" -B "$WORK/src/apfs-fuse/build" -DCMAKE_BUILD_TYPE=Release -DUSE_FUSE3=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
          -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ > "$WORK/apfs-fuse-build.log" 2>&1 &&
        make -C "$WORK/src/apfs-fuse/build" -j"$(nproc)" >> "$WORK/apfs-fuse-build.log" 2>&1; then
       apfs_ok=1; break
