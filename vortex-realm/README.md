@@ -1342,6 +1342,11 @@ The SMP's nether and end were treated as not part of the SMP (they're saved as '
 - **Updates now come from this repo:** C MCPvP reads `dist/update.json` here, which its default update sources already include.
 
 
+## CMCPVP 1.1.2
+
+- **Fix: out-of-memory crash on start.** Arena copies that needed repairing were all reset at once (about 100). Each held a whole map of block changes in memory, which ran a 2 GB server out of memory and kicked players. They are now repaired one at a time, waiting while memory is above 70%.
+
+
 ## CMCPVP 1.1.1
 
 - **Animations are back:** countdown, round, victory and rank-up animations, kill and win effects, the arena flyover, the lobby tour, lobby ambience and trails. `visuals.clean` is off and is reset once on servers that had it on.

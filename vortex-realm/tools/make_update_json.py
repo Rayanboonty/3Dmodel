@@ -13,7 +13,7 @@ NOTES = {
     'VortexRealm': 'Fix: the SMP nether and end count as part of the SMP again, so /rtp, /tpa, /tpahere, /home, /sethome, /back, /spectate, claims and the SMP rules all work there',
     'PracticePvP': 'Fix: the SMP nether and end count as part of the SMP again, so /rtp, /tpa, /tpahere, /home, /sethome, /back, /spectate, claims and the SMP rules all work there',
     'VortexSMP': 'VortexSMP is now part of VortexRealm - remove this plugin',
-    'CMCPvP': 'CMCPVP 1.1.1: all animations are back (countdown, rounds, victory, rank-ups, kill and win effects, flyover, lobby tour), the capsule is rebuilt as a PvPHQ-style deepslate booth (pillars, chains, open view; the floor opens and the booth slides up on FIGHT), no 3D head-to-head card on match found, no post-match pop-up and no floating score text',
+    'CMCPvP': 'CMCPVP 1.1.2: fix the out-of-memory crash on start: arena copies are repaired one at a time (waiting while memory is high) instead of about 100 at once',
 }
 
 

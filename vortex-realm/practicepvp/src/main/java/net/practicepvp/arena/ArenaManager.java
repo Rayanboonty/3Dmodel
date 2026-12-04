@@ -1315,10 +1315,60 @@ public final class ArenaManager {
         for (ArenaInstance i : new ArrayList<>(a.instances)) {
             if ((i.dx != 0 || i.dz != 0) && i.world() != null
                 && (i.state == ArenaInstance.State.BUILDING || i.state == ArenaInstance.State.FREE && !hasBlocks(a, i.dx, i.dz))) {
-                i.state = ArenaInstance.State.IN_USE;
-                this.release(i);
+                // 1.1.2: queued, one copy at a time (all at once ran a 2 GB server out of memory)
+                i.state = ArenaInstance.State.RESETTING;
+                if (!this.repairQueue.contains(i)) {
+                    this.repairQueue.add(i);
+                }
             }
         }
+
+        this.pumpRepairs();
+    }
+
+    private final java.util.ArrayDeque<ArenaInstance> repairQueue = new java.util.ArrayDeque<>();
+    private ArenaInstance repairing;
+    private boolean repairLogged;
+
+    /** Repairs the next queued copy once the one before is fully reset and memory has room. */
+    private void pumpRepairs() {
+        if (this.repairing != null && this.repairing.state == ArenaInstance.State.RESETTING) {
+            Tasks.later(20L, this::pumpRepairs);
+            return;
+        }
+
+        this.repairing = null;
+        if (this.repairQueue.isEmpty()) {
+            if (this.repairLogged) {
+                this.repairLogged = false;
+                this.plugin.getLogger().info("All arena copies are repaired.");
+            }
+
+            return;
+        }
+
+        Runtime rt = Runtime.getRuntime();
+        if (rt.totalMemory() - rt.freeMemory() > rt.maxMemory() * 0.7) {
+            System.gc();
+            Tasks.later(40L, this::pumpRepairs);
+            return;
+        }
+
+        if (!this.repairLogged) {
+            this.repairLogged = true;
+            this.plugin.getLogger().info("Repairing " + this.repairQueue.size() + " arena copies, one at a time...");
+        }
+
+        ArenaInstance i = this.repairQueue.poll();
+        if (i.world() == null || !i.arena.instances.contains(i)) {
+            Tasks.later(1L, this::pumpRepairs);
+            return;
+        }
+
+        this.repairing = i;
+        i.state = ArenaInstance.State.IN_USE;
+        this.release(i);
+        Tasks.later(20L, this::pumpRepairs);
     }
 
     /** True when a generated arena no longer matches the current settings (signature or size). */
