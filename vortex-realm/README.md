@@ -1342,6 +1342,20 @@ The SMP's nether and end were treated as not part of the SMP (they're saved as '
 - **Updates now come from this repo:** C MCPvP reads `dist/update.json` here, which its default update sources already include.
 
 
+## CMCPVP 1.1.1
+
+- **Animations are back:** countdown, round, victory and rank-up animations, kill and win effects, the arena flyover, the lobby tour, lobby ambience and trails. `visuals.clean` is off and is reset once on servers that had it on.
+- **The capsule is upgraded**, PvPHQ style:
+  - a dark deepslate booth with brick pillars at the corners and an open view between them (an invisible wall keeps you in);
+  - a slab lintel, a tiled roof, and chains and a lantern above;
+  - on FIGHT the floor opens like trapdoors and the booth slides straight up. No glass shards.
+- **Removed:**
+  - the 3D head-to-head card on match found (the title stays);
+  - the post-match summary pop-up (`match.post-match-screen` is off);
+  - the floating score and points text after kills and matches.
+- Text stays clean (no rainbow gradients or emoji) with the new `visuals.plain-text` option.
+
+
 ## CMCPVP 1.1.0 (launch build)
 
 - **Clean visuals** (`visuals.clean`, on by default):

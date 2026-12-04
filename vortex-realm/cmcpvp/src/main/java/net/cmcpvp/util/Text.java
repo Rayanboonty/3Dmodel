@@ -39,7 +39,7 @@ public final class Text {
     private static final java.util.regex.Pattern GLYPHS = java.util.regex.Pattern.compile("[\u25B6\u2726\u2694\u2620\u26A1\u2728\u2730\u2605\u273F\\x{1F525}\\x{1F3C6}\\x{1F4CA}\\x{1F3AC}\\x{1F916}\\x{1F3A5}\\x{1F441}\\x{1F50D}\\x{2699}\\x{1F6E1}] ?");
 
     static String flat(String s) {
-        if (s.isEmpty() || !net.cmcpvp.config.Cfg.bool(net.cmcpvp.config.Opt.CLEAN_VISUALS)) {
+        if (s.isEmpty() || !net.cmcpvp.config.Cfg.bool(net.cmcpvp.config.Opt.PLAIN_TEXT)) {
             return s;
         }
 

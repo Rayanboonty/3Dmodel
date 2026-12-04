@@ -222,7 +222,7 @@ public final class Analysis implements Listener {
         }
 
         // 1.0.17: the post-match screen, side by side with the opponent in a 1v1
-        if (m.isOneVsOne() && sums.size() == 2) {
+        if (net.cmcpvp.config.Cfg.bool(net.cmcpvp.config.Opt.POST_MATCH_SCREEN) && m.isOneVsOne() && sums.size() == 2) {
             List<UUID> us = new ArrayList<>(sums.keySet());
             for (int i = 0; i < 2; i++) {
                 UUID me = us.get(i);

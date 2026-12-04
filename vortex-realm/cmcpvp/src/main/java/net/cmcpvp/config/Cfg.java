@@ -57,6 +57,19 @@ public final class Cfg {
             }
         }
 
+        // 1.1.1: clean visuals were on by default in 1.1.0; the animations come back once
+        if (!yaml.getBoolean("migrations.visuals-clean-reset", false)) {
+            yaml.set("visuals.clean", false);
+            VALUES.put(Opt.CLEAN_VISUALS, false);
+            if (yaml.get("match.post-match-screen") != null) {
+                yaml.set("match.post-match-screen", false);
+                VALUES.put(Opt.POST_MATCH_SCREEN, false);
+            }
+
+            yaml.set("migrations.visuals-clean-reset", true);
+            changed = true;
+        }
+
         int version = yaml.getInt("config-version", 1);
         if (version < 2) {
             if ("PRACTICE".equals(VALUES.get(Opt.SERVER_NAME))) {

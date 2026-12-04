@@ -127,19 +127,25 @@ final class Capsule {
             for (int dz = -R; dz <= R; dz++) {
                 boolean rim = Math.abs(dx) == R || Math.abs(dz) == R;
                 boolean corner = Math.abs(dx) == R && Math.abs(dz) == R;
-                this.put(dx, -1, dz, dx == 0 && dz == 0 ? Material.SEA_LANTERN : rim ? Material.POLISHED_BLACKSTONE_BRICKS : Material.POLISHED_DEEPSLATE);
-                // roof: tiles on a rim of bricks
-                this.put(dx, ROOM, dz, rim ? Material.POLISHED_BLACKSTONE_BRICKS : Material.DEEPSLATE_TILES);
+                // 1.1.1: the PvP HQ booth - deepslate tiles round a polished floor, a dark roof
+                this.put(dx, -1, dz, rim ? Material.DEEPSLATE_TILES : Material.POLISHED_DEEPSLATE);
+                this.put(dx, ROOM, dz, rim ? Material.POLISHED_DEEPSLATE : Material.DEEPSLATE_TILES);
                 if (!rim) {
                     continue;
                 }
 
                 for (int y = 0; y < ROOM; y++) {
                     if (corner) {
-                        this.put(dx, y, dz, Material.POLISHED_BLACKSTONE_BRICKS);
+                        // thick deepslate-brick pillars, a little weathered
+                        this.put(dx, y, dz, (dx * 7 + dz * 3 + y) % 5 == 0 ? Material.CRACKED_DEEPSLATE_BRICKS : Material.DEEPSLATE_BRICKS);
+                    } else if (y == ROOM - 1) {
+                        // a lintel between the pillars
+                        org.bukkit.block.data.type.Slab top = (org.bukkit.block.data.type.Slab)Material.DEEPSLATE_BRICK_SLAB.createBlockData();
+                        top.setType(org.bukkit.block.data.type.Slab.Type.TOP);
+                        this.put(dx, y, dz, top);
                     } else {
-                        // clear glass all round (the player sees every direction), a band of the team colour on top
-                        this.put(dx, y, dz, y == ROOM - 1 ? this.band : Material.GLASS);
+                        // open between the pillars: the whole map can be seen, an invisible wall keeps you in
+                        this.put(dx, y, dz, Material.BARRIER);
                     }
                 }
             }
@@ -216,16 +222,14 @@ final class Capsule {
 
             if (dy == -1) {
                 this.floorPiece(w, b, was, dx);
-            } else if (m == Material.GLASS || m == this.band) {
-                w.spawnParticle(Particle.BLOCK, b.getLocation().add(0.5, 0.5, 0.5), 8, 0.3, 0.3, 0.3, 0.0, was);
-                this.fly(w, b, was, Integer.signum(dx) * 1.6F, 0.4F, Integer.signum(dz) * 1.6F, 10);
             } else {
-                this.fly(w, b, was, dx * 0.35F, 2.2F, dz * 0.35F, 14);
+                // pillars, lintels and roof slide straight up along the chains
+                this.rise(w, b, was);
             }
         }
 
         this.placed.clear();
-        w.playSound(this.top, Sound.BLOCK_GLASS_BREAK, 1.0F, 0.9F);
+        w.playSound(this.top, Sound.BLOCK_PISTON_CONTRACT, 0.8F, 0.8F);
         w.playSound(this.top, Sound.BLOCK_IRON_TRAPDOOR_OPEN, 1.0F, 0.6F);
         w.playSound(this.top, Sound.BLOCK_CHAIN_BREAK, 0.8F, 0.9F);
         Tasks.later(CLEAN, () -> {
@@ -287,6 +291,18 @@ final class Capsule {
             d.setInterpolationDelay(0);
             d.setInterpolationDuration(SWING);
             d.setTransformation(t);
+        });
+    }
+
+    /** A pillar or roof piece slides up out of sight (no spin, no shards). */
+    private void rise(World w, Block b, BlockData data) {
+        BlockDisplay d = this.show(w, b, data);
+        Tasks.later(1L, () -> {
+            if (d.isValid()) {
+                d.setInterpolationDelay(0);
+                d.setInterpolationDuration(16);
+                d.setTransformation(new Transformation(new Vector3f(0.0F, 7.0F, 0.0F), new Quaternionf(), new Vector3f(1.0F), new Quaternionf()));
+            }
         });
     }
 

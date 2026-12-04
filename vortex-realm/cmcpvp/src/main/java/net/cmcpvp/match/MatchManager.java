@@ -107,8 +107,8 @@ public final class MatchManager {
         if (Fx.clean()) {
             Fx.title(viewer, Text.mm("<white><b>" + Text.esc(viewer.getName()) + " <#E3172B>vs</#E3172B> " + Text.esc(opponent.getName())), sub, 3, 36, 8);
         } else {
+            // 1.1.1: no 3D head-to-head card, just the title
             Versus.play(viewer, opponent, sub);
-            net.cmcpvp.fx.VersusCard.play(viewer, opponent, this.matchKit(viewer));
         }
     }
 

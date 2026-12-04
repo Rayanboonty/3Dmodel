@@ -1185,8 +1185,12 @@ public final class Opt<T> {
         Material.ENDER_CHEST
     );
     public static final Opt<Boolean> CLEAN_VISUALS = bool(
-        "visuals.clean", net.cmcpvp.Edition.PRACTICE_ONLY, Opt.Section.VISUALS, "Clean Visuals",
+        "visuals.clean", false, Opt.Section.VISUALS, "Clean Visuals",
         "Plain titles and single sounds for match found, countdown, rounds, wins and rank-ups. No capsules, camera moves, particle rings, floating text or animated letters.", Material.WHITE_CONCRETE
+    );
+    public static final Opt<Boolean> PLAIN_TEXT = bool(
+        "visuals.plain-text", net.cmcpvp.Edition.PRACTICE_ONLY, Opt.Section.VISUALS, "Plain Text",
+        "No rainbow or multicolour gradient text and no decorative emoji in messages (the Owner's red to white tag stays).", Material.PAPER
     );
     public static final Opt<Boolean> ARENA_FLYOVER = bool(
         "match.arena-flyover", true, Opt.Section.MATCH, "Arena Flyover",
@@ -1209,7 +1213,7 @@ public final class Opt<T> {
         "New players get a camera tour of the lobby (about 20 seconds, sneak to skip) before the welcome screen. /tour plays it again.", Material.SPYGLASS
     );
     public static final Opt<Boolean> POST_MATCH_SCREEN = bool(
-        "match.post-match-screen", true, Opt.Section.MATCH, "Post-Match Screen",
+        "match.post-match-screen", false, Opt.Section.MATCH, "Post-Match Screen",
         "After a 1v1, a screen with your stats next to the opponent's and buttons to rematch, queue again or watch the replay.", Material.WRITABLE_BOOK
     );
     public static final Opt<Integer> WAITING_ROOM_SECONDS = integer(

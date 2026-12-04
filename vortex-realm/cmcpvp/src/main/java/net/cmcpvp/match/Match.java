@@ -1012,9 +1012,7 @@ public final class Match {
                     boolean won = mine == winner;
                     // the text keeps clear of the other player; the loser gets it once their camera has turned
                     Location avoid = won ? death : focus;
-                    if (!Fx.clean()) {
-                        Tasks.later(won ? 4L : 14L, () -> XpOrbText.score(this.plugin, p, death, text, avoid));
-                    }
+                    // 1.1.1: no floating score text after a kill
                 }
             }
 
@@ -1592,13 +1590,11 @@ public final class Match {
             }
         }
 
-        if (wp != null && !rankUp && !Fx.clean()) {
-            Tasks.later(30L, () -> PointsFx.show(wp, outcomes[0].delta(), lp == null ? null : lp.getLocation()));
+        if (wp != null && !rankUp) {
             Tasks.later(62L, () -> Fx.ticker(wp, "<gray>Rating ", outcomes[0].delta(), " <gray>ELO", 18));
         }
 
-        if (lp != null && !Fx.clean()) {
-            Tasks.later(36L, () -> PointsFx.show(lp, outcomes[1].delta(), wp == null ? null : wp.getLocation()));
+        if (lp != null) {
             Tasks.later(62L, () -> Fx.ticker(lp, "<gray>Rating ", outcomes[1].delta(), " <gray>ELO", 18));
         }
 
