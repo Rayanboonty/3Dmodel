@@ -39,8 +39,9 @@ class CoreTest {
     @Test
     fun anUnknownCheckIsRefusedNotGuessed() {
         val other = script.replace("[ \"\$P_DEVICE\" = e3q ]", "[ \"\$P_BOARD\" = e3q ]")
-        assertTrue(SwitchScriptAdapter.adapt(other.toByteArray()) is SwitchScriptAdapter.Result.Unrecognised)
-        assertTrue(SwitchScriptAdapter.adapt("echo hi\n".toByteArray()) is SwitchScriptAdapter.Result.Unrecognised)
+        // A check GalaxyIOS does not know is OneOS's own: staged unchanged, OneOS's preflight decides.
+        assertTrue(SwitchScriptAdapter.adapt(other.toByteArray()) is SwitchScriptAdapter.Result.AlreadySupports)
+        assertTrue(SwitchScriptAdapter.adapt("echo hi\n".toByteArray()) is SwitchScriptAdapter.Result.AlreadySupports)
         val twice = script + "[ \"\$(getprop ro.soc.model)\" = SM8650 ] || refuse \"again\"\n"
         val r = SwitchScriptAdapter.adapt(twice.toByteArray())
         assertTrue(r is SwitchScriptAdapter.Result.Unrecognised && r.why.contains("line"))

@@ -113,20 +113,21 @@ object SwitchScriptAdapter {
 
     private fun adaptPhoneCheck(script: ByteArray): Result {
         val text = script.toString(Charsets.UTF_8)
-        if (Regex("""^\s*SM-S938\*(\)|:pa3q:SM8750)""", RegexOption.MULTILINE).containsMatchIn(text)) return Result.AlreadySupports(script)
+        if (Regex("""^[^#\n]*(SM-S938|pa3q)""", RegexOption.MULTILINE).containsMatchIn(text)) return Result.AlreadySupports(script)
         val lines = text.split('\n')
         // The model line: a one-line case on $P_MODEL whose only accepted pattern is SM-S928*.
         val model = lines.indexOfFirst { l ->
             val t = l.trim()
             t.startsWith("case \"\$P_MODEL\" in SM-S928*)") && t.endsWith("esac") && "refuse" in t
         }
-        if (model < 0) return Result.Unrecognised("the switch script's phone check is not the one GalaxyIOS knows (no SM-S928 model line)")
+        // Not the old S24-only check: OneOS's own script, unchanged; its preflight says if this phone is not for it.
+        if (model < 0) return Result.AlreadySupports(script)
         // Then the codename and SoC test, and its refuse line.
         val soc = model + 1
         val refuse = model + 2
         val socOk = lines.getOrNull(soc)?.trim()?.let { it.startsWith("[ \"\$P_DEVICE\" = e3q ]") && "SM8650" in it && it.endsWith("||") } == true
         val refuseOk = lines.getOrNull(refuse)?.trim()?.startsWith("refuse ") == true
-        if (!socOk || !refuseOk) return Result.Unrecognised("the switch script's codename and SoC check is not the one GalaxyIOS knows")
+        if (!socOk || !refuseOk) return Result.AlreadySupports(script)
         // Another S24-only test in the code (not a comment) would still refuse the S25 Ultra: say so rather than
         // stage half a fix.
         val elsewhere = lines.withIndex().firstOrNull { (i, l) ->

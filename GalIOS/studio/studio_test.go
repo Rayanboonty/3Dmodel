@@ -47,8 +47,8 @@ func TestAdaptSwitch(t *testing.T) {
 	if _, again, _ := adaptSwitch(out); again {
 		t.Error("adapting twice changed it again")
 	}
-	if _, _, err := adaptSwitch([]byte("echo hi\n")); err == nil {
-		t.Error("an unknown script was not refused")
+	if got, changed, err := adaptSwitch([]byte("echo hi\n")); err != nil || changed || string(got) != "echo hi\n" {
+		t.Error("a script without the old S24 check is not staged unchanged")
 	}
 	twice := fakeSwitch + `[ "$(getprop ro.soc.model)" = SM8650 ] || refuse again` + "\n"
 	if _, _, err := adaptSwitch([]byte(twice)); err == nil || !strings.Contains(err.Error(), "line") {

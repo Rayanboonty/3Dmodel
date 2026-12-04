@@ -1,3 +1,3 @@
-GalaxyIOS 1.42 · Studio 1.33
+GalaxyIOS 1.43 · Studio 1.34
 
-**Works with the newest OneOS.** OneOS now supports the Galaxy S25 Ultra itself (its phone check lists SM-S938 / pa3q / SM8750). Studio and GalaxyIOS were still looking for the old S24-only check and stopped with "no SM-S928 model line"; they now use the newer OneOS switch as it is.
+**Works with whatever OneOS you have installed.** Studio and GalaxyIOS no longer stop with "no SM-S928 model line". If OneOS names the Galaxy S25 Ultra anywhere in its switch, it is used as it is; if it has the old S24-only check, the S25 Ultra is added to it as before; any other check is OneOS's own and is staged unchanged (OneOS's own preflight then says whether it runs on this phone).

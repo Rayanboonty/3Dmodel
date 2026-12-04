@@ -29,7 +29,7 @@ var uiFS embed.FS
 //go:embed assets
 var assetFS embed.FS
 
-const version = "1.33"
+const version = "1.34"
 
 type App struct {
 	hub           *Hub

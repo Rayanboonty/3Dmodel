@@ -11,3 +11,12 @@ func TestNewOneOSSupportsS25(t *testing.T) {
 		t.Fatalf("changed=%v err=%v", changed, err)
 	}
 }
+
+// Any phone check Studio does not know is staged unchanged (OneOS's own preflight decides), never an error.
+func TestUnknownPhoneCheckPasses(t *testing.T) {
+	s := []byte("case \"$(getprop ro.product.model)\" in SM-X*) ;; *) refuse no ;; esac\n")
+	got, changed, err := adaptPhoneCheck(s)
+	if err != nil || changed || string(got) != string(s) {
+		t.Fatalf("changed=%v err=%v", changed, err)
+	}
+}

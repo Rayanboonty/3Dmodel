@@ -254,7 +254,8 @@ func adaptReadOnly(script []byte) ([]byte, bool) {
 // adaptPhoneCheck rewrites OneOS's S24-only phone check so it accepts the S25 Ultra too (as GalIOS does on the phone).
 func adaptPhoneCheck(script []byte) ([]byte, bool, error) {
 	text := string(script)
-	if regexp.MustCompile(`(?m)^\s*SM-S938\*(\)|:pa3q:SM8750)`).MatchString(text) {
+	// A OneOS that names the S25 Ultra itself (any form: SM-S938, pa3q) is used as it is.
+	if regexp.MustCompile(`(?m)^[^#\n]*(SM-S938|pa3q)`).MatchString(text) {
 		return script, false, nil
 	}
 	lines := strings.Split(text, "\n")
@@ -267,12 +268,13 @@ func adaptPhoneCheck(script []byte) ([]byte, bool, error) {
 		}
 	}
 	if model < 0 || model+2 >= len(lines) {
-		return nil, false, fmt.Errorf("OneOS's phone check is not the one Studio knows (no SM-S928 model line)")
+		// Not the old S24-only check: OneOS's own script, unchanged; its preflight says if this phone is not for it.
+		return script, false, nil
 	}
 	soc := strings.TrimSpace(lines[model+1])
 	if !(strings.HasPrefix(soc, `[ "$P_DEVICE" = e3q ]`) && strings.Contains(soc, "SM8650") && strings.HasSuffix(soc, "||")) ||
 		!strings.HasPrefix(strings.TrimSpace(lines[model+2]), "refuse ") {
-		return nil, false, fmt.Errorf("OneOS's codename and SoC check is not the one Studio knows")
+		return script, false, nil
 	}
 	for i, l := range lines {
 		if i >= model && i <= model+2 || strings.HasPrefix(strings.TrimSpace(l), "#") {
