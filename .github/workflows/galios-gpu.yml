@@ -160,10 +160,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # A draft first, then published: GitHub has refused a release made with its tag in one call (HTTP 403,
+          # 5 December), while the same as a draft that is then published goes through.
           gh release create "${{ steps.pack.outputs.tag }}" galios-gpu-pack.tar.gz galios-gpu-pack.tar.gz.sha256 \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --draft \
             --title "GalIOS GPU pack ${{ steps.pack.outputs.tag }}" \
             --notes "OneiOS's Metal plug-in, guest helpers and capture plug-in for iPhone18,2 24A446, built on macOS with Xcode by OneiOS's own scripts. GalIOS Studio downloads it by itself."
+          gh release edit "${{ steps.pack.outputs.tag }}" --repo "$GITHUB_REPOSITORY" --draft=false --target "$GITHUB_SHA"
           # The runtime lives in the newest GPU pack release (galios-runtime.yml attaches it there, and the app and Studio
           # look there first): carry the newest one over, so the new release is never without a runtime.
           prev=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 40 --json tagName --jq '.[].tagName' | grep '^galios-gpu-' | grep -v "^${{ steps.pack.outputs.tag }}$" | head -n 1 || true)
