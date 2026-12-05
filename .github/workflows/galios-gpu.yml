@@ -38,6 +38,15 @@ jobs:
           xcodebuild -version
           echo "iPhoneOS SDK $(xcrun --sdk iphoneos --show-sdk-version) at $(xcrun --sdk iphoneos --show-sdk-path)"
           sw_vers; uname -m; df -h / | tail -1
+          # The plug-in's deployment target, as OneiOS's own metal-plugin.yml: 27.0 with an SDK 27 or newer, else the SDK's.
+          ver=$(sed -n 's/.*"Version" *: *"\([0-9.]*\)".*/\1/p' "$(xcrun --sdk iphoneos --show-sdk-path)/SDKSettings.json" | head -1)
+          case "$ver" in
+            2[7-9]*|[3-9][0-9]*) min=27.0 ;;
+            *) min=${ver%.*} ; [ -n "$min" ] || min=26.0 ;;
+          esac
+          echo "SDK $ver, deployment target $min"
+          echo "IOS_MIN=$min" >> "$GITHUB_ENV"
+          echo "IOS_TARGET=arm64e-apple-ios$min" >> "$GITHUB_ENV"
       - name: OneiOS
         run: |
           ref=$(cat GalIOS/gpu/ONEIOS_REF 2>/dev/null | tr -d ' \n' || true)
@@ -93,6 +102,12 @@ jobs:
           python3 -c "import packaging, mako, yaml; print(\"python modules ok\")"
           echo "$(python3 -m site --user-base)/bin" >> "$GITHUB_PATH"
           echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
+          # Homebrew's llvm is keg-only: the Metal RT fixtures need its llvm-as. Only the llvm-* tools go on PATH, so
+          # clang and ld stay Xcode's.
+          mkdir -p "$RUNNER_TEMP/llvm-tools"
+          ln -sf "$(brew --prefix llvm)"/bin/llvm-* "$RUNNER_TEMP/llvm-tools/"
+          "$RUNNER_TEMP/llvm-tools/llvm-as" --version | head -2
+          echo "$RUNNER_TEMP/llvm-tools" >> "$GITHUB_PATH"
           rustup toolchain install 1.98.0 --profile minimal
           rustup +1.98.0 component add rust-src
           cd OneiOS && scripts/setup/ios-toolchain.sh || true
