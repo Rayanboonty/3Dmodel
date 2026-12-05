@@ -13,4 +13,4 @@ What that brings, from your session log of 5 December:
 
 Your switches in Setup keep working: GalaxyIOS now also writes them in the form the new runtime reads (Maximum performance becomes the new runtime's "boost every core" setting).
 
-None of this has been booted on an S25 Ultra yet, by anyone. Send the session log after the first boot.
+None of this has been booted on an S25 Ultra yet, by anyone. Send the session log after the first boot, and say whether the Dynamic Island sits on the camera hole.
