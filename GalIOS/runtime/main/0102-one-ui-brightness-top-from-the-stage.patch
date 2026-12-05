@@ -1,0 +1,35 @@
+diff --git a/runtime/xnuhost/src/session.rs b/runtime/xnuhost/src/session.rs
+index 7177733..b8b1a18 100644
+--- a/runtime/xnuhost/src/session.rs
++++ b/runtime/xnuhost/src/session.rs
+@@ -717,6 +717,7 @@ pub fn main() -> i32 {
+     if let Some(line) = config.takeover_line() {
+         logi!("{}", line);
+     }
++    galios_env();
+     if let Some(h) = config.host {
+         onebridges::hw::host_env_apply(h.0);
+     }
+@@ -1142,3 +1143,22 @@ mod tests {
+         assert_eq!(watch::STOP_PATH_MS, 60_000);
+     }
+ }
++
++/// GalIOS: One UI's manual top on this phone, measured by GalaxyIOS before the switch (One UI's slider at its top for a
++/// moment, the panel's node read) and kept in the stage as `galios-bright-max` (/data in the session): the ceiling of
++/// iOS's slider (ONEIOS_BRIGHT_MAX). Set before the host table's defaults so it wins over them, while this process has
++/// one thread; a variable already in the environment wins over it. GalaxyIOS's other settings go in the stage's
++/// config/xnuhost.conf, which xnuhost reads itself.
++fn galios_env() {
++    if std::env::var_os("ONEIOS_BRIGHT_MAX").is_some() {
++        return;
++    }
++    let Ok(text) = std::fs::read_to_string("/data/galios-bright-max") else { return };
++    match text.trim().parse::<u32>() {
++        Ok(v) if (16..=65535).contains(&v) => {
++            std::env::set_var("ONEIOS_BRIGHT_MAX", v.to_string());
++            logi!("GalIOS brightness: One UI's manual top {v} (measured before the switch): iOS's slider ends there");
++        }
++        _ => logi!("GalIOS brightness: /data/galios-bright-max {:?} is no level: not used", text.trim()),
++    }
++}

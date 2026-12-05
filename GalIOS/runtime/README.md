@@ -1,5 +1,32 @@
 # GalIOS runtime patches
 
+## 2026-12-05: on OneiOS main (0fd47d4), the series in `runtime/main/`
+
+OneiOS rewrote the runtime in Rust after 9f4459b, so none of `patches/` applies any more (they stay here for the
+history; `galios-runtime.yml` builds `runtime/main/` now). What became of each:
+
+- **OneiOS has it now, dropped:** 0001 (the fence table: main removed it on purpose, drm2kgsl 0013), 0003 (side buttons
+  built in: the S25 Ultra's host table; the touch queue: the kernel's `oneios-hid-queue-kib`), 0004 and 0006's key
+  fallback (the touch IC follows iOS's display power, hosted 0069), 0005 and 0019 (the vCPUs' cores: the Oryon rule and
+  its cpuset handling), 0008 (the animation boost: drm2kgsl 0008, 0014, 0015 on main), 0010 and 0014 (the thermal rule:
+  the S25 Ultra's own trip points, 115/120 C on the lowest of 3 readings), 0017 (iOS's own volume control works),
+  0020 (main runs the render server at KGSL priority 8 itself: `gpu-kgsl-ui-rb`), 0024's RAM (main's fixed-RAM fit).
+- **Now GalaxyIOS settings, not code:** 0011 Maximum performance is `uclamp-rule=all`, 0015's tuning words are
+  `boot-args-add=`, 0013 iPhone screen features is `identity=`, all in GalaxyIOS's block of the stage's
+  `config/xnuhost.conf` (written before each switch by the app and by Studio).
+- **Brightness, again (the S25 Ultra's session of 2026-12-05):** iOS's slider position reached the host as 0 at every
+  drag (the guest side, fixed on main on 2026-11-23: backboardd's frame-synchronous brightness off, `brightness-nits`
+  as the level), and a power-key press restored an older light level on the node's whole 0..12750, whose top is the
+  outdoor range (One UI had 458, iOS got 3527).
+  - `0101-brightness-s25-ceiling-and-level-while-off.patch`: a 12750 node with no `ONEIOS_BRIGHT_MAX` ends the slider
+    at 2300 (One UI's manual top on the S26 Ultra), and iOS's level query answers the level it will get back while its
+    display is off or the restore is pending (our old 0022), not the floor. Tests `galios_12750_without_ceiling`,
+    `galios_level_while_off` (`cargo test -p onebridges brightness`: 15 passed).
+  - `0102-one-ui-brightness-top-from-the-stage.patch`: `galios-bright-max` in the stage (One UI's top, measured by
+    GalaxyIOS and Studio before each switch) becomes `ONEIOS_BRIGHT_MAX`, before the host table's defaults. Log line:
+    `GalIOS brightness: One UI's manual top N (measured before the switch)`.
+
+
 Small fixes to OneiOS's runtime (xnuhost), applied by `.github/workflows/galios-runtime.yml` on top of OneiOS's
 main before `runtime/package.sh`. Each one is skipped when OneiOS already has the fix.
 

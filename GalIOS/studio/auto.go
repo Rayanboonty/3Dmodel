@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"runtime"
+	"strings"
 	"time"
 )
 
@@ -52,6 +53,16 @@ func stepBoot(ctx context.Context, j *JobCtx, s Settings, serial string) (string
 	j.Step("Staging the session scripts again (S25 Ultra check adapted)")
 	if _, err := stageScripts(ctx, j, s, serial, e); err != nil {
 		return "", err
+	}
+	// GalaxyIOS's own steps before a switch: One UI's brightness top, and its switches for a runtime from OneiOS main.
+	// Neither stops the boot.
+	j.Step("Measuring One UI's brightness top and writing GalaxyIOS's switches")
+	if lines, _, err := rootRun(ctx, s, serial, preBootScript(stageDir, phoneBacklights)); err == nil {
+		for _, l := range lines {
+			if strings.HasPrefix(l, "brightness top:") {
+				j.Line(l)
+			}
+		}
 	}
 	j.Step("Starting iOS: One UI stops in about 40 seconds")
 	r := verb(ctx, s, serial, "", "switch", "1", "1")

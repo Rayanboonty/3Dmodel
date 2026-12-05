@@ -367,6 +367,10 @@ class Controller(
     fun boot() = run("Starting iOS") {
         // The session scripts again: another app may have staged its own since.
         EngineSetup.stageScripts(engine(), stage)
+        // One UI's brightness top on this phone, while One UI still runs (iOS's slider ends there), and GalaxyIOS's
+        // switches in the form a runtime from OneiOS main reads. Neither stops the boot when it cannot be done.
+        runCatching { stage.measureBrightnessTop() }
+        runCatching { stage.syncConfig() }
         val r = stage.switch(BuildConfigCompat.versionCode(context))
         if (!r.ok) throw IllegalStateException(r.message)
         _state.update { it.copy(switching = true) }

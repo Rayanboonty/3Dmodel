@@ -16,7 +16,7 @@ concurrency:
 jobs:
   runtime:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 330
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -37,99 +37,64 @@ jobs:
         run: |
           cd OneiOS && scripts/setup/get-references.sh virglrenderer
           test -f external/virglrenderer/src/drm/drm2kgsl/drm2kgsl_renderer.c
-      - name: GalIOS's runtime fixes (GalIOS/runtime/patches; each skipped once OneiOS has it)
+      - name: GalIOS's runtime fixes on OneiOS main (GalIOS/runtime/main; each skipped once OneiOS has it)
         run: |
+          set -euo pipefail
           cd OneiOS
-          for p in "$GITHUB_WORKSPACE"/GalIOS/runtime/patches/*.patch; do
+          for p in "$GITHUB_WORKSPACE"/GalIOS/runtime/main/*.patch; do
             n=$(basename "$p")
-            case "$n" in
-              0001-fence-table.patch)
-                if grep -q 'virgl_fence_table_init' runtime/xnuhost/src/*.c; then echo "$n: OneiOS already makes the fence table"; continue; fi ;;
-            esac
             if git apply -R --check "$p" 2>/dev/null; then echo "$n: OneiOS has it already"; continue; fi
             git apply --verbose "$p"
             echo "applied $n"
           done
           git diff --stat
-      - name: The host tests of the bridges GalIOS patches (thermal, brightness)
+      - name: Host tests (the brightness bridge GalIOS patches, xnuhost's config, OneiOS's package checks)
         run: |
-          cd OneiOS/runtime/bridges
-          make -C thermal test
-          make -C brightness test
-          make build/host/test_audio_helper
-          ASAN_OPTIONS=detect_leaks=0 build/host/test_audio_helper
-          # the bridges' own tests: also compile audio/backend.c (0017) with -Werror on the host
-          make build/host/test_bridges
-          # as OneiOS's make test runs it: the devices live as long as xnuhost (the transport has no destroy)
-          ASAN_OPTIONS=detect_leaks=0 build/host/test_bridges
-          # the loader's tests: iPhone screen features take the screen properties only (0018)
-          make -C ../loader test
+          set -euo pipefail
+          cd OneiOS/runtime
+          cargo test -p onebridges brightness
+          cargo test -p onebridges host_device
+          cargo test -p xnuhost config
+          cd .. && runtime/package/test.sh
       - name: Package
         run: |
           cd OneiOS
-          v=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//'); v=${v:-0.1.8}
+          v=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//'); v=${v:-0.1.60}
           echo "VERSION=$v-galios.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
-          runtime/package.sh "$v-galios.${GITHUB_RUN_NUMBER}"
+          tools/oneios-tool/target/release/oneios-tool build package "$v-galios.${GITHUB_RUN_NUMBER}"
           ls -la out/release
-      - name: xnuhost and gpuctl have drm2kgsl
+      - name: The package has drm2kgsl, loads on Android, and carries GalIOS's fixes
         run: |
+          set -euo pipefail
           d=$(mktemp -d); zstd -dc OneiOS/out/release/oneios-runtime-$VERSION-arm64.tar.zst | tar -x -C "$d"
           for b in bin/xnuhost bin/gpuctl; do ! strings "$d/$b" | grep -q 'this build has no drm2kgsl'; done
-          # the fence table is made (GalIOS/runtime/patches/0001, or OneiOS's own fix)
-          grep -q 'virgl_fence_table_init' OneiOS/runtime/xnuhost/src/*.c
-          # GalIOS's fixes are in this source (GalIOS/runtime/patches)
-          grep -q 'place_watch_start' OneiOS/runtime/xnuhost/src/main.c
-          grep -q 'key_fallback' OneiOS/runtime/bridges/brightness/brightness.c
-          grep -q 'bottom_remap' OneiOS/runtime/bridges/brightness/brightness.c
-          strings "$d/bin/xnuhost" | grep -q 'oneios-hid-buttons-builtin=1'
-          strings "$d/bin/xnuhost" | grep -q 'oneios-hid-queue-kib=256'
-          test -f OneiOS/runtime/xnuhost/drm2kgsl/patches/0008-galios-xnuhost-vcpu-names.patch
-          grep -q 'br_thermal_level_for_guest' OneiOS/runtime/bridges/devices/bridge_dev.c
-          grep -q 'GalIOS 0024' OneiOS/runtime/xnuhost/src/config.c
-          grep -q 'side-button-location' OneiOS/runtime/loader/src/machine.c
-          grep -q 'identity_screen_only' OneiOS/runtime/loader/src/machine.c
-          grep -q 'galios_widen_cpuset' OneiOS/runtime/xnuhost/src/main.c
-          grep -q 'DRM2KGSL_PRIORITIES' OneiOS/runtime/xnuhost/src/config.c
-          grep -q 'held_level' OneiOS/runtime/bridges/brightness/brightness.c
-          grep -q 'ca-triple-buffer=1' OneiOS/runtime/xnuhost/src/config.c
-          ! grep -q '"oneios-ubt=kbd' OneiOS/runtime/xnuhost/src/config.c
-          ! grep -q 'ram_bytes = 10ull << 30' OneiOS/runtime/xnuhost/src/config.c
-          grep -q 'BOTTOM_START 16400u' OneiOS/runtime/bridges/brightness/brightness.c
-          strings "$d/bin/xnuhost" | grep -q 'GalIOS maximum performance'
-          strings "$d/bin/xnuhost" | grep -q 'oneios-actuator=0'
-          # 0012: the widgets' read wait (0023 took the spin traces out of the defaults and put triple buffering in)
-          strings "$d/bin/xnuhost" | grep -q 'oneios-gpu-read-wait=1'
-          strings "$d/bin/xnuhost" | grep -q 'ca-triple-buffer=1'
-          # 0017: the volume keys set the speaker's level
-          strings "$d/bin/xnuhost" | grep -q 'GalIOS volume %u of %u'
-          # 0015: the owner's tuning switches from the stage (galios-bootargs, a short list of keys)
-          strings "$d/bin/xnuhost" | grep -q '/data/galios-bootargs'
-          strings "$d/bin/xnuhost" | grep -q 'GalIOS tuning: %s'
-          # 0013: the iPhone identity switch (always-on display, Dynamic Island)
-          strings "$d/bin/xnuhost" | grep -q '/data/galios-identity.adt'
-          strings "$d/bin/xnuhost" | grep -q 'GalIOS identity: %u /product properties'
-          # the display helper must load in app_process: every symbol it uses from a library it names (OneiOS f7bb1c3:
-          # without libnativewindow the panel stayed on the OneOS splash while iOS drew)
-          so=$(find "$d" -name liboneios-display.so | head -1); test -n "$so"
-          readelf -d "$so" | grep NEEDED
-          for sym in $(readelf --dyn-syms -W "$so" | awk '$7=="UND" && $8!="" {print $8}' | sed 's/@.*//' | grep '^ANativeWindow_'); do
-            readelf -d "$so" | grep -q 'libnativewindow.so\|libandroid.so' || { echo "no library for $sym"; exit 1; }
-          done
-          case "$(readelf --dyn-syms -W "$so")" in *ANativeWindow_getBuffersDataSpace*) readelf -d "$so" | grep -q libnativewindow.so || { echo "liboneios-display.so uses the dataspace calls without libnativewindow: app_process cannot load it"; exit 1; } ;; esac
+          OneiOS/runtime/package/elf-check.sh "$d"
+          strings "$d/bin/xnuhost" | grep -q '/data/galios-bright-max'
+          strings "$d/bin/xnuhost" | grep -q 'GalIOS: no ONEIOS_BRIGHT_MAX for a 12750 panel'
+          grep -q 'fn galios_env' OneiOS/runtime/xnuhost/src/session.rs
       - uses: actions/upload-artifact@v4
         with:
           name: galios-runtime
           path: |
             OneiOS/out/release/oneios-runtime-*.tar.zst
             OneiOS/out/release/oneios-runtime-*.tar.zst.sha256
-      - name: Attach to the newest GPU pack release (waits for it, up to 75 minutes)
+            OneiOS/out/release/oneios-tool-*-android-arm64
+      - name: Attach to the GPU pack release built from the same OneiOS (waits for it, up to 4 hours)
         run: |
-          for i in $(seq 75); do
-            tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 40 --json tagName --jq '[.[] | select(.tagName | startswith("galios-gpu-"))][0].tagName')
+          set -uo pipefail
+          want=$(cat GalIOS/gpu/ONEIOS_REF | tr -d ' \n')
+          tag=""
+          for i in $(seq 240); do
+            for t in $(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=40" --jq '[.[] | select(.tag_name | startswith("galios-gpu-")) | select(.draft | not)] | .[].tag_name' | head -n 10); do
+              sha=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$t" --jq .target_commitish)
+              ref=$(gh api "repos/$GITHUB_REPOSITORY/contents/GalIOS/gpu/ONEIOS_REF?ref=$sha" --jq .content 2>/dev/null | base64 -d 2>/dev/null | tr -d ' \n')
+              if [ "$ref" = "$want" ]; then tag=$t; break; fi
+            done
             [ -n "$tag" ] && break
             sleep 60
           done
-          [ -n "$tag" ] || { echo "no GPU pack release yet: the runtime stays an artifact of this run"; exit 0; }
+          [ -n "$tag" ] || { echo "no GPU pack release from OneiOS $want yet: the runtime stays an artifact of this run"; exit 0; }
+          echo "GPU pack $tag is from OneiOS $want"
           gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber \
             OneiOS/out/release/oneios-runtime-$VERSION-arm64.tar.zst OneiOS/out/release/oneios-runtime-$VERSION-arm64.tar.zst.sha256
           # only this runtime stays on the release, so Studio cannot pick an older one

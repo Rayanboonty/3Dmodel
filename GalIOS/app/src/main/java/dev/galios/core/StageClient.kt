@@ -203,6 +203,79 @@ class StageClient(private val shell: RootShell, val stage: String = DEFAULT_STAG
         return Reply.parse(shell.exec(command, null))
     }
 
+    /**
+     * GalaxyIOS's block in the stage's `config/xnuhost.conf`, the user config a runtime from OneiOS main reads beside the
+     * image (lines outside the block, OneOS's own, are kept). It carries the switches above in main's form: the tuning
+     * words as `boot-args-add=` (before the image's own additions, which it keeps: XNU takes the first of a key),
+     * Maximum performance as `uclamp-rule=all`, iPhone screen features as `identity=`. An older runtime reads the files
+     * themselves and ignores this one. Called after each switch and before a switch to iOS.
+     */
+    fun syncConfig(): Reply {
+        val command = """
+            st=${shq(stage)}
+            [ -d "${'$'}st" ] || { echo '@@OK no stage'; exit 0; }
+            c="${'$'}st/config/xnuhost.conf"
+            mkdir -p "${'$'}st/config" || { echo '@@FAILED could not make the config folder in the stage'; exit 4; }
+            rest() { [ -f "${'$'}c" ] && sed '/^# GalaxyIOS begin/,/^# GalaxyIOS end/d' "${'$'}c"; true; }
+            words=${'$'}(cat "${'$'}st/$TUNING_FILE" 2>/dev/null | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ ${'$'}//')
+            base=${'$'}(rest | sed -n 's/^boot-args-add=//p' | tail -n 1)
+            [ -n "${'$'}base" ] || base=${'$'}(cat "${'$'}st/image/xnuhost.conf" "${'$'}st/image/overlay/userland/xnuhost.conf" 2>/dev/null | sed -n 's/^boot-args-add=//p' | tail -n 1)
+            block=""
+            [ -n "${'$'}words" ] && block="${'$'}block
+            boot-args-add=${'$'}(echo "${'$'}words ${'$'}base" | sed 's/ *${'$'}//')"
+            [ -e "${'$'}st/galios-max" ] && block="${'$'}block
+            uclamp-rule=all"
+            [ -s "${'$'}st/$IDENTITY_IN_STAGE" ] && block="${'$'}block
+            identity=/data/$IDENTITY_IN_STAGE"
+            {
+                rest
+                [ -z "${'$'}block" ] || printf '# GalaxyIOS begin (GalaxyIOS writes this block; change its switches in the app)%s\n# GalaxyIOS end\n' "${'$'}block"
+            } | sed 's/^ *//' > "${'$'}c.tmp" || { echo '@@FAILED could not write the config'; exit 4; }
+            if [ -s "${'$'}c.tmp" ]; then chmod 0600 "${'$'}c.tmp" && mv -f "${'$'}c.tmp" "${'$'}c"; else rm -f "${'$'}c.tmp" "${'$'}c"; fi
+            echo '@@OK config'
+        """.trimIndent()
+        return Reply.parse(shell.exec(command, null))
+    }
+
+    /**
+     * One UI's manual brightness top on this phone, measured while One UI runs: adaptive brightness off and the slider
+     * at its top for a moment, the panel's node read, then both put back. Kept in the stage as `galios-bright-max`; a
+     * runtime with GalIOS's brightness fix makes it the top of iOS's slider (the S25 Ultra's node goes to 12750, its
+     * outdoor high-brightness range, while One UI's slider ends far lower). Nothing is written when no backlight node is
+     * found or the value read is not a level.
+     */
+    fun measureBrightnessTop(backlights: List<String> = BACKLIGHTS): Reply {
+        val command = """
+            st=${shq(stage)}
+            [ -d "${'$'}st" ] || { echo '@@OK no stage'; exit 0; }
+            n=""
+            for d in ${backlights.joinToString(" ") { shq(it) }}; do
+                [ -r "${'$'}d/brightness" ] && { n="${'$'}d/brightness"; break; }
+            done
+            [ -n "${'$'}n" ] || { echo '@@OK no backlight node'; exit 0; }
+            mode=${'$'}(settings get system screen_brightness_mode 2>/dev/null)
+            level=${'$'}(settings get system screen_brightness 2>/dev/null)
+            settings put system screen_brightness_mode 0 2>/dev/null
+            settings put system screen_brightness 255 2>/dev/null
+            top=0
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+                sleep 0.3
+                v=${'$'}(cat "${'$'}n" 2>/dev/null)
+                case "${'$'}v" in ''|*[!0-9]*) ;; *) [ "${'$'}v" -gt "${'$'}top" ] && top=${'$'}v ;; esac
+            done
+            case "${'$'}level" in ''|null|*[!0-9]*) ;; *) settings put system screen_brightness "${'$'}level" 2>/dev/null ;; esac
+            case "${'$'}mode" in 0|1) settings put system screen_brightness_mode "${'$'}mode" 2>/dev/null ;; esac
+            max=${'$'}(cat "${'$'}{n%/brightness}/max_brightness" 2>/dev/null)
+            if [ "${'$'}top" -ge 16 ] 2>/dev/null && { [ -z "${'$'}max" ] || [ "${'$'}top" -le "${'$'}max" ]; }; then
+                echo "${'$'}top" > "${'$'}st/$BRIGHT_TOP_FILE.tmp" && chmod 0600 "${'$'}st/$BRIGHT_TOP_FILE.tmp" && mv -f "${'$'}st/$BRIGHT_TOP_FILE.tmp" "${'$'}st/$BRIGHT_TOP_FILE"
+                echo "@@OK ${'$'}top of ${'$'}{max:-?}"
+            else
+                echo "@@OK not measured (read ${'$'}top)"
+            fi
+        """.trimIndent()
+        return Reply.parse(shell.exec(command, null))
+    }
+
     enum class Kind(val word: String, val manifest: String) { RUNTIME("runtime", "runtime.json"), IMAGE("image", "manifest.json") }
 
     /** What a verb answered. [ok] when its last @@ line is @@OK. */
@@ -229,6 +302,10 @@ class StageClient(private val shell: RootShell, val stage: String = DEFAULT_STAG
         const val IDENTITY_IN_STAGE = "galios-identity.adt"
         /** The tuning switches' file in the stage (0015). */
         const val TUNING_FILE = "galios-bootargs"
+        /** One UI's measured brightness top in the stage (GalIOS's brightness fix). */
+        const val BRIGHT_TOP_FILE = "galios-bright-max"
+        /** Samsung's name for the panel's backlight, then Qualcomm's (xnuhost's brightness bridge looks in this order). */
+        val BACKLIGHTS = listOf("/sys/class/backlight/panel", "/sys/class/backlight/panel0-backlight")
         const val IDENTITY_MIN_BYTES = 16 * 1024
         const val IDENTITY_MAX_BYTES = 16 * 1024 * 1024
         val IDENTITY_FOLDERS = listOf("/sdcard/Download", "/sdcard/Documents", "/sdcard", "/storage/emulated/0/Download")

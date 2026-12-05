@@ -1,0 +1,130 @@
+diff --git a/runtime/bridges/brightness/session.rs b/runtime/bridges/brightness/session.rs
+index f14bf17..9aebb06 100644
+--- a/runtime/bridges/brightness/session.rs
++++ b/runtime/bridges/brightness/session.rs
+@@ -421,10 +421,20 @@ impl Bright {
+             }
+             Err(e) => panel_error = e,
+         }
++        let mut galios_guess = false;
+         if file.is_some() {
+             // Samsung's doubled ranges end at the manual maximum; the treble backend takes the class device's range
+             // whole.
+-            let top = if treble { info.max_brightness } else { super::ceiling(info.max_brightness) };
++            let mut top = if treble { info.max_brightness } else { super::ceiling(info.max_brightness) };
++            // GalIOS: Samsung's 12750 node (the S25 and S26 families) carries the outdoor high-brightness range above
++            // One UI's manual top, which writes 2300 on the S26 Ultra (docs/s26.md). Without a ceiling (GalaxyIOS
++            // measures One UI's top before each switch and passes it as ONEIOS_BRIGHT_MAX) the slider ends there, not
++            // at 12750: on the S25 Ultra iOS's level after a power-key press lit the panel 7 times One UI's (GalaxyIOS
++            // session of 2026-12-05: One UI left 458, iOS restored 3527).
++            if !treble && o.ceiling == 0 && info.max_brightness == 12750 {
++                top = 2300;
++                galios_guess = true;
++            }
+             info.ceiling = if o.ceiling != 0 && o.ceiling <= info.max_brightness { o.ceiling } else { top };
+             info.floor = (if o.floor != 0 { o.floor } else { 1 }).min(info.ceiling);
+             info.start = info.saved;
+@@ -590,6 +600,12 @@ impl Bright {
+                     Err(why) => br_error!("brightness: panel unblank {} ({prev} -> 0): {why}", path.display()),
+                 }
+             }
++            if galios_guess {
++                br_info!(
++                    "brightness: GalIOS: no ONEIOS_BRIGHT_MAX for a 12750 panel: the slider ends at 2300 (One UI's \
++                     manual top on the S26 Ultra), not in the high-brightness range"
++                );
++            }
+             if o.hold_off {
+                 br_info!(
+                     "brightness: ONEIOS_BRIGHTNESS_HOLD_OFF=1: a level iOS sets while its display is off is held for \
+@@ -769,6 +785,24 @@ impl Bright {
+ 
+     /// Where the panel is now on the slider's scale (the squared curve undone), 0..FULL.
+     pub fn level(&self) -> u32 {
++        // GalIOS: iOS asks for its level (OB_BRIGHT_QUERY) around a lock. While its display is off, and until the
++        // worker has written a level asked for, the panel's value is not iOS's level (the floor, or the level before
++        // the restore): iOS took the floor as its own and came back from every lock at the dimmest. It is told the level
++        // it will get instead.
++        {
++            let s = lock(&self.panel.state);
++            let (want, linear) = if !s.display_on && s.lit_level != 0 {
++                (s.lit_level, s.lit_linear)
++            } else if s.display_on && s.pending && s.target != 0 {
++                (s.target, s.linear)
++            } else {
++                (0, false)
++            };
++            if want != 0 {
++                let value = map(want, linear, self.info.floor, self.info.ceiling);
++                return level_of(value, self.info.floor, self.info.ceiling);
++            }
++        }
+         level_of(self.current(), self.info.floor, self.info.ceiling)
+     }
+ 
+diff --git a/runtime/bridges/brightness/tests.rs b/runtime/bridges/brightness/tests.rs
+index 51b40e4..171ef21 100644
+--- a/runtime/bridges/brightness/tests.rs
++++ b/runtime/bridges/brightness/tests.rs
+@@ -750,3 +750,61 @@ fn treble_reapplies_brightness_and_unblanks_bl_power() {
+     assert_eq!(get(&qcom, "bl_power"), 4);
+     b.close();
+ }
++
++// GalIOS: a 12750 panel with no ceiling ends at 2300, not in the high-brightness range; a set ceiling wins.
++#[test]
++fn galios_12750_without_ceiling() {
++    let _hw = crate::hw::settings_lock();
++    let tmp = Tmp::new("galios-12750");
++    let panel = tmp.path("panel0-backlight");
++    mkdir(&panel);
++    put(&panel, "max_brightness", "12750\n");
++    put(&panel, "brightness", "458\n");
++    let o = Options {
++        backlight_dir: Some(tmp.0.clone()),
++        touch_dir: Some("/nonexistent".into()),
++        no_als: true,
++        ..Options::default()
++    };
++    let b = Bright::open(&o).unwrap();
++    assert_eq!(b.info().ceiling, 2300);
++    b.set(FULL, true, 0);
++    ms(80);
++    assert_eq!(get(&panel, "brightness"), 2300);
++    b.close();
++    let o = Options { ceiling: 1800, ..o };
++    let b = Bright::open(&o).unwrap();
++    assert_eq!(b.info().ceiling, 1800);
++    b.close();
++}
++
++// GalIOS: around a lock iOS reads the level it will get back, not the floor the panel is at.
++#[test]
++fn galios_level_while_off() {
++    let _hw = crate::hw::settings_lock();
++    let tmp = Tmp::new("galios-off");
++    let panel = tmp.path("panel");
++    mkdir(&panel);
++    put(&panel, "max_brightness", "255\n");
++    put(&panel, "brightness", "100\n");
++    let o = Options {
++        backlight_dir: Some(tmp.0.clone()),
++        touch_dir: Some("/nonexistent".into()),
++        no_als: true,
++        ..Options::default()
++    };
++    let b = Bright::open(&o).unwrap();
++    b.set(FULL / 2, false, 0);
++    ms(80);
++    let lit = b.level();
++    assert!(lit > FULL / 2 - 400 && lit < FULL / 2 + 400, "{lit}");
++    b.display(false, Some("test"));
++    ms(80);
++    assert_eq!(get(&panel, "brightness"), 1);
++    assert_eq!(b.level(), lit);
++    b.display(true, Some("test"));
++    assert_eq!(b.level(), lit);
++    ms(80);
++    assert_eq!(b.level(), lit);
++    b.close();
++}

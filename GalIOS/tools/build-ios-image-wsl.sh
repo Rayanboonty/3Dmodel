@@ -211,7 +211,7 @@ ok "rust: $(rustc --version)"
 # The same OneiOS commit as GalaxyIOS's runtime and GPU pack (GalIOS/gpu/ONEIOS_REF): its main moves many times a day,
 # and a kernel built from whatever main was at that moment could fail to build or not match the runtime (the
 # on-phone build's kernel error). ONEIOS_REF=main builds from the newest main instead.
-ONEIOS_REF="${ONEIOS_REF:-9f4459b4323c96b5debed9bfbc6b846d99d5dc1b}"
+ONEIOS_REF="${ONEIOS_REF:-0fd47d4eb68f560933f4cdd72c678d4fe3959eda}"
 if [ ! -d "$ONEIOS/.git" ]; then
   say "Getting OneiOS"
   git clone -q https://github.com/akshaynexus/OneiOS.git "$ONEIOS"
@@ -235,9 +235,18 @@ if ! is_done kernel-sources || [ ! -d external/Droid-VM-UniXNU ]; then
   kernel/fetch.sh
   done_mark kernel-sources
 fi
-if [ ! -x out/bin/ipsw ]; then
-  say "Getting the ipsw tool (decrypts Apple's OS images)"
-  scripts/fetch/get-ipsw-cli.sh
+# OneiOS since 2026-11-21 fetches, decrypts and builds the image set with its own oneios-tool (no ipsw program, no
+# scripts/fetch or scripts/image/build.sh); an older pin (ONEIOS_REF) still has those scripts and uses them.
+OT="$ONEIOS/tools/oneios-tool/target/release/oneios-tool"
+if [ -x scripts/fetch/fetch.sh ]; then
+  if [ ! -x out/bin/ipsw ]; then
+    say "Getting the ipsw tool (decrypts Apple's OS images)"
+    scripts/fetch/get-ipsw-cli.sh
+  fi
+elif [ ! -x "$OT" ] || [ "$(cat "$WORK/.oneios-tool" 2>/dev/null)" != "$(git rev-parse HEAD)" ]; then
+  say "Building OneiOS's oneios-tool (fetch, decryption, image set)"
+  cargo build --release --manifest-path tools/oneios-tool/Cargo.toml -p oneios-tool
+  git rev-parse HEAD > "$WORK/.oneios-tool"
 fi
 ok "OneiOS ready: $(git log -1 --format='%h %cs')"
 
@@ -266,13 +275,23 @@ fi
 # ---------------------------------------------------------------------------------------------------------------
 # 6. The build (OneiOS docs/building.md sections 1-3)
 # ---------------------------------------------------------------------------------------------------------------
+# The inputs of the old scripts (the ipsw program's decryption) are not what oneios-tool's image build reads: a change
+# of fetcher fetches again (from the same .ipsw; nothing is downloaded with one given).
+fetcher=$([ -x scripts/fetch/fetch.sh ] && echo scripts || echo oneios-tool)
+if is_done fetch && [ "$(cat "$WORK/.fetcher" 2>/dev/null || echo scripts)" != "$fetcher" ]; then
+  say "OneiOS reads the IPSW with its own tool now: the IPSW is read again"
+  rm -f "$WORK/.done-fetch" "$WORK/.done-image" "$WORK/.done-verify"
+  rm -rf inputs/24A446
+fi
 if ! is_done fetch; then
   if [ -n "$IPSW" ]; then
     say "Reading the IPSW and decrypting the OS images (10.6 GB; asks Apple's key service for the keys)"
   else
     say "Downloading iOS 27.0.1 from Apple and decrypting the OS images (10.6 GB)"
   fi
-  scripts/fetch/fetch.sh ${IPSW:+--source "$IPSW"} "$PROFILE"
+  if [ -x scripts/fetch/fetch.sh ]; then scripts/fetch/fetch.sh ${IPSW:+--source "$IPSW"} "$PROFILE"
+  else "$OT" build fetch ${IPSW:+--source "$IPSW"} "$PROFILE"; fi
+  echo "$fetcher" > "$WORK/.fetcher"
   done_mark fetch
 fi
 if ! is_done kernel-inputs; then
@@ -367,12 +386,14 @@ for r in json.load(sys.stdin):
 if ! is_done image; then
   say "Building the image set (about 11 GB)"
   rm -f "$WORK/.done-verify"
-  scripts/image/build.sh "$PROFILE" --kernel out/kernel/24A446/kernel.kc
+  if [ -x scripts/image/build.sh ]; then scripts/image/build.sh "$PROFILE" --kernel out/kernel/24A446/kernel.kc
+  else "$OT" build image "$PROFILE" --repo . --no-fetch --pack --kernel-kc out/kernel/24A446/kernel.kc; fi
   done_mark image
 fi
 if ! is_done verify || [ ! -f "out/image/$ARCHIVE" ]; then
   say "Checking the archive"
-  scripts/image/verify.sh "out/image/$ARCHIVE"
+  if [ -x scripts/image/verify.sh ]; then scripts/image/verify.sh "out/image/$ARCHIVE"
+  else "$OT" image verify "out/image/$ARCHIVE"; fi
   done_mark verify
 fi
 

@@ -61,6 +61,11 @@ jobs:
         run: |
           cd OneiOS
           B=external/Droid-VM-UniXNU
+          # OneiOS main carries the A8XX bindless fix itself (userland/metal/turnip-a8xx-bindless-invalidate.patch, its
+          # issue #109): ours is for the older pins only.
+          if grep -rqs 'turnip-a8xx-bindless-invalidate' tools/oneios-tool/crates/oneios-ios/src/metal.rs userland/metal; then
+            echo "OneiOS has the A8XX bindless fix: GalIOS/gpu/mesa not added"; exit 0
+          fi
           for p in "$GITHUB_WORKSPACE"/GalIOS/gpu/mesa/*.patch; do
             n=$(basename "$p")
             cp "$p" "$B/patches/mesa/$n"
@@ -91,23 +96,21 @@ jobs:
           rustup toolchain install 1.98.0 --profile minimal
           rustup +1.98.0 component add rust-src
           cd OneiOS && scripts/setup/ios-toolchain.sh || true
-      - name: iOS 27 stubs (what 24A446 exports; made on this machine from Apple's SystemOS image, never published)
+      - name: The iOS toolchain (Xcode's SDK stubs; as OneiOS's own metal-plugin.yml)
         run: |
           cd OneiOS
-          scripts/fetch/get-ipsw-cli.sh
-          scripts/fetch/fetch.sh --only systemos profiles/ios-27.0.1-iPhone18,2.toml
-          ls -la inputs/24A446/
-          img=$(ls inputs/24A446/043-70037-715.dmg 2>/dev/null || ls inputs/24A446/*.dmg | head -1)
-          scripts/setup/ios-toolchain.sh --tbd --image "$img"
-          scripts/setup/ios-toolchain.sh
-          rm -rf inputs        # the firmware stays on this machine only for the stubs
+          scripts/setup/ios-toolchain.sh || echo "using Xcode's SDK stubs (no image set on this machine)"
+          cargo build --release --manifest-path tools/oneios-tool/Cargo.toml -p oneios-tool
       - name: Guest helpers
-        run: cd OneiOS && userland/helpers/build.sh
+        run: cd OneiOS && tools/oneios-tool/target/release/oneios-tool build helpers core out/userland/helpers
       - name: Metal plug-in (about 25 minutes)
-        run: cd OneiOS && userland/metal/build.sh
+        env:
+          ONEIOS_METAL_TARGET: iPhone18,2 24A446
+          JOBS: '4'
+        run: cd OneiOS && tools/oneios-tool/target/release/oneios-tool build guest metal --build 24A446 --out out/userland
       - name: Capture plug-in
         continue-on-error: true
-        run: cd OneiOS && userland/camera/build.sh
+        run: cd OneiOS && tools/oneios-tool/target/release/oneios-tool build guest camera --build 24A446 --out out/userland
       - name: Pack
         id: pack
         run: |
@@ -139,6 +142,12 @@ jobs:
           # The runtime lives in the newest GPU pack release (galios-runtime.yml attaches it there, and the app and Studio
           # look there first): carry the newest one over, so the new release is never without a runtime.
           prev=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 40 --json tagName --jq '.[].tagName' | grep '^galios-gpu-' | grep -v "^${{ steps.pack.outputs.tag }}$" | head -n 1 || true)
+          # Only a runtime from the same OneiOS: a runtime must match the kernel of the image this pack goes into.
+          if [ -n "$prev" ]; then
+            psha=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$prev" --jq .target_commitish)
+            pref=$(gh api "repos/$GITHUB_REPOSITORY/contents/GalIOS/gpu/ONEIOS_REF?ref=$psha" --jq .content 2>/dev/null | base64 --decode 2>/dev/null | tr -d ' \n')
+            [ "$pref" = "$(tr -d ' \n' < GalIOS/gpu/ONEIOS_REF)" ] || { echo "$prev is from OneiOS ${pref:-?}: its runtime is not carried over"; prev=""; }
+          fi
           if [ -n "$prev" ]; then
             mkdir -p carry && gh release download "$prev" --repo "$GITHUB_REPOSITORY" --pattern 'oneios-runtime-*' --dir carry || true
             ls carry 2>/dev/null | grep -q . && gh release upload "${{ steps.pack.outputs.tag }}" carry/* --repo "$GITHUB_REPOSITORY" --clobber && echo "carried the runtime over from $prev"
