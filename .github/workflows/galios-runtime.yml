@@ -85,9 +85,11 @@ jobs:
           want=$(cat GalIOS/gpu/ONEIOS_REF | tr -d ' \n')
           tag=""
           for i in $(seq 240); do
-            for t in $(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=40" --jq '[.[] | select(.tag_name | startswith("galios-gpu-")) | select(.draft | not)] | .[].tag_name' | head -n 10); do
-              sha=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$t" --jq .target_commitish)
-              ref=$(gh api "repos/$GITHUB_REPOSITORY/contents/GalIOS/gpu/ONEIOS_REF?ref=$sha" --jq .content 2>/dev/null | base64 -d 2>/dev/null | tr -d ' \n')
+            for t in $(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=40" --jq '[.[] | select(.tag_name | startswith("galios-gpu-")) | select(.draft | not)] | .[].tag_name' 2>/dev/null | head -n 10 || true); do
+              # an older pack's commit may have no ONEIOS_REF (404): not a match, and not the end of this step (bash -e)
+              sha=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$t" --jq .target_commitish 2>/dev/null || true)
+              [ -n "$sha" ] || continue
+              ref=$(gh api "repos/$GITHUB_REPOSITORY/contents/GalIOS/gpu/ONEIOS_REF?ref=$sha" --jq .content 2>/dev/null | base64 -d 2>/dev/null | tr -d ' \n' || true)
               if [ "$ref" = "$want" ]; then tag=$t; break; fi
             done
             [ -n "$tag" ] && break
