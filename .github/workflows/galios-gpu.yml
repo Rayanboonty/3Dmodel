@@ -110,6 +110,16 @@ jobs:
           echo "$RUNNER_TEMP/llvm-tools" >> "$GITHUB_PATH"
           rustup toolchain install 1.98.0 --profile minimal
           rustup +1.98.0 component add rust-src
+          # The Metal RT bridge builds std with metal2vulkan's own pinned toolchain (its rust-toolchain.toml at the
+          # revision oneios-tool pins): rustup auto-installs that one without rust-src, so install it with rust-src here.
+          pin=$(sed -n 's/^const RT_PIN: &str = "\([0-9a-f]*\)";/\1/p' OneiOS/tools/oneios-tool/crates/oneios-tool/src/build_metal.rs)
+          git -C OneiOS/external/metal2vulkan cat-file -e "$pin^{commit}" 2>/dev/null || git -C OneiOS/external/metal2vulkan fetch -q origin "$pin" || true
+          ch=$(git -C OneiOS/external/metal2vulkan show "$pin:rust-toolchain.toml" 2>/dev/null | sed -n 's/^channel *= *"\(.*\)"/\1/p')
+          echo "metal2vulkan $pin toolchain: ${ch:-none}"
+          if [ -n "$ch" ]; then
+            rustup toolchain install "$ch" --profile minimal
+            rustup component add rust-src --toolchain "$ch"
+          fi
           cd OneiOS && scripts/setup/ios-toolchain.sh || true
       - name: The iOS toolchain (Xcode's SDK stubs; as OneiOS's own metal-plugin.yml)
         run: |
